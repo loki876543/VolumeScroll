@@ -59,6 +59,13 @@
   },
   "new_repos": {
     "seen": [
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89619948",
+      "github:brodiewicks/assettool",
+      "github:ilyvbrdn/cops-and-robbers",
+      "github:i85nnn-png/nova-drift-server",
+      "github:mkozjak/acr-playstation-prompts",
+      "github:mrhasannn/lmu-overlay",
+      "github:kasdorp/simpleinputs-data",
       "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89611878",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89605057",
       "gitlab:jlsanfelix/crew-chief-v-4-llm",
@@ -119,8 +126,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-11-29 04:59",
-  "last_check_epoch": 1795928153.4301937,
+  "checked_at": "2026-11-29 13:12",
+  "last_check_epoch": 1795957717.5145767,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
@@ -138,5 +145,19 @@
       "seen_ids": [],
       "newest_updated": ""
     }
+  },
+  "pubg": {
+    "seen_ids": [
+      "2026.11.25|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/16~11/22)",
+      "2026.11.25|PUBG Fantasy: PGC 2026",
+      "2026.11.20|PUBG x IVE Collaboration Model Improvements",
+      "2026.11.18|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/09~11/15)",
+      "2026.11.17|PUBG UNITED 2026 Event Page Now Live",
+      "2026.11.16|PGC 2026 Grand Finals Tickets on Sale",
+      "2026.11.15|PUBG UNITED 2026: Together Again in Istanbul",
+      "2026.11.12|PUBG Global Championship 2026: Tournament Details",
+      "2026.11.11|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/02~11/08)",
+      "2026.11.05|[Dev Letter] Anti-Cheat Update - Combating Cheat Distribution and Ban Evasion"
+    ]
   }
 }
