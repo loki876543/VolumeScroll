@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sim racing open-source watcher — AC / rFactor 2 / Le Mans Ultimate.
+"""Sim racing + gaming watcher.
 
 Sources:
 - Reddit subreddits (rfactor2, assettocorsa, simracing, lemansultimate): new posts matching content keywords
@@ -7,15 +7,17 @@ Sources:
 - GitHub: release feed of explicitly watched repos (e.g. ac-to-rf2)
 - GitLab / Codeberg: newest matching projects since cutoff
 - Atom feeds: new entries from explicitly watched feeds (e.g. LiveJournal)
+- PUBG news: patch/update entries from https://pubg.com/en/news/
 
 Output lines (TAB-separated):
 - MATCH       new Reddit post matching keywords
 - GH_RELEASE  new release in an explicitly watched repo
 - ATOM_POST   new entry in a watched Atom feed
+- PUBG_UPDATE  PUBG patch/update news item
 - NEW_REPO    brand-new repo discovered on a forge
 - INFO/FAILED per-source diagnostics
 
-State: last_seen.json (repo-relative); output appended to racing.txt until 100 KiB.
+State: last_seen.json (repo-relative); output written to racing.txt on each run.
 """
 import html
 import json
@@ -51,7 +53,6 @@ ATOM_FEEDS = {
 }
 STATE_PATH = "last_seen.json"
 OUTPUT_PATH = "racing.txt"
-MAX_OUTPUT_BYTES = 100 * 1024  # append until 100 KiB, then overwrite
 MSK = timezone(timedelta(hours=3))
 KEYWORDS = re.compile(
     r"mod|tweak|track|circuit|tool|liver(y|ies)|skin|shader|csp|pure|content manager"
@@ -330,7 +331,6 @@ def check_atom_feeds(state: dict, now_epoch: float):
         if not seen:  # first run: seed baseline without reporting
             feed_state["seen_ids"] = [e["id"] for e in entries][:20]
             feed_state["newest_updated"] = max((e["updated"] for e in entries), default="")
-            print(f"INFO\tatom/{name}\tseeded={len(entries)}")
             continue
         fresh = [e for e in entries if e["id"] not in seen]
         for e in fresh:
@@ -338,9 +338,62 @@ def check_atom_feeds(state: dict, now_epoch: float):
             age_h = max((now_epoch - upd) / 3600.0, 0) if upd else None
             print(f"ATOM_POST\t{name}\tage={f'{age_h:.1f}h' if age_h is not None else '?'}"
                   f"\t{e['title']}\t{e['text']}")
-        print(f"INFO\tatom/{name}\ttotal={len(entries)}\tnew={len(fresh)}")
         feed_state["seen_ids"] = [e["id"] for e in entries][:20]
         feed_state["newest_updated"] = max((e["updated"] for e in entries), default="")
+
+
+# ---- PUBG news (patch/update) ------------------------------------------------
+def check_pubg_news(state: dict, now_epoch: float):
+    """Report PUBG news items matching patch/update keywords; first run seeds baseline."""
+    url = "https://pubg.com/en/news/"
+    text = ""
+    for i in range(3):
+        try:
+            out = subprocess.run(["curl", "-s", "-A", UA, url],
+                                 capture_output=True, text=True, timeout=60)
+            text = out.stdout
+        except subprocess.TimeoutExpired:
+            text = ""
+        if "Patch Notes" in text or "news" in text.lower():
+            break
+        time.sleep(5 + 10 * i)
+    if not text:
+        print("FAILED\tpubg/news")
+        return
+
+    # Extract entries from PUBG news HTML: title/desc/category/date.
+    entries = []
+    blocks = re.split(r'<li class="post-contents__card"', text)
+    for block in blocks[1:]:
+        m_title = re.search(r'<dt[^>]*>(.*?)</dt>\s*<dd[^>]*>(.*?)</dd>.*?<dt[^>]*>(.*?)</dt>\s*<dd[^>]*>(.*?)</dd>', block, re.DOTALL)
+        if not m_title:
+            continue
+        title = clean_html(m_title.group(1))
+        desc = clean_html(m_title.group(2))
+        category = clean_html(m_title.group(3))
+        date = clean_html(m_title.group(4))
+        if not title:
+            continue
+        entries.append({
+            "id": f"{date}|{title}",
+            "title": title,
+            "desc": desc,
+            "category": category,
+            "date": date,
+        })
+
+    pubg_state = state.setdefault("pubg", {})
+    seen = set(pubg_state.get("seen_ids", []))
+    matches = [e for e in entries if re.search(r"patch|update", f"{e['title']} {e['category']} {e['desc']}", re.IGNORECASE)]
+    if not seen:  # first run: seed baseline without reporting
+        pubg_state["seen_ids"] = [e["id"] for e in entries][:40]
+        print(f"INFO\tpubg/news\tseeded={len(entries)}\tmatching={len(matches)}")
+        return
+    fresh = [e for e in matches if e["id"] not in seen]
+    for e in fresh:
+        print(f"PUBG_UPDATE\t{e['date']}\t{e['category']}\t{e['title']}\t{e['desc']}\t{url}")
+    print(f"INFO\tpubg/news\ttotal={len(entries)}\tmatching={len(matches)}\tnew={len(fresh)}")
+    pubg_state["seen_ids"] = [e["id"] for e in entries][:40]
 
 
 # ---- brand-new repo discovery ------------------------------------------------
@@ -516,6 +569,7 @@ def main():
     check_github_releases(state, now_epoch)
     check_youtube(state, now_epoch)
     check_atom_feeds(state, now_epoch)
+    check_pubg_news(state, now_epoch)
     check_new_github_repos(state, now_epoch)
     check_gitlab(state, now_epoch)
     check_codeberg(state, now_epoch)
@@ -554,10 +608,6 @@ def main():
 
 
 if __name__ == "__main__":
-    try:
-        mode = "w" if os.path.getsize(OUTPUT_PATH) >= MAX_OUTPUT_BYTES else "a"
-    except OSError:
-        mode = "w"
-    with open(OUTPUT_PATH, mode, encoding="utf-8") as out, redirect_stdout(out):
-        print("\n=== " + datetime.now(MSK).isoformat(timespec="seconds") + " ===")
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as out, redirect_stdout(out):
+        print("=== " + datetime.now(MSK).isoformat(timespec="seconds") + " ===")
         main() 
