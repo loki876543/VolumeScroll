@@ -59,6 +59,15 @@
   },
   "new_repos": {
     "seen": [
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89611878",
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89605057",
+      "gitlab:jlsanfelix/crew-chief-v-4-llm",
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89596607",
+      "github:borrr1s/stintapp",
+      "github:owlworksinnovations/ac-verstappen",
+      "github:kashcotton/mapanywhere",
+      "github:jhon-avila135/f1-telemetry-academy",
+      "github:pertinate/lmux",
       "github:rebelate/assetto-tuner",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89586684",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89578534",
@@ -110,8 +119,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-11-28 15:50",
-  "last_check_epoch": 1795880798.5536413,
+  "checked_at": "2026-11-29 04:59",
+  "last_check_epoch": 1795928153.4301937,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
