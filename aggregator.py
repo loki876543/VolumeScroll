@@ -82,28 +82,45 @@ def fetch_lenta():
         return [{"source": "Lenta.ru", "error": str(e)}]
 
 def fetch_blogbankir():
-    url = "https://t.me/s/blogbankir"
+    url = "https://blogbankir.ru/"
     try:
         r = requests.get(url, headers=HEADERS, timeout=30)
         r.raise_for_status()
         soup = BeautifulSoup(r.text, "lxml")
         posts = []
-        for msg in soup.select(".tgme_widget_message"):
-            text_div = msg.select_one(".tgme_widget_message_text")
-            if not text_div:
+        for article in soup.select("article"):
+            time_tag = article.select_one("time[datetime]")
+            iso_date = time_tag.get("datetime", "") if time_tag else ""
+            if not is_fresh(iso_date):
                 continue
-            text = text_div.get_text(" ", strip=True)
-            time_tag = msg.select_one("time")
-            iso_date = time_tag.get("datetime") if time_tag else ""
-            if is_fresh(iso_date):
-                posts.append({
-                    "source": "Blogbankir (TG)",
-                    "title": clean_text(text, max_len=2000),
-                    #"url": "https://t.me/blogbankir",
-                })
+
+            share_btn = article.select_one(".post-share-btn")
+            title = ""
+            post_url = ""
+            if share_btn:
+                title = share_btn.get("data-title", "").strip()
+                post_url = share_btn.get("data-url", "").strip()
+            if not title:
+                link = article.select_one("a[href*='/post/']")
+                if link:
+                    title = link.get_text(" ", strip=True)
+                    href = link.get("href", "")
+                    post_url = href if href.startswith("http") else f"https://blogbankir.ru{href}"
+            if not title:
+                continue
+
+            body = article.select_one(".post-body, .post-content, .article-content")
+            text = body.get_text(" ", strip=True) if body else article.get_text(" ", strip=True)
+            text = clean_text(text, max_len=2000)
+            posts.append({
+                "source": "Blogbankir",
+                "title": clean_text(title, max_len=300),
+                "text": text,
+                #"url": post_url,
+            })
         return posts
     except Exception as e:
-        return [{"source": "Blogbankir (TG)", "error": str(e)}]
+        return [{"source": "Blogbankir", "error": str(e)}]
 
 
 # ---------- ПОГОДА ----------
@@ -278,6 +295,8 @@ def build_report():
             continue
         for it in items[:10]:
             lines.append(f"  • {it['title']}")
+            if it.get("text") and it["text"] != it["title"]:
+                lines.append(f"    {it['text']}")
             if it.get("url"):
                 lines.append(f"    {it['url']}")
     lines.append("")
