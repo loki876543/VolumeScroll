@@ -47,13 +47,15 @@ public class StepCounterService extends Service implements SensorEventListener {
     /** After this much silence the last-minute speed shows as no data. */
     private static final long LAST_MINUTE_MAX_AGE_MS = 90 * 1000L;
     /** After this much silence the live speed shows as 0 instead of a stale value. */
-    private static final long LIVE_RATE_MAX_AGE_MS = 2500;
+    private static final long LIVE_RATE_MAX_AGE_MS = 15000;
     /** The speed must stay above/below the limit this long before the warning sounds. */
     private static final long SPEED_WARN_SUSTAIN_MS = 5 * 60 * 1000L;
     /** While the breach continues the warning repeats with this period. */
     private static final long SPEED_WARN_REPEAT_MS = 5 * 60 * 1000L;
     /** How often the breach conditions are re-evaluated. */
     private static final long SPEED_WARN_CHECK_INTERVAL_MS = 5000L;
+    /** Initial warning trigger time (shorter for immediate feedback). */
+    private static final long SPEED_WARN_INITIAL_MS = 30 * 1000L;
 
     private static final Object SPEED_LOCK = new Object();
     private static float sLiveStepsPerSecond = 0f;
@@ -368,16 +370,20 @@ public class StepCounterService extends Service implements SensorEventListener {
             float speedSpm = getLiveStepsPerSecond() * 60f;
             boolean walking = this.walkSessionStartElapsed != 0;
 
+            android.util.Log.d("StepCounterService", "Speed check: speedSpm=" + speedSpm + ", highLimit=" + highLimit + ", lowLimit=" + lowLimit + ", walking=" + walking);
+
             boolean highBreach = highLimit > 0 && speedSpm > highLimit;
             boolean lowBreach = lowLimit > 0 && walking && speedSpm > 0f && speedSpm < lowLimit;
 
             if (highBreach) {
                 if (this.highBreachStartElapsed == 0) {
                     this.highBreachStartElapsed = now;
-                    this.highNextWarnElapsed = now + SPEED_WARN_SUSTAIN_MS;
+                    this.highNextWarnElapsed = now + SPEED_WARN_INITIAL_MS;
+                    android.util.Log.d("StepCounterService", "High speed breach started, will warn in " + SPEED_WARN_INITIAL_MS/1000 + "s");
                 } else if (now >= this.highNextWarnElapsed) {
                     playWarnTone(true);
                     this.highNextWarnElapsed = now + SPEED_WARN_REPEAT_MS;
+                    android.util.Log.d("StepCounterService", "High speed warning triggered, next in " + SPEED_WARN_REPEAT_MS/1000 + "s");
                 }
             } else {
                 this.highBreachStartElapsed = 0;
@@ -387,10 +393,12 @@ public class StepCounterService extends Service implements SensorEventListener {
             if (lowBreach) {
                 if (this.lowBreachStartElapsed == 0) {
                     this.lowBreachStartElapsed = now;
-                    this.lowNextWarnElapsed = now + SPEED_WARN_SUSTAIN_MS;
+                    this.lowNextWarnElapsed = now + SPEED_WARN_INITIAL_MS;
+                    android.util.Log.d("StepCounterService", "Low speed breach started, will warn in " + SPEED_WARN_INITIAL_MS/1000 + "s");
                 } else if (now >= this.lowNextWarnElapsed) {
                     playWarnTone(false);
                     this.lowNextWarnElapsed = now + SPEED_WARN_REPEAT_MS;
+                    android.util.Log.d("StepCounterService", "Low speed warning triggered, next in " + SPEED_WARN_REPEAT_MS/1000 + "s");
                 }
             } else {
                 this.lowBreachStartElapsed = 0;
@@ -405,12 +413,17 @@ public class StepCounterService extends Service implements SensorEventListener {
         try {
             if (this.toneGenerator == null) {
                 this.toneGenerator = new ToneGenerator(AudioManager.STREAM_ALARM, 100);
+                android.util.Log.d("StepCounterService", "Created ToneGenerator for alarm stream");
             }
             // Double beep when too fast, a single low beep when too slow.
-            this.toneGenerator.startTone(overHigh
-                    ? ToneGenerator.TONE_PROP_BEEP2 : ToneGenerator.TONE_PROP_BEEP, 1500);
-        } catch (RuntimeException ignored) {
+            int toneType = overHigh ? ToneGenerator.TONE_PROP_BEEP2 : ToneGenerator.TONE_PROP_BEEP;
+            this.toneGenerator.startTone(toneType, 1500);
+            android.util.Log.d("StepCounterService", "Played warning tone: " + (overHigh ? "high speed" : "low speed") + " (type=" + toneType + ")");
+        } catch (RuntimeException e) {
             // No audio focus or stream problem: skip this warning.
+            android.util.Log.e("StepCounterService", "Failed to play warning tone: " + e.getMessage());
+            // Try to recreate tone generator on next attempt
+            this.toneGenerator = null;
         }
     }
 
