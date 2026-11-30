@@ -444,7 +444,7 @@ public class MainActivity extends AppCompatActivity {
 
     /**
      * Rolling tab: for every period (week, month, 4 months, year, all) —
-     * the average steps per day.
+     * the average steps per day, counting only days with steps.
      */
     private String buildRollingStats(StepStatsStore store) {
         NumberFormat numberFormat = NumberFormat.getIntegerInstance();

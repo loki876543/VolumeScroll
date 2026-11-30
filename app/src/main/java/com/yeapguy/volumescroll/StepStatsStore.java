@@ -368,12 +368,19 @@ public final class StepStatsStore {
         zero(cursor);
         Calendar end = zeroedToday();
         SimpleDateFormat fmt = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+        int daysWithSteps = 0;
         while (!cursor.after(end)) {
             String key = fmt.format(cursor.getTime());
-            stats.steps += this.prefs.getLong(KEY_DAILY_PREFIX + key, 0L);
+            long daySteps = this.prefs.getLong(KEY_DAILY_PREFIX + key, 0L);
+            stats.steps += daySteps;
             stats.walkMs += this.prefs.getLong(KEY_DAILY_WALK_PREFIX + key, 0L);
+            if (daySteps > 0) {
+                daysWithSteps++;
+            }
             cursor.add(Calendar.DAY_OF_MONTH, 1);
         }
+        // Use only days with steps for the average, not the total days in the period
+        stats.days = daysWithSteps > 0 ? daysWithSteps : 1;
         return stats;
     }
 
