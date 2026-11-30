@@ -59,6 +59,7 @@
   },
   "new_repos": {
     "seen": [
+      "github:packetcarter1759/assetto-corsa-pc-trainer-x64",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89647637",
       "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89639014",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89628564",
@@ -141,8 +142,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-11-30 05:07",
-  "last_check_epoch": 1796015043.7106988,
+  "checked_at": "2026-11-30 05:24",
+  "last_check_epoch": 1796016082.7488763,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
