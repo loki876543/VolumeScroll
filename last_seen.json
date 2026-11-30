@@ -33,6 +33,7 @@
   "atom": {
     "snake-d-ha": {
       "seen_ids": [
+        "https://snake-d-ha.livejournal.com/2047277.html",
         "https://snake-d-ha.livejournal.com/2047001.html",
         "https://snake-d-ha.livejournal.com/2046892.html",
         "https://snake-d-ha.livejournal.com/2046527.html",
@@ -51,14 +52,28 @@
         "https://snake-d-ha.livejournal.com/2043001.html",
         "https://snake-d-ha.livejournal.com/2042754.html",
         "https://snake-d-ha.livejournal.com/2042488.html",
-        "https://snake-d-ha.livejournal.com/2042141.html",
-        "https://snake-d-ha.livejournal.com/2041896.html"
+        "https://snake-d-ha.livejournal.com/2042141.html"
       ],
-      "newest_updated": "2026-11-26T20:32:02Z"
+      "newest_updated": "2026-11-29T23:09:31Z"
     }
   },
   "new_repos": {
     "seen": [
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89647637",
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89639014",
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89628564",
+      "github:sawrebase33/assetto-corsa-evo-cheat-trainer",
+      "github:siordache94/assetto-corsa-racing-suite",
+      "github:zerogrip/pigeon-cam",
+      "github:krisztianbandi/ac-go",
+      "github:rssnab0/ac-physics-swap-by-rs_snab",
+      "github:zepansrpl-creator/fr-racing-rules",
+      "github:izzeddinebenaissa/ace_vr_kit",
+      "github:zzzzz2007-lmh/real-time-force-feedback-mechatronic-control-system-for-a-racing-simulator",
+      "github:romariodevs/lmu-gatilhos",
+      "github:lhunt92303294/lmu-active-reset",
+      "github:szurofkamarcii/lmu-coach-releases",
+      "github:lman310/mathematics-lecture-notes",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89619948",
       "github:brodiewicks/assettool",
       "github:ilyvbrdn/cops-and-robbers",
@@ -126,8 +141,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-11-29 13:26",
-  "last_check_epoch": 1795958512.2611096,
+  "checked_at": "2026-11-30 05:07",
+  "last_check_epoch": 1796015043.7106988,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
