@@ -11,6 +11,7 @@
   "youtube": {
     "NatterNet": {
       "seen_ids": [
+        "7zpGwwVNbUU",
         "mFYROYRrD40",
         "tCV5sHbyZXo",
         "SLLy-tkdX9o",
@@ -24,15 +25,16 @@
         "CF4rpdsEJoc",
         "I6B3ufvXRTM",
         "oNiuv6KZ2tM",
-        "AcKu37MzIdg",
-        "HYuglGgQmlo"
+        "AcKu37MzIdg"
       ],
-      "newest_published": "2026-11-25T05:38:46+00:00"
+      "newest_published": "2026-12-01T05:59:46+00:00"
     }
   },
   "atom": {
     "snake-d-ha": {
       "seen_ids": [
+        "https://snake-d-ha.livejournal.com/2047779.html",
+        "https://snake-d-ha.livejournal.com/2047654.html",
         "https://snake-d-ha.livejournal.com/2047277.html",
         "https://snake-d-ha.livejournal.com/2047001.html",
         "https://snake-d-ha.livejournal.com/2046892.html",
@@ -50,15 +52,24 @@
         "https://snake-d-ha.livejournal.com/2043608.html",
         "https://snake-d-ha.livejournal.com/2043293.html",
         "https://snake-d-ha.livejournal.com/2043001.html",
-        "https://snake-d-ha.livejournal.com/2042754.html",
-        "https://snake-d-ha.livejournal.com/2042488.html",
-        "https://snake-d-ha.livejournal.com/2042141.html"
+        "https://snake-d-ha.livejournal.com/2042754.html"
       ],
-      "newest_updated": "2026-11-29T23:09:31Z"
+      "newest_updated": "2026-12-01T02:54:13Z"
     }
   },
   "new_repos": {
     "seen": [
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89694609",
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89684820",
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89670874",
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89656718",
+      "github:gupadovezi/assetto",
+      "github:super-aroma/assettoserver-acgarage",
+      "github:djadania/auto-ac-exporter",
+      "github:deniz699601/dnzfx-installer",
+      "github:lakshya123-cyber/racing-telemetry-overlay",
+      "github:rf2-tuki/openmeteoweatherplugin",
+      "github:lilybankai/lmuffb",
       "github:packetcarter1759/assetto-corsa-pc-trainer-x64",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89647637",
       "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89639014",
@@ -142,8 +153,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-11-30 05:24",
-  "last_check_epoch": 1796016082.7488763,
+  "checked_at": "2026-12-01 06:03",
+  "last_check_epoch": 1796104818.6212106,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
@@ -164,6 +175,7 @@
   },
   "pubg": {
     "seen_ids": [
+      "2026.12.01|THE SQUAD feat. IVE",
       "2026.11.25|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/16~11/22)",
       "2026.11.25|PUBG Fantasy: PGC 2026",
       "2026.11.20|PUBG x IVE Collaboration Model Improvements",
@@ -172,8 +184,7 @@
       "2026.11.16|PGC 2026 Grand Finals Tickets on Sale",
       "2026.11.15|PUBG UNITED 2026: Together Again in Istanbul",
       "2026.11.12|PUBG Global Championship 2026: Tournament Details",
-      "2026.11.11|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/02~11/08)",
-      "2026.11.05|[Dev Letter] Anti-Cheat Update - Combating Cheat Distribution and Ban Evasion"
+      "2026.11.11|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/02~11/08)"
     ]
   }
 }
