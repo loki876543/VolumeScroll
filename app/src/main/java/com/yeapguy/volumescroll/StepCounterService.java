@@ -207,8 +207,12 @@ public class StepCounterService extends Service implements SensorEventListener {
         long tsMs = (eventMs > 0L && eventMs <= nowMs + 60_000L) ? eventMs : nowMs;
         if (event.sensor.getType() == Sensor.TYPE_STEP_COUNTER) {
             // Bucket the steps into the wall-clock minute they happened in.
+            // With a step detector present, the detector feeds the graph
+            // per step; counter deltas can span a whole batched walk and would
+            // pile up in one minute (the spike at the start of a stint).
             this.store.applyCounterValue((long) event.values[0],
-                    System.currentTimeMillis() + (tsMs - nowMs));
+                    System.currentTimeMillis() + (tsMs - nowMs),
+                    !this.stepDetectorAvailable);
             if (!this.stepDetectorAvailable) {
                 // No step detector on this device: feed the minute window from
                 // the counter deltas instead.
@@ -237,6 +241,9 @@ public class StepCounterService extends Service implements SensorEventListener {
     }
 
     private void onStepDetected(long stepMs, long nowMs) {
+        // Per-step minute bucket: detector timestamps stay accurate even for
+        // batched delivery, unlike counter deltas.
+        this.store.addDetectedStep(stepMs);
         if (this.sessionFirstStepElapsed == 0L) {
             this.sessionFirstStepElapsed = nowMs;
             this.sessionSteps = 0;

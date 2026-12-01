@@ -75,6 +75,17 @@ public final class StepStatsStore {
      * {@code eventMillis} (used by the minute graph and last-minute speed).
      */
     public synchronized void applyCounterValue(long cumulative, long eventMillis) {
+        applyCounterValue(cumulative, eventMillis, true);
+    }
+
+    /**
+     * Counter update with control over the minute graph. {@code bucketMinutes}
+     * is false when a step detector feeds the graph instead: a counter delta
+     * may cover a whole batched walk and would pile every step into a single
+     * minute (the spike at the start of a stint).
+     */
+    public synchronized void applyCounterValue(long cumulative, long eventMillis,
+                                               boolean bucketMinutes) {
         long last = this.prefs.getLong(KEY_LAST_CUMULATIVE, Long.MIN_VALUE);
         if (last == Long.MIN_VALUE) {
             this.prefs.edit()
@@ -108,9 +119,18 @@ public final class StepStatsStore {
         e.putLong(dailyKey, this.prefs.getLong(dailyKey, 0L) + counted);
         e.putLong(KEY_ALL_TIME, this.prefs.getLong(KEY_ALL_TIME, 0L) + counted);
         e.apply();
-        if (counted > 0) {
+        if (counted > 0 && bucketMinutes) {
             addStepsToMinute(minuteOfDay(eventMillis), (int) Math.min(counted, 500L));
         }
+    }
+
+    /**
+     * Adds one step from the step detector to the minute-of-day bucket of the
+     * step's own timestamp. Detector events keep their timestamps even when
+     * batched, so each step lands in the minute it was actually taken in.
+     */
+    public synchronized void addDetectedStep(long eventMillis) {
+        addStepsToMinute(minuteOfDay(eventMillis), 1);
     }
 
     /**
