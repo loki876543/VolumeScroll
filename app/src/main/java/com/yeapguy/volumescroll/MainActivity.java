@@ -16,7 +16,9 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.SpannableString;
 import android.text.Spanned;
+import android.text.TextUtils;
 import android.text.style.RelativeSizeSpan;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -41,6 +43,7 @@ import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.android.material.slider.LabelFormatter;
+import com.google.android.material.slider.RangeSlider;
 import com.google.android.material.slider.Slider;
 
 import java.io.File;
@@ -80,21 +83,11 @@ public class MainActivity extends AppCompatActivity {
     private TextView pressesLabelText;
     private Slider pressesSlider;
     private TextView pressesValueText;
-    private Slider sliderSpeedWarnHigh;
-    private Slider sliderSpeedWarnLow;
-    private TextView textSpeedWarnHighValue;
-    private TextView textSpeedWarnLowValue;
+    private RangeSlider sliderSpeedWarnRange;
+    private TextView textSpeedWarnRangeValue;
     private LinearLayout graphTabContainer;
-    private LinearLayout speedTabContainer;
     private MinuteGraphView minuteGraph;
     private TextView textMinuteGraphNow;
-    private SpeedGraphView speedGraph;
-    private TextView textSpeedGraphToday;
-    /** Daily average speeds (steps per minute), oldest first, today last. */
-    private final float[] graphSpeeds = new float[StepStatsStore.SPEED_GRAPH_DAYS];
-    private String graphCacheDay = null;
-    private long graphCacheSteps = -1;
-    private long graphCacheWalkMs = -1;
 
     private TextView playerFolderText;
     private TextView playerTrackText;
@@ -107,6 +100,9 @@ public class MainActivity extends AppCompatActivity {
     private MaterialButton playerRewindButton;
     private MaterialButton playerRandomButton;
     private MaterialButton playerFilesButton;
+    private MaterialButton playerBookmarkButton;
+    private TextView playerBookmarksTitle;
+    private LinearLayout playerBookmarksContainer;
 
     private int calendarMonthOffset = 0;
     private long lastCalendarMonthKey = Long.MIN_VALUE;
@@ -134,7 +130,12 @@ public class MainActivity extends AppCompatActivity {
         this.settingsChangeListener = new SharedPreferences.OnSharedPreferenceChangeListener() {
             @Override
             public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
-                runOnUiThread(MainActivity.this::bindCurrentSettings);
+                runOnUiThread(() -> {
+                    bindCurrentSettings();
+                    if (SettingsRepository.isPlayerBookmarksKey(key)) {
+                        refreshPlayerBookmarks();
+                    }
+                });
             }
         };
 
@@ -152,16 +153,12 @@ public class MainActivity extends AppCompatActivity {
         this.pressesSlider = findViewById(R.id.sliderPresses);
         this.pressesLabelText = findViewById(R.id.textPressesLabel);
         this.pressesValueText = findViewById(R.id.textPressesValue);
-        this.sliderSpeedWarnHigh = findViewById(R.id.sliderSpeedWarnHigh);
-        this.textSpeedWarnHighValue = findViewById(R.id.textSpeedWarnHighValue);
-        this.sliderSpeedWarnLow = findViewById(R.id.sliderSpeedWarnLow);
-        this.textSpeedWarnLowValue = findViewById(R.id.textSpeedWarnLowValue);
+        this.sliderSpeedWarnRange = findViewById(R.id.sliderSpeedWarnRange);
+        this.textSpeedWarnRangeValue = findViewById(R.id.textSpeedWarnRangeValue);
+        this.sliderSpeedWarnRange.setMinSeparationValue(SettingsRepository.MIN_SPEED_WARN_GAP);
         this.graphTabContainer = findViewById(R.id.graphTabContainer);
-        this.speedTabContainer = findViewById(R.id.speedTabContainer);
         this.minuteGraph = findViewById(R.id.minuteGraph);
         this.textMinuteGraphNow = findViewById(R.id.textMinuteGraphNow);
-        this.speedGraph = findViewById(R.id.speedGraph);
-        this.textSpeedGraphToday = findViewById(R.id.textSpeedGraphToday);
         this.accessibilityStatusButton = findViewById(R.id.buttonAccessibilityStatus);
         this.playerFolderText = findViewById(R.id.textPlayerFolder);
         this.playerTrackText = findViewById(R.id.textPlayerTrack);
@@ -174,6 +171,9 @@ public class MainActivity extends AppCompatActivity {
         this.playerRewindButton = findViewById(R.id.buttonPlayerRewind);
         this.playerRandomButton = findViewById(R.id.buttonPlayerRandom);
         this.playerFilesButton = findViewById(R.id.buttonPlayerFiles);
+        this.playerBookmarkButton = findViewById(R.id.buttonPlayerBookmark);
+        this.playerBookmarksTitle = findViewById(R.id.textPlayerBookmarksTitle);
+        this.playerBookmarksContainer = findViewById(R.id.playerBookmarksContainer);
         MaterialButton selectAppsButton = findViewById(R.id.buttonSelectApps);
 
         this.pressesSlider.setLabelFormatter(new LabelFormatter() {
@@ -195,8 +195,7 @@ public class MainActivity extends AppCompatActivity {
                     }
                     int tab = checkedId == R.id.buttonTabCalendar ? SettingsRepository.TAB_CALENDAR
                             : checkedId == R.id.buttonTabRolling ? SettingsRepository.TAB_ROLLING
-                            : checkedId == R.id.buttonTabGraph ? SettingsRepository.TAB_GRAPH
-                            : SettingsRepository.TAB_SPEED;
+                            : SettingsRepository.TAB_GRAPH;
                     if (tab != settingsRepository.getStepStatsTab()) {
                         settingsRepository.setStepStatsTab(tab);
                     }
@@ -205,7 +204,6 @@ public class MainActivity extends AppCompatActivity {
         int initialTab = settingsRepository.getStepStatsTab();
         this.stepTabs.check(initialTab == SettingsRepository.TAB_ROLLING ? R.id.buttonTabRolling
                 : initialTab == SettingsRepository.TAB_GRAPH ? R.id.buttonTabGraph
-                : initialTab == SettingsRepository.TAB_SPEED ? R.id.buttonTabSpeed
                 : R.id.buttonTabCalendar);
 
         this.monthPrevButton.setOnClickListener(v -> {
@@ -231,26 +229,19 @@ public class MainActivity extends AppCompatActivity {
             pressesValueText.setText(String.valueOf(presses));
         });
 
-        LabelFormatter speedWarnFormatter = value -> value <= 0f
-                ? getString(R.string.speed_warn_off) : String.valueOf(Math.round(value));
-        this.sliderSpeedWarnHigh.setLabelFormatter(speedWarnFormatter);
-        this.sliderSpeedWarnLow.setLabelFormatter(speedWarnFormatter);
-        this.sliderSpeedWarnHigh.addOnChangeListener((Slider slider, float value, boolean fromUser) -> {
-            if (!fromUser) {
-                return;
-            }
-            int limit = Math.round(value);
-            settingsRepository.setSpeedWarnHigh(limit);
-            textSpeedWarnHighValue.setText(formatWarnValue(limit));
-        });
-        this.sliderSpeedWarnLow.addOnChangeListener((Slider slider, float value, boolean fromUser) -> {
-            if (!fromUser) {
-                return;
-            }
-            int limit = Math.round(value);
-            settingsRepository.setSpeedWarnLow(limit);
-            textSpeedWarnLowValue.setText(formatWarnValue(limit));
-        });
+        LabelFormatter speedWarnFormatter = value -> String.valueOf(Math.round(value));
+        this.sliderSpeedWarnRange.setLabelFormatter(speedWarnFormatter);
+        this.sliderSpeedWarnRange.addOnChangeListener(
+                (RangeSlider slider, float value, boolean fromUser) -> {
+                    if (!fromUser) {
+                        return;
+                    }
+                    int low = Math.round(slider.getValues().get(0));
+                    int high = Math.round(slider.getValues().get(1));
+                    settingsRepository.setSpeedWarnRange(low, high);
+                    textSpeedWarnRangeValue.setText(
+                            getString(R.string.speed_warn_range_fmt, low, high));
+                });
 
         this.playerPlayPauseButton.setOnClickListener(v -> sendPlayerCommand(FolderPlayerService.ACTION_TOGGLE));
         this.playerPrevButton.setOnClickListener(v -> sendPlayerCommand(FolderPlayerService.ACTION_PREV));
@@ -259,6 +250,7 @@ public class MainActivity extends AppCompatActivity {
         this.playerFolderNextButton.setOnClickListener(v -> sendPlayerCommand(FolderPlayerService.ACTION_NEXT_FOLDER));
         this.playerRandomButton.setOnClickListener(v -> sendPlayerCommand(FolderPlayerService.ACTION_TOGGLE_RANDOM));
         this.playerFilesButton.setOnClickListener(v -> openSystemFilePicker());
+        this.playerBookmarkButton.setOnClickListener(v -> onPlayerBookmarkClicked());
         attachTrackSwipeSeek();
         attachLoopSecondsSwipe();
 
@@ -305,6 +297,7 @@ public class MainActivity extends AppCompatActivity {
         super.onStart();
         settingsRepository.registerChangeListener(settingsChangeListener);
         bindCurrentSettings();
+        refreshPlayerBookmarks();
     }
 
     @Override
@@ -350,20 +343,29 @@ public class MainActivity extends AppCompatActivity {
         pressesSlider.setValue(presses);
         pressesValueText.setText(String.valueOf(presses));
 
-        int warnHigh = settingsRepository.getSpeedWarnHigh();
-        int warnLow = settingsRepository.getSpeedWarnLow();
-        // Sliders step by 5: keep the stored value aligned so setValue() is valid.
-        sliderSpeedWarnHigh.setValue(Math.round(warnHigh / 5f) * 5f);
-        sliderSpeedWarnLow.setValue(Math.round(warnLow / 5f) * 5f);
-        textSpeedWarnHighValue.setText(formatWarnValue(warnHigh));
-        textSpeedWarnLowValue.setText(formatWarnValue(warnLow));
+        int storedHigh = settingsRepository.getSpeedWarnHigh();
+        int storedLow = settingsRepository.getSpeedWarnLow();
+        int warnHigh = Math.round(storedHigh / 5f) * 5;
+        int warnLow = Math.round(storedLow / 5f) * 5;
+        // Normalize an old inverted / too-close / off-tick pair once, so the
+        // service and the range slider always agree on the same limits.
+        if (warnLow != storedLow || warnHigh != storedHigh
+                || warnLow > warnHigh
+                || warnHigh - warnLow < SettingsRepository.MIN_SPEED_WARN_GAP) {
+            settingsRepository.setSpeedWarnRange(warnLow, warnHigh);
+            warnLow = settingsRepository.getSpeedWarnLow();
+            warnHigh = settingsRepository.getSpeedWarnHigh();
+        }
+        // Keep the thumbs aligned with the stored (step-5) values. Setting the
+        // same values again is a no-op, so the preference listener cannot loop.
+        List<Float> range = sliderSpeedWarnRange.getValues();
+        if (Math.round(range.get(0)) != warnLow || Math.round(range.get(1)) != warnHigh) {
+            sliderSpeedWarnRange.setValues((float) warnLow, (float) warnHigh);
+        }
+        textSpeedWarnRangeValue.setText(getString(R.string.speed_warn_range_fmt, warnLow, warnHigh));
 
         boolean serviceEnabled = updateServiceStatus();
         updateSettingsEnabledState(serviceEnabled, appFilterEnabled);
-    }
-
-    private static String formatWarnValue(int limit) {
-        return limit <= 0 ? "\u2014" : String.valueOf(limit);
     }
 
     private void updateSettingsEnabledState(boolean serviceEnabled, boolean appFilterEnabled) {
@@ -420,12 +422,10 @@ public class MainActivity extends AppCompatActivity {
         boolean calendarTab = tab == SettingsRepository.TAB_CALENDAR;
         boolean rollingTab = tab == SettingsRepository.TAB_ROLLING;
         boolean graphTab = tab == SettingsRepository.TAB_GRAPH;
-        boolean speedTab = tab == SettingsRepository.TAB_SPEED;
 
         calendarContainer.setVisibility(calendarTab ? View.VISIBLE : View.GONE);
         stepStatsText.setVisibility(rollingTab ? View.VISIBLE : View.GONE);
         graphTabContainer.setVisibility(graphTab ? View.VISIBLE : View.GONE);
-        speedTabContainer.setVisibility(speedTab ? View.VISIBLE : View.GONE);
 
         StepStatsStore store = new StepStatsStore(this);
         if (calendarTab) {
@@ -436,9 +436,6 @@ public class MainActivity extends AppCompatActivity {
         }
         if (graphTab) {
             updateMinuteGraph(store);
-        }
-        if (speedTab) {
-            updateSpeedGraph(store);
         }
     }
 
@@ -473,7 +470,9 @@ public class MainActivity extends AppCompatActivity {
         int[] minutes = store.getMinuteStepsToday();
         Calendar now = Calendar.getInstance();
         int nowMinute = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE);
-        this.minuteGraph.setData(minutes, nowMinute, this.settingsRepository.getSpeedWarnLow());
+        this.minuteGraph.setData(minutes, nowMinute,
+                this.settingsRepository.getSpeedWarnLow(),
+                this.settingsRepository.getSpeedWarnHigh());
         int lastMinuteSteps = minutes[Math.max(0, Math.min(nowMinute - 1, minutes.length - 1))];
         this.textMinuteGraphNow.setText(getString(R.string.minute_graph_now_prefix) + " "
                 + (lastMinuteSteps > 0
@@ -497,31 +496,6 @@ public class MainActivity extends AppCompatActivity {
                 + " (" + unit + ") \u00B7 avg: " + avg + "\n";
 
         return statsText + "\n" + recordsLine;
-    }
-
-    /**
-     * Feeds the speed graph (this day + the last year, steps per minute).
-     * Rebuilding is throttled: data only changes when today's steps or walk
-     * time change, or the day rolls over.
-     */
-    private void updateSpeedGraph(StepStatsStore store) {
-        long stepsToday = store.getStepsToday();
-        long walkMs = store.getWalkTimeTodayMs();
-        String today = store.getTodayKey();
-        if (today.equals(this.graphCacheDay)
-                && stepsToday == this.graphCacheSteps
-                && walkMs == this.graphCacheWalkMs) {
-            return;
-        }
-        this.graphCacheDay = today;
-        this.graphCacheSteps = stepsToday;
-        this.graphCacheWalkMs = walkMs;
-        store.fillDailyAvgSpeeds(this.graphSpeeds);
-        this.speedGraph.setData(this.graphSpeeds, this.graphSpeeds.length - 1,
-                this.settingsRepository.getSpeedWarnLow());
-        float avgToday = this.graphSpeeds[this.graphSpeeds.length - 1];
-        this.textSpeedGraphToday.setText(getString(R.string.speed_graph_today_prefix) + " "
-                + (avgToday > 0f ? String.valueOf(Math.round(avgToday)) : "\u2014"));
     }
 
     private void rebuildCalendar(StepStatsStore store, long todaySteps, boolean force) {
@@ -590,9 +564,16 @@ public class MainActivity extends AppCompatActivity {
                             Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                     cell.setText(rich);
                 }
+                if (isToday) {
+                    // Square outline around the current date; a marked day
+                    // keeps its green fill behind the square.
+                    cell.setBackground(new SquareOutlineDrawable(colorAccent,
+                            isMarked ? colorGreenBg : Color.TRANSPARENT, dp(2)));
+                } else if (isMarked) {
+                    cell.setBackgroundColor(colorGreenBg);
+                }
                 if (isMarked) {
                     // Every 4th day from 26.11.2026: highlighted green.
-                    cell.setBackgroundColor(colorGreenBg);
                     cell.setTypeface(Typeface.DEFAULT_BOLD);
                     cell.setTextColor(colorGreen);
                 } else if (isToday) {
@@ -768,6 +749,7 @@ public class MainActivity extends AppCompatActivity {
                     settingsRepository.getPlayerLoopSeconds()));
             playerRewindButton.setEnabled(false);
             playerFilesButton.setEnabled(true);
+            playerBookmarkButton.setEnabled(false);
             playerSeekBar.setEnabled(false);
             playerSeekBar.setProgress(0);
             return;
@@ -811,6 +793,117 @@ public class MainActivity extends AppCompatActivity {
         playerPlayPauseButton.setText(snapshot.playing
                 ? R.string.player_btn_pause : R.string.player_btn_play);
         applyRandomButtonStyle(snapshot.random);
+
+        playerBookmarkButton.setEnabled(snapshot.ready && snapshot.durationMs > 0);
+    }
+
+    // ------------------------------------------------------------------
+    // Player bookmarks (saved positions under the player card)
+    // ------------------------------------------------------------------
+
+    private void onPlayerBookmarkClicked() {
+        FolderPlayerService.Snapshot snapshot = FolderPlayerService.CURRENT;
+        if (!FolderPlayerService.isRunning() || !snapshot.ready || snapshot.trackKey == null) {
+            Toast.makeText(this, R.string.player_bookmark_need_track, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        boolean added = settingsRepository.addPlayerBookmark(
+                snapshot.trackKey, snapshot.positionMs);
+        Toast.makeText(this, added
+                        ? R.string.player_bookmark_added : R.string.player_bookmark_exists,
+                Toast.LENGTH_SHORT).show();
+        refreshPlayerBookmarks();
+    }
+
+    /** Re-renders the bookmark list under the player (all tracks). */
+    private void refreshPlayerBookmarks() {
+        this.playerBookmarksContainer.removeAllViews();
+        List<SettingsRepository.PlayerBookmark> bookmarks =
+                this.settingsRepository.getAllPlayerBookmarks();
+        boolean visible = !bookmarks.isEmpty();
+        this.playerBookmarksTitle.setVisibility(visible ? View.VISIBLE : View.GONE);
+        this.playerBookmarksContainer.setVisibility(visible ? View.VISIBLE : View.GONE);
+        for (SettingsRepository.PlayerBookmark bookmark : bookmarks) {
+            this.playerBookmarksContainer.addView(buildBookmarkRow(bookmark));
+        }
+    }
+
+    /** One row: track name, saved time (tap to jump) and a delete button. */
+    private View buildBookmarkRow(SettingsRepository.PlayerBookmark bookmark) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(0, dp(1), 0, dp(1));
+
+        int ripple = selectableItemBackground();
+
+        TextView label = new TextView(this);
+        label.setText(bookmark.trackName + "  \u00B7  "
+                + formatPlaybackTime((int) Math.min(bookmark.positionMs, Integer.MAX_VALUE)));
+        label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
+        label.setTextColor(MaterialColors.getColor(label,
+                com.google.android.material.R.attr.colorPrimary));
+        label.setSingleLine(true);
+        label.setEllipsize(TextUtils.TruncateAt.MIDDLE);
+        label.setGravity(Gravity.CENTER_VERTICAL);
+        label.setPadding(dp(6), dp(8), dp(6), dp(8));
+        if (ripple != 0) {
+            label.setBackgroundResource(ripple);
+        }
+        label.setOnClickListener(v -> jumpToBookmark(bookmark));
+        row.addView(label, new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView delete = new TextView(this);
+        delete.setText("\u2715");
+        delete.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
+        delete.setTextColor(MaterialColors.getColor(delete,
+                com.google.android.material.R.attr.colorOnSurfaceVariant));
+        delete.setGravity(Gravity.CENTER);
+        delete.setContentDescription(getString(R.string.player_bookmark_delete));
+        if (ripple != 0) {
+            delete.setBackgroundResource(ripple);
+        }
+        delete.setOnClickListener(v -> {
+            settingsRepository.removePlayerBookmark(bookmark.trackKey, bookmark.positionMs);
+            refreshPlayerBookmarks();
+        });
+        row.addView(delete, new LinearLayout.LayoutParams(dp(40), dp(40)));
+        return row;
+    }
+
+    /** Jumps to a bookmark, switching to its track when necessary. */
+    private void jumpToBookmark(SettingsRepository.PlayerBookmark bookmark) {
+        int positionMs = (int) Math.min(bookmark.positionMs, Integer.MAX_VALUE);
+        FolderPlayerService.Snapshot snapshot = FolderPlayerService.CURRENT;
+        if (FolderPlayerService.isRunning() && snapshot.ready && snapshot.durationMs > 0
+                && bookmark.trackKey.equals(snapshot.trackKey)) {
+            sendSeekTo(positionMs);
+            return;
+        }
+        if (!hasStoragePermission()) {
+            requestPlayerPermissions();
+            return;
+        }
+        Intent intent = new Intent(this, FolderPlayerService.class)
+                .setAction(FolderPlayerService.ACTION_PLAY_BOOKMARK)
+                .putExtra(FolderPlayerService.EXTRA_TRACK_KEY, bookmark.trackKey)
+                .putExtra(FolderPlayerService.EXTRA_SEEK_MS, positionMs);
+        if (FolderPlayerService.isRunning()) {
+            startService(intent);
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            startForegroundService(intent);
+        } else {
+            startService(intent);
+        }
+    }
+
+    private int selectableItemBackground() {
+        android.util.TypedValue value = new android.util.TypedValue();
+        if (getTheme().resolveAttribute(android.R.attr.selectableItemBackground, value, true)) {
+            return value.resourceId;
+        }
+        return 0;
     }
 
     /**

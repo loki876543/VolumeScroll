@@ -23,8 +23,6 @@ import java.util.Locale;
  */
 public final class StepStatsStore {
     private static final int KEEP_DAYS = 430;
-    /** Days shown in the speed graph: this day + the last year. */
-    public static final int SPEED_GRAPH_DAYS = 365;
     private static final String KEY_ALL_TIME = "all_time";
     private static final String KEY_DAILY_PREFIX = "daily_";
     /** Per-day walking time, needed for the per-day average speed (s/min). */
@@ -430,22 +428,7 @@ public final class StepStatsStore {
         return today();
     }
 
-    /**
-     * Fills {@code out} with the daily average walking speed (steps per
-     * minute) of the last {@code out.length} days, oldest first, today last.
-     * Days without recorded walk time yield 0 (a gap in the graph).
-     */
-    public synchronized void fillDailyAvgSpeeds(float[] out) {
-        rollDayIfNeeded();
-        SimpleDateFormat fmt = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
-        Calendar cursor = zeroedToday();
-        cursor.add(Calendar.DAY_OF_MONTH, -(out.length - 1));
-        for (int i = 0; i < out.length; i++) {
-            out[i] = avgSpeedOf(fmt.format(cursor.getTime()));
-            cursor.add(Calendar.DAY_OF_MONTH, 1);
-        }
-    }
-
+    /** Average walking speed (steps per minute) for a day key; 0 without walk time. */
     private float avgSpeedOf(String dayKey) {
         long walkMs = this.prefs.getLong(KEY_DAILY_WALK_PREFIX + dayKey, 0L);
         if (walkMs <= 0L) {

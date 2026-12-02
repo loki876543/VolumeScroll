@@ -96,5 +96,15 @@
             android:contentDescription="@string/player_btn_folder_next"
             android:src="@android:drawable/ic_menu_more"
             android:tint="?android:attr/colorControlNormal" />
+
+        <ImageButton
+            android:id="@+id/notif_btn_bookmark"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:background="#00000000"
+            android:contentDescription="@string/player_btn_bookmark"
+            android:src="@drawable/ic_bookmark_add"
+            android:tint="?android:attr/colorControlNormal" />
     </LinearLayout>
 </LinearLayout>

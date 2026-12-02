@@ -150,45 +150,39 @@
                         android:layout_height="72dp"
                         android:layout_marginTop="4dp" />
 
-                </LinearLayout>
-
-                <!-- Speed tab: year of daily average speeds, one hairline bar per day -->
-                <LinearLayout
-                    android:id="@+id/speedTabContainer"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:orientation="vertical"
-                    android:visibility="gone">
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
                         <TextView
-                            android:id="@+id/textSpeedGraphTitle"
+                            android:id="@+id/textSpeedWarnRangeLabel"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="@string/speed_graph_title"
+                            android:text="@string/label_speed_warn_range"
                             android:textAppearance="@style/TextAppearance.Material3.TitleSmall"
                             android:textColor="?attr/colorOnSurface" />
 
                         <TextView
-                            android:id="@+id/textSpeedGraphToday"
+                            android:id="@+id/textSpeedWarnRangeValue"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
-                            android:textColor="?attr/colorOnSurfaceVariant" />
+                            android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                            android:textColor="?attr/colorOnSurface" />
                     </LinearLayout>
 
-                    <com.yeapguy.volumescroll.SpeedGraphView
-                        android:id="@+id/speedGraph"
+                    <com.google.android.material.slider.RangeSlider
+                        android:id="@+id/sliderSpeedWarnRange"
                         android:layout_width="match_parent"
-                        android:layout_height="64dp"
-                        android:layout_marginTop="4dp" />
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:stepSize="5"
+                        android:valueFrom="60"
+                        android:valueTo="200" />
+
                 </LinearLayout>
 
                 <!-- Calendar / Stats / Graph tab selector: thin bar at the bottom of the card -->
@@ -241,20 +235,6 @@
                         android:minHeight="0dp"
                         android:textSize="11sp"
                         android:text="@string/stat_mode_graph" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/buttonTabSpeed"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
-                        android:layout_width="0dp"
-                        android:layout_height="26dp"
-                        android:layout_weight="1"
-                        android:insetTop="0dp"
-                        android:insetBottom="0dp"
-                        android:insetLeft="2dp"
-                        android:insetRight="2dp"
-                        android:minHeight="0dp"
-                        android:textSize="11sp"
-                        android:text="@string/stat_mode_speed" />
                 </com.google.android.material.button.MaterialButtonToggleGroup>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -446,6 +426,35 @@
                         android:minHeight="40dp"
                         android:textSize="15sp" />
                 </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/buttonPlayerBookmark"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:minHeight="40dp"
+                    android:text="@string/player_btn_bookmark"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/textPlayerBookmarksTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/player_bookmarks_title"
+                    android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:id="@+id/playerBookmarksContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -534,72 +543,6 @@
 
                     <TextView
                         android:id="@+id/textPressesValue"
-                        android:layout_width="56dp"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/textSpeedWarnHighLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:text="@string/label_speed_warn_high"
-                    android:textAppearance="@style/TextAppearance.Material3.TitleSmall" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <com.google.android.material.slider.Slider
-                        android:id="@+id/sliderSpeedWarnHigh"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:stepSize="5"
-                        android:value="110"
-                        android:valueFrom="50"
-                        android:valueTo="200" />
-
-                    <TextView
-                        android:id="@+id/textSpeedWarnHighValue"
-                        android:layout_width="56dp"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/textSpeedWarnLowLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:text="@string/label_speed_warn_low"
-                    android:textAppearance="@style/TextAppearance.Material3.TitleSmall" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <com.google.android.material.slider.Slider
-                        android:id="@+id/sliderSpeedWarnLow"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:stepSize="5"
-                        android:value="90"
-                        android:valueFrom="50"
-                        android:valueTo="200" />
-
-                    <TextView
-                        android:id="@+id/textSpeedWarnLowValue"
                         android:layout_width="56dp"
                         android:layout_height="wrap_content"
                         android:gravity="center"

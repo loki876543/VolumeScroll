@@ -25,7 +25,6 @@
     <string name="stat_mode_calendar">Calendar</string>
     <string name="stat_mode_stats">Stats</string>
     <string name="stat_mode_graph">Graph</string>
-    <string name="stat_mode_speed">Speed</string>
     <string name="stat_last_7_days">Last 7 days</string>
     <string name="stat_last_30_days">Last 30 days</string>
     <string name="stat_last_4_months">Last 4 months</string>
@@ -36,11 +35,8 @@
     <string name="stat_speed_unit">s/min</string>
     <string name="minute_graph_title">Speed by minute, today (s/min)</string>
     <string name="minute_graph_now_prefix">Now</string>
-    <string name="speed_graph_title">Speed (s/min), this day and last year</string>
-    <string name="speed_graph_today_prefix">Today</string>
-    <string name="label_speed_warn_high">Sound warning: speed above (s/min)</string>
-    <string name="label_speed_warn_low">Sound warning: speed below (s/min)</string>
-    <string name="speed_warn_off">Off</string>
+    <string name="label_speed_warn_range">Sound warnings (steps/min)</string>
+    <string name="speed_warn_range_fmt">%1$d – %2$d</string>
     <string name="calendar_prev_arrow">‹</string>
     <string name="calendar_next_arrow">›</string>
     <string name="calendar_prev_month">Previous month</string>
@@ -72,6 +68,12 @@
     <string name="player_btn_loop_on_fmt">−%1$d s ⟳</string>
     <string name="player_random">Random</string>
     <string name="player_btn_files">Select</string>
+    <string name="player_btn_bookmark">+ Bookmark</string>
+    <string name="player_bookmarks_title">Bookmarks</string>
+    <string name="player_bookmark_added">Bookmark added</string>
+    <string name="player_bookmark_exists">Bookmark already exists</string>
+    <string name="player_bookmark_need_track">Start a track to add bookmarks</string>
+    <string name="player_bookmark_delete">Delete bookmark</string>
     <string name="notif_channel_player">Music player</string>
     <string name="status_accessibility_on">Accessibility: on</string>
     <string name="status_accessibility_off">Accessibility: off</string>

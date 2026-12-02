@@ -77,6 +77,9 @@ public class FolderPlayerService extends Service {
     public static final String ACTION_SET_LOOP_SECONDS = "com.yeapguy.volumescroll.player.SET_LOOP_SECONDS";
     public static final String EXTRA_LOOP_SECONDS = "loop_seconds";
     public static final String ACTION_TOGGLE_RANDOM = "com.yeapguy.volumescroll.player.TOGGLE_RANDOM";
+    public static final String ACTION_ADD_BOOKMARK = "com.yeapguy.volumescroll.player.ADD_BOOKMARK";
+    public static final String ACTION_PLAY_BOOKMARK = "com.yeapguy.volumescroll.player.PLAY_BOOKMARK";
+    public static final String EXTRA_TRACK_KEY = "track_key";
     public static final String ACTION_RELOAD = "com.yeapguy.volumescroll.player.RELOAD_LIBRARY";
     public static final String ACTION_STOP = "com.yeapguy.volumescroll.player.STOP";
     /** Content-intent extra: the notification was tapped — open the player UI. */
@@ -120,7 +123,7 @@ public class FolderPlayerService extends Service {
     /** Immutable snapshot of the playback state, polled by the UI once per second. */
     public static final class Snapshot {
         public static final Snapshot IDLE = new Snapshot(false, false, false, false, false, false, null,
-                null, null, 0, 0, 0, 0, 0, 0, DEFAULT_LOOP_SECONDS_FALLBACK);
+                null, null, null, 0, 0, 0, 0, 0, 0, DEFAULT_LOOP_SECONDS_FALLBACK);
 
         public final boolean ready;       // library scanned and at least one track found
         public final boolean playing;
@@ -131,6 +134,7 @@ public class FolderPlayerService extends Service {
         public final String error;        // non-null when playback is impossible
         public final String fileName;     // e.g. "track 07.mp3"
         public final String folderName;   // e.g. "Music/2023"
+        public final String trackKey;     // stable identity: absolute path or document URI
         public final int folderIndex;
         public final int folderCount;
         public final int trackIndex;
@@ -141,7 +145,7 @@ public class FolderPlayerService extends Service {
 
         Snapshot(boolean ready, boolean playing, boolean random, boolean scanning,
                  boolean loopActive, boolean customFolder, String error,
-                 String fileName, String folderName,
+                 String fileName, String folderName, String trackKey,
                  int folderIndex, int folderCount, int trackIndex, int trackCount,
                  int positionMs, int durationMs, int loopSeconds) {
             this.ready = ready;
@@ -153,6 +157,7 @@ public class FolderPlayerService extends Service {
             this.error = error;
             this.fileName = fileName;
             this.folderName = folderName;
+            this.trackKey = trackKey;
             this.folderIndex = folderIndex;
             this.folderCount = folderCount;
             this.trackIndex = trackIndex;
@@ -425,6 +430,12 @@ public class FolderPlayerService extends Service {
                 random = !random;
                 settingsRepository.setPlayerRandom(random);
                 syncState(true);
+                break;
+            case ACTION_ADD_BOOKMARK:
+                addBookmarkAtCurrentPosition();
+                break;
+            case ACTION_PLAY_BOOKMARK:
+                playBookmark(intent);
                 break;
             case ACTION_SET_LOOP_SECONDS:
                 int requested = intent != null ? intent.getIntExtra(EXTRA_LOOP_SECONDS, 0) : 0;
@@ -725,6 +736,60 @@ public class FolderPlayerService extends Service {
             settingsRepository.setPlayerLastPositionMs(Math.max(0, player.getCurrentPosition()));
         } catch (RuntimeException ignored) {
         }
+    }
+
+    /** Notification action: bookmark the current position of the current track. */
+    private void addBookmarkAtCurrentPosition() {
+        Snapshot snapshot = buildSnapshot();
+        if (!snapshot.ready || snapshot.trackKey == null || snapshot.durationMs <= 0) {
+            return;
+        }
+        settingsRepository.addPlayerBookmark(snapshot.trackKey, snapshot.positionMs);
+        // Rewriting the notification is not strictly needed, but it keeps the
+        // bookmark button in sync when the track ends right after the tap.
+        syncState(true);
+    }
+
+    /**
+     * Jumps to a saved bookmark: switches to the bookmarked track when needed,
+     * then seeks to the saved position. A bookmark of the current track keeps
+     * the current play/pause state.
+     */
+    private void playBookmark(Intent intent) {
+        if (intent == null) {
+            return;
+        }
+        String trackKey = intent.getStringExtra(EXTRA_TRACK_KEY);
+        int positionMs = Math.max(0, intent.getIntExtra(EXTRA_SEEK_MS, 0));
+        if (trackKey == null) {
+            return;
+        }
+        ensureLibrary();
+        if (folders.isEmpty()) {
+            syncState(true);
+            return;
+        }
+        for (int f = 0; f < folders.size(); f++) {
+            List<MusicLibrary.Track> tracks = folders.get(f).tracks;
+            for (int t = 0; t < tracks.size(); t++) {
+                MusicLibrary.Track track = tracks.get(t);
+                String candidate = track.file != null
+                        ? track.file.getAbsolutePath() : track.uri.toString();
+                if (!trackKey.equals(candidate)) {
+                    continue;
+                }
+                if (f == folderIdx && t == trackIdx && dataSourceSet) {
+                    seekToAbsolute(positionMs);
+                } else {
+                    doPlay(f, t, 0);
+                    seekToAbsolute(positionMs);
+                }
+                return;
+            }
+        }
+        // Track disappeared (library changed): drop the stale bookmark.
+        settingsRepository.removePlayerBookmark(trackKey, positionMs);
+        syncState(true);
     }
 
     private void advanceTrack(int direction, int attempts) {
@@ -1053,6 +1118,7 @@ public class FolderPlayerService extends Service {
         boolean ready = scanned && !folders.isEmpty();
         String fileName = null;
         String folderName = null;
+        String trackKey = null;
         int folderCount = folders.size();
         int trackCount = 0;
         int positionMs = 0;
@@ -1064,6 +1130,8 @@ public class FolderPlayerService extends Service {
             MusicLibrary.Track current = folders.get(folderIdx).tracks.get(trackIdx);
             fileName = current.name;
             folderName = folders.get(folderIdx).name;
+            trackKey = current.file != null
+                    ? current.file.getAbsolutePath() : current.uri.toString();
             trackCount = folders.get(folderIdx).tracks.size();
         }
         if (dataSourceSet && player != null) {
@@ -1074,7 +1142,8 @@ public class FolderPlayerService extends Service {
             }
         }
         return new Snapshot(ready, playing, random, scanning, loopActive, customFolder, error,
-                fileName, folderName, folderIdx, folderCount, trackIdx, trackCount,
+                fileName, folderName, trackKey,
+                folderIdx, folderCount, trackIdx, trackCount,
                 positionMs, durationMs, loopSeconds);
     }
 
@@ -1153,10 +1222,13 @@ public class FolderPlayerService extends Service {
         views.setOnClickPendingIntent(R.id.notif_btn_forward, commandIntent(ACTION_FORWARD, 4));
         views.setOnClickPendingIntent(R.id.notif_btn_folder_next,
                 commandIntent(ACTION_NEXT_FOLDER, 5));
+        views.setOnClickPendingIntent(R.id.notif_btn_bookmark,
+                commandIntent(ACTION_ADD_BOOKMARK, 6));
 
-        // Five slots: folder prev, track prev, play/pause, track next, folder next.
-        // The -5s loop stays in-app (and on the MediaSession rewind action) —
-        // notifications allow at most five actions.
+        // Five action slots: folder prev, track prev, play/pause, track next,
+        // folder next. The bookmark button and the extra rewind/forward
+        // buttons live in the expanded RemoteViews, which has no five-action
+        // limit.
         return new Notification.Builder(this, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_qs_tile)
                 .setContentTitle(title)

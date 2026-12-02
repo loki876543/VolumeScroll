@@ -15,23 +15,29 @@ import java.util.Locale;
 
 /**
  * Minute-by-minute speed graph of the current day. Consecutive active minutes
- * form a "stint"; idle stretches longer than an hour are collapsed into a gap
- * labelled with the start time of the following stint. The vertical scale
- * starts at the low warning limit, so only speeds above it get a bar.
+ * form a "stint"; idle stretches longer than an hour are collapsed into a gap.
+ * The vertical range is the low warning minus five to the high warning plus
+ * five, so both warning thresholds sit inside the chart. Fixed reference lines
+ * mark 90/100/110/120 steps per minute when they fall inside that range.
  */
 public class MinuteGraphView extends View {
     private static final int MINUTES_PER_DAY = 24 * 60;
     /** Idle runs longer than this are removed from the graph. */
     private static final int GAP_MINUTES = 60;
+    /** Extra headroom below/above the warning limits. */
+    private static final int RANGE_MARGIN = 5;
+    private static final int[] GRID_LEVELS = {90, 100, 110, 120};
 
     private final Paint linePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint nowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint gridPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint boundaryPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint labelPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     private int[] minuteSteps = new int[MINUTES_PER_DAY];
     private int nowMinute = -1;
-    private int lowLimit = 90;
+    private int yMin = 85;
+    private int yMax = 115;
     private final List<Stint> stints = new ArrayList<>();
     private boolean colorsInitialized = false;
 
@@ -60,18 +66,22 @@ public class MinuteGraphView extends View {
     }
 
     /**
-     * @param steps     steps per minute-of-day, index 0 = 00:00
-     * @param nowMinute current minute of day (-1 = don't draw the marker)
-     * @param lowLimit  low warning limit; the graph's vertical scale starts here
+     * @param steps       steps per minute-of-day, index 0 = 00:00
+     * @param nowMinute   current minute of day (-1 = don't draw the marker)
+     * @param lowWarning  low warning limit; the range starts five below it
+     * @param highWarning high warning limit; the range ends five above it
      */
-    public void setData(int[] steps, int nowMinute, int lowLimit) {
+    public void setData(int[] steps, int nowMinute, int lowWarning, int highWarning) {
         if (steps != null && steps.length == MINUTES_PER_DAY) {
             this.minuteSteps = steps.clone();
         } else {
             this.minuteSteps = new int[MINUTES_PER_DAY];
         }
         this.nowMinute = nowMinute;
-        this.lowLimit = lowLimit;
+        int low = Math.min(lowWarning, highWarning);
+        int high = Math.max(lowWarning, highWarning);
+        this.yMin = Math.max(0, low - RANGE_MARGIN);
+        this.yMax = Math.max(this.yMin + 1, high + RANGE_MARGIN);
         buildStints();
         invalidate();
     }
@@ -120,6 +130,8 @@ public class MinuteGraphView extends View {
             this.nowPaint.setColor(dim);
             this.gridPaint.setColor(dim);
             this.gridPaint.setAlpha(60);
+            this.boundaryPaint.setColor(dim);
+            this.boundaryPaint.setAlpha(130);
             this.labelPaint.setColor(dim);
         }
 
@@ -127,19 +139,17 @@ public class MinuteGraphView extends View {
         int height = getHeight();
         int baseline = height - dp(2);
         int plotTop = Math.round(this.labelPaint.getTextSize()) + dp(4);
-        if (width <= 0 || baseline - plotTop <= dp(4)) {
+        int gutter = Math.min(dp(22), Math.max(0, width / 5));
+        int plotLeft = gutter;
+        int plotWidth = width - plotLeft;
+        if (plotWidth <= dp(4) || baseline - plotTop <= dp(4)) {
             return;
         }
-        canvas.drawLine(0, baseline, width, baseline, this.gridPaint);
+        canvas.drawLine(plotLeft, baseline, width, baseline, this.gridPaint);
+        float lineHeight = baseline - plotTop;
+        drawGridLines(canvas, plotLeft, width, baseline, lineHeight);
         if (this.stints.isEmpty()) {
             return;
-        }
-
-        int max = this.lowLimit + 1;
-        for (int value : this.minuteSteps) {
-            if (value > max) {
-                max = value;
-            }
         }
 
         int activeMinutes = 0;
@@ -152,46 +162,104 @@ public class MinuteGraphView extends View {
 
         int gapWidth = dp(40);
         int gapCount = this.stints.size() - 1;
-        int available = width - gapCount * gapWidth;
+        int available = plotWidth - gapCount * gapWidth;
         if (available < dp(20)) {
             gapWidth = 0;
-            available = width;
+            available = plotWidth;
         }
         float slot = (float) available / activeMinutes;
-        float lineHeight = baseline - plotTop;
+        float scale = this.yMax - this.yMin;
 
         float[] stintX = new float[this.stints.size()];
+        float[] stintEndX = new float[this.stints.size()];
         float cursor = 0f;
         for (int i = 0; i < this.stints.size(); i++) {
             Stint stint = this.stints.get(i);
             stintX[i] = cursor;
             float endX = cursor + stint.minutes() * slot;
-            canvas.drawLine(cursor, plotTop, cursor, baseline, this.gridPaint);
-            String label = formatTime(stint.start);
-            float labelWidth = this.labelPaint.measureText(label);
-            float labelX = Math.max(0f, Math.min(cursor + dp(2), width - labelWidth));
-            canvas.drawText(label, labelX, plotTop - dp(2), this.labelPaint);
+
             for (int minute = stint.start; minute <= stint.end; minute++) {
                 int steps = this.minuteSteps[minute];
-                if (steps <= this.lowLimit) {
+                if (steps <= 0) {
                     continue;
                 }
-                float x = cursor + (minute - stint.start) * slot;
-                float lineH = Math.max(dp(2),
-                        ((float) (steps - this.lowLimit) / (max - this.lowLimit)) * lineHeight);
+                float value = Math.max(this.yMin, Math.min(steps, this.yMax));
+                float lineH = Math.max(dp(1), ((value - this.yMin) / scale) * lineHeight);
+                float x = plotLeft + cursor + (minute - stint.start) * slot;
                 canvas.drawLine(x, baseline - lineH, x, baseline, this.linePaint);
             }
+
+            float startLineX = plotLeft + cursor;
+            float endLineX = plotLeft + endX;
+            canvas.drawLine(startLineX, plotTop, startLineX, baseline, this.boundaryPaint);
+            canvas.drawLine(endLineX, plotTop, endLineX, baseline, this.boundaryPaint);
+
             cursor = endX + gapWidth;
+            stintEndX[i] = plotLeft + endX;
+        }
+
+        // Start labels win; end labels are added only where they fit.
+        List<float[]> labels = new ArrayList<>();
+        for (int i = 0; i < this.stints.size(); i++) {
+            Stint stint = this.stints.get(i);
+            drawLabel(canvas, formatTime(stint.start), plotLeft + stintX[i] + dp(2),
+                    plotTop - dp(2), plotLeft, width, false, labels);
+        }
+        for (int i = 0; i < this.stints.size(); i++) {
+            Stint stint = this.stints.get(i);
+            drawLabel(canvas, formatTime(stint.end), stintEndX[i] - dp(2),
+                    plotTop - dp(2), plotLeft, width, true, labels);
         }
 
         if (this.nowMinute >= 0 && this.nowMinute < MINUTES_PER_DAY) {
-            float x = nowX(stintX, slot, gapWidth);
+            float x = plotLeft + nowX(stintX, slot, gapWidth, plotWidth);
+            x = Math.max(plotLeft, Math.min(x, width));
             canvas.drawLine(x, plotTop, x, baseline, this.nowPaint);
         }
     }
 
+    /** Horizontal reference lines and their labels in the left gutter. */
+    private void drawGridLines(Canvas canvas, int plotLeft, int plotRight,
+                               int baseline, float lineHeight) {
+        float scale = this.yMax - this.yMin;
+        for (int level : GRID_LEVELS) {
+            if (level < this.yMin || level > this.yMax) {
+                continue;
+            }
+            float y = baseline - ((level - this.yMin) / scale) * lineHeight;
+            canvas.drawLine(plotLeft, y, plotRight, y, this.gridPaint);
+            String label = String.valueOf(level);
+            float labelWidth = this.labelPaint.measureText(label);
+            float labelX = Math.max(0f, plotLeft - labelWidth - dp(3));
+            float labelBaseline = y + this.labelPaint.getTextSize() / 3f;
+            if (labelBaseline > baseline) {
+                labelBaseline = y - dp(2);
+            }
+            canvas.drawText(label, labelX, labelBaseline, this.labelPaint);
+        }
+    }
+
+    /**
+     * Draws a time label when it does not overlap any label already drawn.
+     * Labels are kept inside {@code [minX, maxX]}.
+     */
+    private void drawLabel(Canvas canvas, String label, float anchorX, float baselineY,
+                           int minX, int maxX, boolean rightAligned, List<float[]> labels) {
+        float labelWidth = this.labelPaint.measureText(label);
+        float labelX = rightAligned ? anchorX - labelWidth : anchorX;
+        labelX = Math.max(minX, Math.min(labelX, maxX - labelWidth));
+        float right = labelX + labelWidth;
+        for (float[] drawn : labels) {
+            if (labelX < drawn[1] + dp(3) && right + dp(3) > drawn[0]) {
+                return;
+            }
+        }
+        canvas.drawText(label, labelX, baselineY, this.labelPaint);
+        labels.add(new float[]{labelX, right});
+    }
+
     /** Maps the current minute into the compressed layout. */
-    private float nowX(float[] stintX, float slot, int gapWidth) {
+    private float nowX(float[] stintX, float slot, int gapWidth, float plotWidth) {
         for (int i = 0; i < this.stints.size(); i++) {
             Stint stint = this.stints.get(i);
             if (this.nowMinute >= stint.start && this.nowMinute <= stint.end) {
@@ -201,7 +269,7 @@ public class MinuteGraphView extends View {
                 return i == 0 ? 0f : stintX[i] - gapWidth / 2f;
             }
         }
-        return getWidth();
+        return plotWidth;
     }
 
     private static String formatTime(int minuteOfDay) {

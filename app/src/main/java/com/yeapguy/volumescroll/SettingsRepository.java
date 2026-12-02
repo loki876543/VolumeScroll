@@ -3,8 +3,14 @@ package com.yeapguy.volumescroll;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
@@ -21,8 +27,10 @@ public final class SettingsRepository {
     public static final int MAX_LOOP_SECONDS = 30;
 
     /** Speed warning limits, steps per minute. */
-    public static final int MIN_SPEED_WARN = 50;
+    public static final int MIN_SPEED_WARN = 60;
     public static final int MAX_SPEED_WARN = 200;
+    /** Minimum distance kept between the low and high warning limits. */
+    public static final int MIN_SPEED_WARN_GAP = 10;
     public static final int DEFAULT_SPEED_WARN_HIGH = 110;
     public static final int DEFAULT_SPEED_WARN_LOW = 90;
 
@@ -46,12 +54,25 @@ public final class SettingsRepository {
     private static final String KEY_PLAYER_LAST_POSITION_MS = "player_last_position_ms";
     private static final String KEY_PLAYER_RANDOM = "player_random";
     private static final String KEY_PLAYER_LOOP_SECONDS = "player_loop_seconds";
+    private static final String KEY_PLAYER_BOOKMARKS = "player_bookmarks";
     private static final String KEY_PLAYER_FILE_URIS = "player_file_uris";
     private static final String KEY_SPEED_WARN_HIGH = "speed_warn_high_spm";
     private static final String KEY_SPEED_WARN_LOW = "speed_warn_low_spm";
     private static final String LEGACY_KEY_SCROLL_AMOUNT = "scroll_amount";
     private static final String LEGACY_KEY_PAGE_SCROLL_MODE = "page_scroll_mode";
     private static final String PREFS_NAME = "volume_scroll_prefs";
+
+    /** Upper bound of bookmarks kept per track. */
+    private static final int MAX_PLAYER_BOOKMARKS = 50;
+    /** Two bookmarks closer than this (ms) count as the same spot. */
+    private static final long BOOKMARK_MERGE_WINDOW_MS = 3000L;
+    /** Guards the read-modify-write cycles of the bookmark JSON store. */
+    private static final Object BOOKMARK_LOCK = new Object();
+
+    /** True when {@code key} is the bookmark store (used by UI listeners). */
+    public static boolean isPlayerBookmarksKey(String key) {
+        return KEY_PLAYER_BOOKMARKS.equals(key);
+    }
 
     private final Context appContext;
     private final SharedPreferences sharedPreferences;
@@ -176,13 +197,14 @@ public final class SettingsRepository {
     }
 
     // ------------------------------------------------------------------
-    // Step stats bottom tab: Calendar / Rolling / Graph / Speed
+    // Step stats bottom tab: Calendar / Rolling / Graph
     // ------------------------------------------------------------------
 
     public static final int TAB_CALENDAR = 0;
     public static final int TAB_ROLLING = 1;
     public static final int TAB_GRAPH = 2;
-    public static final int TAB_SPEED = 3;
+    /** Removed Speed tab value; old installs fall back to the Graph tab. */
+    private static final int LEGACY_TAB_SPEED = 3;
 
     /**
      * Selected bottom tab. Migrated from the old calendar/rolling boolean on
@@ -191,7 +213,10 @@ public final class SettingsRepository {
     public int getStepStatsTab() {
         if (this.sharedPreferences.contains(KEY_STEP_STATS_TAB)) {
             int tab = this.sharedPreferences.getInt(KEY_STEP_STATS_TAB, TAB_CALENDAR);
-            if (tab < TAB_CALENDAR || tab > TAB_SPEED) {
+            if (tab == LEGACY_TAB_SPEED) {
+                return TAB_GRAPH;
+            }
+            if (tab < TAB_CALENDAR || tab > TAB_GRAPH) {
                 return TAB_CALENDAR;
             }
             return tab;
@@ -200,7 +225,7 @@ public final class SettingsRepository {
     }
 
     public void setStepStatsTab(int tab) {
-        int safe = Math.max(TAB_CALENDAR, Math.min(tab, TAB_SPEED));
+        int safe = Math.max(TAB_CALENDAR, Math.min(tab, TAB_GRAPH));
         this.sharedPreferences.edit()
                 .putInt(KEY_STEP_STATS_TAB, safe)
                 .putBoolean(KEY_STEP_STATS_CALENDAR_MODE, safe == TAB_CALENDAR)
@@ -315,7 +340,179 @@ public final class SettingsRepository {
     }
 
     // ------------------------------------------------------------------
-    // Speed warnings (steps per minute; 0 = off)
+    // Player bookmarks (per-track start positions, sorted by time)
+    // ------------------------------------------------------------------
+
+    /** Saved positions (ms from the track start) of one track, ascending. */
+    public List<Long> getPlayerBookmarks(String trackKey) {
+        List<Long> positions = new ArrayList<>();
+        if (trackKey == null) {
+            return positions;
+        }
+        JSONArray saved = readPlayerBookmarks().optJSONArray(trackKey);
+        if (saved == null) {
+            return positions;
+        }
+        for (int i = 0; i < saved.length(); i++) {
+            long position = saved.optLong(i, -1L);
+            if (position >= 0L) {
+                positions.add(position);
+            }
+        }
+        Collections.sort(positions);
+        return positions;
+    }
+
+    /**
+     * Adds a bookmark for {@code trackKey} at {@code positionMs}. Returns false
+     * when a bookmark already exists within {@link #BOOKMARK_MERGE_WINDOW_MS}.
+     */
+    public boolean addPlayerBookmark(String trackKey, long positionMs) {
+        if (trackKey == null) {
+            return false;
+        }
+        synchronized (BOOKMARK_LOCK) {
+            long position = Math.max(0L, positionMs);
+            JSONObject all = readPlayerBookmarks();
+            JSONArray saved = all.optJSONArray(trackKey);
+            List<Long> positions = new ArrayList<>();
+            if (saved != null) {
+                for (int i = 0; i < saved.length(); i++) {
+                    long value = saved.optLong(i, -1L);
+                    if (value < 0L) {
+                        continue;
+                    }
+                    if (Math.abs(value - position) <= BOOKMARK_MERGE_WINDOW_MS) {
+                        return false;
+                    }
+                    positions.add(value);
+                }
+            }
+            positions.add(position);
+            Collections.sort(positions);
+            while (positions.size() > MAX_PLAYER_BOOKMARKS) {
+                positions.remove(0);
+            }
+            JSONArray updated = new JSONArray();
+            for (long value : positions) {
+                updated.put(value);
+            }
+            try {
+                all.put(trackKey, updated);
+            } catch (JSONException ignored) {
+                return false;
+            }
+            writePlayerBookmarks(all);
+            return true;
+        }
+    }
+
+    /** Removes the bookmark at exactly {@code positionMs} from {@code trackKey}. */
+    public void removePlayerBookmark(String trackKey, long positionMs) {
+        if (trackKey == null) {
+            return;
+        }
+        synchronized (BOOKMARK_LOCK) {
+            JSONObject all = readPlayerBookmarks();
+            JSONArray saved = all.optJSONArray(trackKey);
+            if (saved == null) {
+                return;
+            }
+            JSONArray updated = new JSONArray();
+            for (int i = 0; i < saved.length(); i++) {
+                long value = saved.optLong(i, -1L);
+                if (value >= 0L && value != positionMs) {
+                    updated.put(value);
+                }
+            }
+            try {
+                if (updated.length() == 0) {
+                    all.remove(trackKey);
+                } else {
+                    all.put(trackKey, updated);
+                }
+            } catch (JSONException ignored) {
+                return;
+            }
+            writePlayerBookmarks(all);
+        }
+    }
+
+    private JSONObject readPlayerBookmarks() {
+        String raw = this.sharedPreferences.getString(KEY_PLAYER_BOOKMARKS, "{}");
+        try {
+            return new JSONObject(raw != null ? raw : "{}");
+        } catch (JSONException ignored) {
+            return new JSONObject();
+        }
+    }
+
+    private void writePlayerBookmarks(JSONObject bookmarks) {
+        this.sharedPreferences.edit()
+                .putString(KEY_PLAYER_BOOKMARKS, bookmarks.toString())
+                .apply();
+    }
+
+    /** One saved position across all tracks, as listed under the player. */
+    public static final class PlayerBookmark {
+        public final String trackKey;
+        public final String trackName;
+        public final long positionMs;
+
+        PlayerBookmark(String trackKey, String trackName, long positionMs) {
+            this.trackKey = trackKey;
+            this.trackName = trackName;
+            this.positionMs = positionMs;
+        }
+    }
+
+    /** All bookmarks of all tracks, sorted by track name and position. */
+    public List<PlayerBookmark> getAllPlayerBookmarks() {
+        List<PlayerBookmark> result = new ArrayList<>();
+        JSONObject all = readPlayerBookmarks();
+        Iterator<String> keys = all.keys();
+        while (keys.hasNext()) {
+            String trackKey = keys.next();
+            JSONArray saved = all.optJSONArray(trackKey);
+            if (saved == null) {
+                continue;
+            }
+            String trackName = bookmarkTrackName(trackKey);
+            for (int i = 0; i < saved.length(); i++) {
+                long position = saved.optLong(i, -1L);
+                if (position >= 0L) {
+                    result.add(new PlayerBookmark(trackKey, trackName, position));
+                }
+            }
+        }
+        Collections.sort(result, (left, right) -> {
+            int byName = left.trackName.compareToIgnoreCase(right.trackName);
+            if (byName != 0) {
+                return byName;
+            }
+            return Long.compare(left.positionMs, right.positionMs);
+        });
+        return result;
+    }
+
+    /** Best-effort display name from a file path or SAF document URI. */
+    private static String bookmarkTrackName(String trackKey) {
+        String decoded = trackKey;
+        if (trackKey.startsWith("content:")) {
+            try {
+                decoded = java.net.URLDecoder.decode(trackKey, "UTF-8");
+            } catch (Exception ignored) {
+            }
+        }
+        int cut = Math.max(decoded.lastIndexOf('/'), decoded.lastIndexOf(':'));
+        if (cut >= 0 && cut + 1 < decoded.length()) {
+            return decoded.substring(cut + 1);
+        }
+        return decoded;
+    }
+
+    // ------------------------------------------------------------------
+    // Speed warnings (steps per minute, clamped to 60..200)
     // ------------------------------------------------------------------
 
     /** Warn when the live speed stays above this value for 5 minutes. */
@@ -338,8 +535,34 @@ public final class SettingsRepository {
         this.sharedPreferences.edit().putInt(KEY_SPEED_WARN_LOW, clampSpeedWarn(stepsPerMinute)).apply();
     }
 
+    /**
+     * Stores both warning limits in one write so the range slider never
+     * persists a transient low/high pair. The values are clamped and kept at
+     * least {@link #MIN_SPEED_WARN_GAP} apart.
+     */
+    public void setSpeedWarnRange(int low, int high) {
+        int lo = snapSpeedWarn(Math.min(low, high));
+        int hi = snapSpeedWarn(Math.max(low, high));
+        if (hi - lo < MIN_SPEED_WARN_GAP) {
+            hi = Math.min(MAX_SPEED_WARN, lo + MIN_SPEED_WARN_GAP);
+            if (hi - lo < MIN_SPEED_WARN_GAP) {
+                lo = Math.max(MIN_SPEED_WARN, hi - MIN_SPEED_WARN_GAP);
+            }
+        }
+        this.sharedPreferences.edit()
+                .putInt(KEY_SPEED_WARN_LOW, lo)
+                .putInt(KEY_SPEED_WARN_HIGH, hi)
+                .apply();
+    }
+
     private static int clampSpeedWarn(int value) {
         return Math.max(MIN_SPEED_WARN, Math.min(value, MAX_SPEED_WARN));
+    }
+
+    /** Clamps to the slider range and to a value that lies on a step-5 tick. */
+    private static int snapSpeedWarn(int value) {
+        int snapped = Math.round(clampSpeedWarn(value) / 5f) * 5;
+        return Math.max(MIN_SPEED_WARN, Math.min(snapped, MAX_SPEED_WARN));
     }
 
     public void registerChangeListener(SharedPreferences.OnSharedPreferenceChangeListener listener) {
