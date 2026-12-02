@@ -127,6 +127,15 @@ public final class StepStatsStore {
     }
 
     /**
+     * Adds one step from the step detector to the minute-of-day bucket of the
+     * step's own timestamp. Detector events keep their timestamps even when
+     * batched, so each step lands in the minute it was actually taken in.
+     */
+    public synchronized void addDetectedStep(long eventMillis) {
+        addStepsToMinute(minuteOfDay(eventMillis), 1);
+    }
+
+    /**
      * The day's counter "starts after 10 steps": the first
      * {@link #STEPS_START_THRESHOLD} steps of a day are swallowed (they also
      * never reach the daily/all-time totals), everything above counts.
