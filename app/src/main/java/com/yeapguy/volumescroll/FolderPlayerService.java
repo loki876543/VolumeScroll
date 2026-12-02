@@ -284,16 +284,18 @@ public class FolderPlayerService extends Service {
                 | MediaSession.FLAG_HANDLES_TRANSPORT_CONTROLS);
         session.setActive(true);
 
-        AudioFocusRequest.Builder focusBuilder = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
-                .setAudioAttributes(new AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_MEDIA)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                        .build())
-                .setOnAudioFocusChangeListener(this::onAudioFocusChanged);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            focusBuilder.setWillPauseWhenDucked(true);
+            AudioFocusRequest.Builder focusBuilder = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+                    .setAudioAttributes(new AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_MEDIA)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                            .build())
+                    .setOnAudioFocusChangeListener(this::onAudioFocusChanged)
+                    .setWillPauseWhenDucked(true);
+            focusRequest = focusBuilder.build();
+        } else {
+            focusRequest = null;
         }
-        focusRequest = focusBuilder.build();
 
         // Headphones plugged in / out. The callback fires for wired headsets,
         // USB and Bluetooth; the BECOMING_NOISY broadcast is the reliable
@@ -1262,11 +1264,7 @@ public class FolderPlayerService extends Service {
 
     private void startAsForeground() {
         Notification notification = buildNotification(buildSnapshot());
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
-        } else {
-            startForeground(NOTIFICATION_ID, notification);
-        }
+        startForeground(NOTIFICATION_ID, notification);
     }
 
     private void createNotificationChannel() {

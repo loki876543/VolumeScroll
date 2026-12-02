@@ -378,7 +378,7 @@ public class VolumeScrollAccessibilityService extends AccessibilityService {
         if (vibrator == null || !vibrator.hasVibrator()) {
             return;
         }
-        vibrator.vibrate(VibrationEffect.createOneShot(40L, VibrationEffect.DEFAULT_AMPLITUDE));
+        vibrator.vibrate(40);
     }
 
     // ---------------------------------------------------------------------

@@ -12,11 +12,10 @@ android {
 
     defaultConfig {
         applicationId = "com.yeapguy.volumescroll"
-        // Patched: was 29. Android 9 (API 28) supports every API this app uses;
-        // key-event filtering via AccessibilityService was introduced in API 28,
-        // which makes Pie the oldest Android version the app can run on.
+        // Android 9 (API 28) is the minimum supported version. All features used
+        // by the app are available from API 28 onwards.
         minSdk = 28
-        targetSdk = 36
+        targetSdk = 28
         versionCode = 20
         versionName = "1.9.2-pie"
 

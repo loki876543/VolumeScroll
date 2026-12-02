@@ -25,11 +25,13 @@ public final class StepStatsStore {
     private static final int KEEP_DAYS = 430;
     private static final String KEY_ALL_TIME = "all_time";
     private static final String KEY_DAILY_PREFIX = "daily_";
-    /** Per-day walking time, needed for the per-day average speed (s/min). */
+    /** Per-day walking time, needed for the per-day speed (s/min). */
     private static final String KEY_DAILY_WALK_PREFIX = "daily_walk_";
     private static final String LOG_FILE_NAME = "loki_log.txt";
     private static final String LOG_HEADER = "date,steps,speed(s/min)";
     private static final String KEY_DAY_BASELINE = "day_baseline";
+    private static final String KEY_MINUTES_PREFIX = "minute_";
+    private static final String KEY_SWALLOWED_TODAY = "swallowed_today";
     private static final String KEY_LAST_CUMULATIVE = "last_cumulative";
     private static final String KEY_ROLLED_DATE = "rolled_date";
     private static final String KEY_STEPS_TODAY = "steps_today";

@@ -28,11 +28,11 @@ public class MinuteGraphView extends View {
     private static final int RANGE_MARGIN = 5;
     private static final int[] GRID_LEVELS = {90, 100, 110, 120};
 
-    private final Paint linePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint nowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint gridPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint boundaryPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint labelPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint linePaint = new Paint();
+    private final Paint nowPaint = new Paint();
+    private final Paint gridPaint = new Paint();
+    private final Paint boundaryPaint = new Paint();
+    private final Paint labelPaint = new Paint();
 
     private int[] minuteSteps = new int[MINUTES_PER_DAY];
     private int nowMinute = -1;

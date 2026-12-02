@@ -322,11 +322,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void startStepCounting() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            startForegroundService(new Intent(this, StepCounterService.class));
-        } else {
-            startService(new Intent(this, StepCounterService.class));
-        }
+        startService(new Intent(this, StepCounterService.class));
     }
 
     // ------------------------------------------------------------------
@@ -891,8 +887,6 @@ public class MainActivity extends AppCompatActivity {
                 .putExtra(FolderPlayerService.EXTRA_SEEK_MS, positionMs);
         if (FolderPlayerService.isRunning()) {
             startService(intent);
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            startForegroundService(intent);
         } else {
             startService(intent);
         }
@@ -945,8 +939,6 @@ public class MainActivity extends AppCompatActivity {
         Intent intent = new Intent(this, FolderPlayerService.class).setAction(action);
         if (FolderPlayerService.isRunning()) {
             startService(intent);
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            startForegroundService(intent);
         } else {
             startService(intent);
         }
@@ -1230,8 +1222,6 @@ public class MainActivity extends AppCompatActivity {
                 .putExtra(FolderPlayerService.EXTRA_SEEK_MS, ms);
         if (FolderPlayerService.isRunning()) {
             startService(intent);
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            startForegroundService(intent);
         } else {
             startService(intent);
         }
@@ -1247,8 +1237,6 @@ public class MainActivity extends AppCompatActivity {
                 .putExtra(FolderPlayerService.EXTRA_SEEK_MS, Math.max(0, ms));
         if (FolderPlayerService.isRunning()) {
             startService(intent);
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            startForegroundService(intent);
         } else {
             startService(intent);
         }
