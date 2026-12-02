@@ -32,6 +32,9 @@ public final class StepStatsStore {
     private static final String KEY_DAY_BASELINE = "day_baseline";
     private static final String KEY_MINUTES_PREFIX = "minute_";
     private static final String KEY_SWALLOWED_TODAY = "swallowed_today";
+
+    // Cache for date formatting to avoid object creation
+    private static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
     private static final String KEY_LAST_CUMULATIVE = "last_cumulative";
     private static final String KEY_ROLLED_DATE = "rolled_date";
     private static final String KEY_STEPS_TODAY = "steps_today";
@@ -177,7 +180,7 @@ public final class StepStatsStore {
         if (!logFile.exists()) {
             return false;
         }
-        SimpleDateFormat fmt = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+        String dateStr = DATE_FORMAT.format(new Date(millis));
         SharedPreferences.Editor editor = this.prefs.edit();
         long total = 0L;
         try (BufferedReader reader = new BufferedReader(new FileReader(logFile))) {
@@ -353,7 +356,7 @@ public final class StepStatsStore {
     /** Stats over all recorded days (earliest stored day through today). */
     public synchronized PeriodStats getAllTimePeriod() {
         long earliest = Long.MAX_VALUE;
-        SimpleDateFormat fmt = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+        String dateStr = DATE_FORMAT.format(new Date(millis));
         for (String key : this.prefs.getAll().keySet()) {
             if (!key.startsWith(KEY_DAILY_PREFIX)) {
                 continue;
@@ -387,7 +390,7 @@ public final class StepStatsStore {
         cursor.setTimeInMillis(fromMillis);
         zero(cursor);
         Calendar end = zeroedToday();
-        SimpleDateFormat fmt = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+        String dateStr = DATE_FORMAT.format(new Date(millis));
         int daysWithSteps = 0;
         while (!cursor.after(end)) {
             String key = fmt.format(cursor.getTime());
@@ -469,7 +472,7 @@ public final class StepStatsStore {
     private void pruneOldDays() {
         Calendar keepFrom = zeroedToday();
         keepFrom.add(Calendar.DAY_OF_MONTH, -KEEP_DAYS);
-        SimpleDateFormat fmt = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+        String dateStr = DATE_FORMAT.format(new Date(millis));
         SharedPreferences.Editor e = this.prefs.edit();
         for (String key : this.prefs.getAll().keySet()) {
             String datePart = null;
@@ -493,7 +496,7 @@ public final class StepStatsStore {
     }
 
     private static String today() {
-        return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date(System.currentTimeMillis()));
+        return DATE_FORMAT.format(new Date(System.currentTimeMillis()));
     }
 
     private static Calendar zeroedToday() {

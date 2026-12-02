@@ -34,6 +34,10 @@ public class MinuteGraphView extends View {
     private final Paint boundaryPaint = new Paint();
     private final Paint labelPaint = new Paint();
 
+    // Reuse these objects to avoid allocations during draw
+    private final Rect bounds = new Rect();
+    private final String timeText = new String();
+
     private int[] minuteSteps = new int[MINUTES_PER_DAY];
     private int nowMinute = -1;
     private int yMin = 85;
