@@ -33,6 +33,8 @@
   "atom": {
     "snake-d-ha": {
       "seen_ids": [
+        "https://snake-d-ha.livejournal.com/2048287.html",
+        "https://snake-d-ha.livejournal.com/2048153.html",
         "https://snake-d-ha.livejournal.com/2047779.html",
         "https://snake-d-ha.livejournal.com/2047654.html",
         "https://snake-d-ha.livejournal.com/2047277.html",
@@ -50,15 +52,23 @@
         "https://snake-d-ha.livejournal.com/2044033.html",
         "https://snake-d-ha.livejournal.com/2043666.html",
         "https://snake-d-ha.livejournal.com/2043608.html",
-        "https://snake-d-ha.livejournal.com/2043293.html",
-        "https://snake-d-ha.livejournal.com/2043001.html",
-        "https://snake-d-ha.livejournal.com/2042754.html"
+        "https://snake-d-ha.livejournal.com/2043293.html"
       ],
-      "newest_updated": "2026-12-01T02:54:13Z"
+      "newest_updated": "2026-12-01T22:49:57Z"
     }
   },
   "new_repos": {
     "seen": [
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89743335",
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89731120",
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89715929",
+      "github:albertowd/techspeed-taruma",
+      "github:giuseppedistudiobiomeconline-bot/velocad-pro-4.3.4",
+      "github:flatfinancialshock/lmuxtekn",
+      "github:derpaka696void/lmugpt",
+      "github:hardtekpt/lmu-telemetry-docs",
+      "github:fyychs/wandelgang",
+      "github:billionsheep/enter-leave-the-chat-ma-thesis",
       "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89702741",
       "github:sofaschrauber/ac-content-manager-linux-setup",
       "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89694609",
@@ -155,8 +165,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-01 12:44",
-  "last_check_epoch": 1796128866.2325187,
+  "checked_at": "2026-12-02 06:03",
+  "last_check_epoch": 1796191178.2072308,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
