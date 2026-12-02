@@ -59,6 +59,9 @@
   },
   "new_repos": {
     "seen": [
+      "github:jerrywhites/ac-real-road-track",
+      "github:skracing2727/rf2skroverlay",
+      "github:spavlukevich/lmu-ci-test",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89767313",
       "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89751621",
       "github:gijsdebeun/fuelmonitor-by-speedyboys-for-assetto-corsa",
@@ -170,8 +173,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-02 13:08",
-  "last_check_epoch": 1796216649.8883324,
+  "checked_at": "2026-12-02 15:56",
+  "last_check_epoch": 1796226722.4585156,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
