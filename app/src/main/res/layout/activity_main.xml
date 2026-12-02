@@ -412,6 +412,21 @@
                         android:textSize="15sp" />
 
                     <com.google.android.material.button.MaterialButton
+                        android:id="@+id/buttonPlayerBookmark"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:insetLeft="2dp"
+                        android:insetRight="2dp"
+                        android:minWidth="0dp"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="2dp"
+                        android:text="@string/player_btn_bookmark"
+                        android:minHeight="40dp"
+                        android:textSize="15sp" />
+
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/buttonPlayerFiles"
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="0dp"
@@ -426,18 +441,6 @@
                         android:minHeight="40dp"
                         android:textSize="15sp" />
                 </LinearLayout>
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/buttonPlayerBookmark"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    android:minHeight="40dp"
-                    android:text="@string/player_btn_bookmark"
-                    android:textSize="15sp" />
 
                 <TextView
                     android:id="@+id/textPlayerBookmarksTitle"
