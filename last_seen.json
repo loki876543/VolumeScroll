@@ -11,6 +11,12 @@
   "youtube": {
     "NatterNet": {
       "seen_ids": [
+        "1pwZsWz14JI",
+        "n_AynUlRX80",
+        "DZcvp7ilhDs",
+        "pQ7swibiaGA",
+        "6DSAbmy8NOA",
+        "9-lETQIKDRI",
         "UvBOv6_wcDY",
         "7zpGwwVNbUU",
         "mFYROYRrD40",
@@ -19,15 +25,9 @@
         "CdvHau0nxxo",
         "R5jsK1O0FZ8",
         "vMY8oWDKL_U",
-        "DSk6ZcNMU1Q",
-        "p-wbdNvIOtg",
-        "-g1b0OhjzyI",
-        "9CadJRNR_EA",
-        "CF4rpdsEJoc",
-        "I6B3ufvXRTM",
-        "oNiuv6KZ2tM"
+        "DSk6ZcNMU1Q"
       ],
-      "newest_published": "2026-12-01T06:13:42+00:00"
+      "newest_published": "2026-12-02T07:59:29+00:00"
     }
   },
   "atom": {
@@ -59,6 +59,11 @@
   },
   "new_repos": {
     "seen": [
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89767313",
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89751621",
+      "github:gijsdebeun/fuelmonitor-by-speedyboys-for-assetto-corsa",
+      "github:rkdals0131/ac-autonomy-lab",
+      "github:sentry391/pythonlmu",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89743335",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89731120",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89715929",
@@ -165,8 +170,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-02 06:03",
-  "last_check_epoch": 1796191178.2072308,
+  "checked_at": "2026-12-02 13:08",
+  "last_check_epoch": 1796216649.8883324,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
@@ -187,6 +192,7 @@
   },
   "pubg": {
     "seen_ids": [
+      "2026.12.02|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/23~11/29)",
       "2026.12.01|Map Service Report - Update 44.2",
       "2026.12.01|December Store Update 2026",
       "2026.12.01|Patch Notes - Update 44.2",
@@ -195,8 +201,7 @@
       "2026.11.25|PUBG Fantasy: PGC 2026",
       "2026.11.20|PUBG x IVE Collaboration Model Improvements",
       "2026.11.18|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/09~11/15)",
-      "2026.11.17|PUBG UNITED 2026 Event Page Now Live",
-      "2026.11.16|PGC 2026 Grand Finals Tickets on Sale"
+      "2026.11.17|PUBG UNITED 2026 Event Page Now Live"
     ]
   }
 }
