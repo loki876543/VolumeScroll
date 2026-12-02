@@ -9,13 +9,14 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 
-/**
+ /**
  * Persistent storage for step statistics: daily step counts, all-time total,
  * walk time, step-speed records (steps per second), per-minute step buckets
  * of the current day (for the minute graph and the last-minute speed) and
@@ -30,11 +31,6 @@ public final class StepStatsStore {
     private static final String LOG_FILE_NAME = "loki_log.txt";
     private static final String LOG_HEADER = "date,steps,speed(s/min)";
     private static final String KEY_DAY_BASELINE = "day_baseline";
-    private static final String KEY_MINUTES_PREFIX = "minute_";
-    private static final String KEY_SWALLOWED_TODAY = "swallowed_today";
-
-    // Cache for date formatting to avoid object creation
-    private static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
     private static final String KEY_LAST_CUMULATIVE = "last_cumulative";
     private static final String KEY_ROLLED_DATE = "rolled_date";
     private static final String KEY_STEPS_TODAY = "steps_today";
@@ -49,6 +45,9 @@ public final class StepStatsStore {
     /** The day's step counter only starts after this many steps (sensor blips don't count). */
     public static final int STEPS_START_THRESHOLD = 10;
     private static final String PREFS_NAME = "step_stats";
+
+    // Cache for date formatting to avoid object creation
+    private static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
 
     private final Context appContext;
     private final SharedPreferences prefs;
@@ -88,7 +87,7 @@ public final class StepStatsStore {
      * minute (the spike at the start of a stint).
      */
     public synchronized void applyCounterValue(long cumulative, long eventMillis,
-                                               boolean bucketMinutes) {
+                                                boolean bucketMinutes) {
         long last = this.prefs.getLong(KEY_LAST_CUMULATIVE, Long.MIN_VALUE);
         if (last == Long.MIN_VALUE) {
             this.prefs.edit()
@@ -125,15 +124,6 @@ public final class StepStatsStore {
         if (counted > 0 && bucketMinutes) {
             addStepsToMinute(minuteOfDay(eventMillis), (int) Math.min(counted, 500L));
         }
-    }
-
-    /**
-     * Adds one step from the step detector to the minute-of-day bucket of the
-     * step's own timestamp. Detector events keep their timestamps even when
-     * batched, so each step lands in the minute it was actually taken in.
-     */
-    public synchronized void addDetectedStep(long eventMillis) {
-        addStepsToMinute(minuteOfDay(eventMillis), 1);
     }
 
     /**
@@ -180,7 +170,7 @@ public final class StepStatsStore {
         if (!logFile.exists()) {
             return false;
         }
-        String dateStr = DATE_FORMAT.format(new Date(millis));
+        String dateStr = DATE_FORMAT.format(new Date(System.currentTimeMillis()));
         SharedPreferences.Editor editor = this.prefs.edit();
         long total = 0L;
         try (BufferedReader reader = new BufferedReader(new FileReader(logFile))) {
@@ -191,13 +181,13 @@ public final class StepStatsStore {
                     continue;
                 }
                 try {
-                    java.util.Date day = fmt.parse(parts[0]);
+                    java.util.Date day = DATE_FORMAT.parse(parts[0]);
                     long steps = Long.parseLong(parts[1]);
                     float speed = Float.parseFloat(parts[2]);
                     if (day == null || steps <= 0L || !(speed > 0f)) {
                         continue;
                     }
-                    String key = fmt.format(day);
+                    String key = DATE_FORMAT.format(day);
                     editor.putLong(KEY_DAILY_PREFIX + key, steps);
                     editor.putLong(KEY_DAILY_WALK_PREFIX + key,
                             Math.round(steps * 60000L / speed));
@@ -356,13 +346,13 @@ public final class StepStatsStore {
     /** Stats over all recorded days (earliest stored day through today). */
     public synchronized PeriodStats getAllTimePeriod() {
         long earliest = Long.MAX_VALUE;
-        String dateStr = DATE_FORMAT.format(new Date(millis));
+        String dateStr = DATE_FORMAT.format(new Date(System.currentTimeMillis()));
         for (String key : this.prefs.getAll().keySet()) {
             if (!key.startsWith(KEY_DAILY_PREFIX)) {
                 continue;
             }
             try {
-                Date day = fmt.parse(key.substring(KEY_DAILY_PREFIX.length()));
+                Date day = DATE_FORMAT.parse(key.substring(KEY_DAILY_PREFIX.length()));
                 if (day != null && day.getTime() < earliest) {
                     earliest = day.getTime();
                 }
@@ -390,10 +380,10 @@ public final class StepStatsStore {
         cursor.setTimeInMillis(fromMillis);
         zero(cursor);
         Calendar end = zeroedToday();
-        String dateStr = DATE_FORMAT.format(new Date(millis));
+        String dateStr = DATE_FORMAT.format(new Date(System.currentTimeMillis()));
         int daysWithSteps = 0;
         while (!cursor.after(end)) {
-            String key = fmt.format(cursor.getTime());
+            String key = DATE_FORMAT.format(cursor.getTime());
             long daySteps = this.prefs.getLong(KEY_DAILY_PREFIX + key, 0L);
             stats.steps += daySteps;
             stats.walkMs += this.prefs.getLong(KEY_DAILY_WALK_PREFIX + key, 0L);
@@ -472,7 +462,7 @@ public final class StepStatsStore {
     private void pruneOldDays() {
         Calendar keepFrom = zeroedToday();
         keepFrom.add(Calendar.DAY_OF_MONTH, -KEEP_DAYS);
-        String dateStr = DATE_FORMAT.format(new Date(millis));
+        String dateStr = DATE_FORMAT.format(new Date(System.currentTimeMillis()));
         SharedPreferences.Editor e = this.prefs.edit();
         for (String key : this.prefs.getAll().keySet()) {
             String datePart = null;
@@ -483,7 +473,7 @@ public final class StepStatsStore {
             }
             if (datePart != null) {
                 try {
-                    Date day = fmt.parse(datePart);
+                    Date day = DATE_FORMAT.parse(datePart);
                     if (day == null || day.before(keepFrom.getTime())) {
                         e.remove(key);
                     }

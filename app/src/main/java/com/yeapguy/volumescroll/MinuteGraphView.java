@@ -3,6 +3,7 @@ package com.yeapguy.volumescroll;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Rect;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.View;
@@ -13,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/**
+ /**
  * Minute-by-minute speed graph of the current day. Consecutive active minutes
  * form a "stint"; idle stretches longer than an hour are collapsed into a gap.
  * The vertical range is the low warning minus five to the high warning plus
@@ -70,10 +71,11 @@ public class MinuteGraphView extends View {
     }
 
     /**
-     * @param steps       steps per minute-of-day, index 0 = 00:00
-     * @param nowMinute   current minute of day (-1 = don't draw the marker)
-     * @param lowWarning  low warning limit; the range starts five below it
-     * @param highWarning high warning limit; the range ends five above it
+     * Minute-by-minute speed graph of the current day. Consecutive active minutes
+     * form a "stint"; idle stretches longer than an hour are collapsed into a gap.
+     * The vertical range is the low warning minus five to the high warning plus
+     * five, so both warning thresholds sit inside the chart. Fixed reference lines
+     * mark 90/100/110/120 steps per minute when they fall inside that range.
      */
     public void setData(int[] steps, int nowMinute, int lowWarning, int highWarning) {
         if (steps != null && steps.length == MINUTES_PER_DAY) {
