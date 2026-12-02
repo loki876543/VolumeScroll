@@ -3,6 +3,9 @@ from bs4 import BeautifulSoup
 import feedparser
 from datetime import datetime, timedelta, timezone
 import re
+import socket
+
+socket.setdefaulttimeout(30)
 
 # ---------- НАСТРОЙКИ ----------
 HOURS_BACK = 12

@@ -1,7 +1,7 @@
 name: Daily Aggregator
 on:
   schedule:
-    - cron: "55 * * * *"   # hourly at :55 UTC
+    - cron: "30 * * * *"   # hourly at :30 UTC
   workflow_dispatch:       # manual run
 
 permissions:
