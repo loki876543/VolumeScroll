@@ -59,6 +59,7 @@
   },
   "new_repos": {
     "seen": [
+      "github:gloarb/assettocorsapsvr2linux",
       "github:jerrywhites/ac-real-road-track",
       "github:skracing2727/rf2skroverlay",
       "github:spavlukevich/lmu-ci-test",
@@ -173,8 +174,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-02 15:56",
-  "last_check_epoch": 1796226722.4585156,
+  "checked_at": "2026-12-02 16:12",
+  "last_check_epoch": 1796227729.884792,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
