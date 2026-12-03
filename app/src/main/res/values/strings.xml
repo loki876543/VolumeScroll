@@ -1,6 +1,8 @@
 <resources>
     <string name="app_name">Loki</string>
     <string name="label_dual_key_toggle">Use both volume buttons to switch random</string>
+    <string name="label_volume_player_skip">Long-press volume to skip tracks</string>
+    <string name="hint_volume_player_skip">While music plays: short press changes volume, long-press skips track. Volume scrolling pauses during playback.</string>
     <string name="label_presses_per_page">Volume presses per screen</string>
     <string name="label_app_filter">Only scroll in selected apps</string>
     <string name="label_select_apps">Select apps</string>
@@ -12,7 +14,7 @@
     <string name="action_cancel">Cancel</string>
     <string name="action_clear">Clear</string>
     <string name="accessibility_service_label">Loki Scroll Service</string>
-    <string name="accessibility_service_description">Allows scrolling any app with volume keys.</string>
+    <string name="accessibility_service_description">Allows scrolling apps with volume keys and skipping tracks while music plays.</string>
     <string name="overlay_shortcut_enabled">Volume scrolling enabled</string>
     <string name="overlay_shortcut_disabled">Volume scrolling disabled</string>
     <string name="overlay_random_on">Random on</string>

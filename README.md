@@ -29,6 +29,7 @@ Akin to "flipping pages" on physical media.
 - customizable scroll amount
 - invert direction option
 - dual-volume-button shortcut toggle
+- long-press volume up/down to skip tracks while the folder player is playing (short press still adjusts volume)
 - Quick Settings tile
 - aesthetic minimalist Material You UI
 
@@ -48,7 +49,7 @@ Akin to "flipping pages" on physical media.
 Android does not provide a normal app API for global scrolling in other apps.
 Using an Accessibility Service is the only way to do this.
 
-The app doesn't do anything else with the Accesibility permission. The app doesn't need network permission and you can inspect the code yourself.
+The same service also lets the volume keys control the built-in folder player: a short press adjusts media volume and a long press skips tracks while music is playing. The app doesn't need network permission and you can inspect the code yourself.
 
 ## Build (Developer)
 

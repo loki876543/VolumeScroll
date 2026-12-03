@@ -5,6 +5,7 @@ import android.accessibilityservice.AccessibilityServiceInfo;
 import android.accessibilityservice.GestureDescription;
 import android.graphics.Color;
 import android.graphics.Path;
+import android.media.AudioManager;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
@@ -36,15 +37,21 @@ import java.util.Set;
  * releases with velocity, so the content glides on instantly — the v1.1.0
  * "fast scrolling" feel.
  *
- * Player running: double volume press switches tracks, triple press switches
- * folders. Works with the screen off; with the screen on it takes over only
- * when volume scrolling is disabled (otherwise the keys keep scrolling).
+ * While the folder player is playing, long-pressing volume up/down skips to
+ * the next/previous track and a short press adjusts media volume. This mode
+ * takes priority over scrolling and works with the screen on or off.
+ *
+ * When that mode is off, the older fallback gestures remain: double press
+ * switches tracks, triple press switches folders. They work with the screen
+ * off, or with the screen on when volume scrolling is disabled.
  */
 public class VolumeScrollAccessibilityService extends AccessibilityService {
 
     private static final long CHORD_WINDOW_MS = 50L;
     /** How close the two volume keys must be pressed to count as a chord (player mode). */
     private static final long PLAYER_CHORD_WINDOW_MS = 350L;
+    /** Hold time before a volume key skips a track while music is playing. */
+    private static final long PLAYER_SKIP_LONG_PRESS_MS = 500L;
     private static final long PLAYER_PRESS_WINDOW_MS = 750L;
     /** Duration of the fast scroll swipe (v1.1.0 speed). */
     private static final long FAST_SCROLL_DURATION_MS = 90L;
@@ -53,6 +60,7 @@ public class VolumeScrollAccessibilityService extends AccessibilityService {
 
     private SettingsRepository settingsRepository;
     private PowerManager powerManager;
+    private AudioManager audioManager;
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     private boolean volumeUpPressed = false;
@@ -72,6 +80,12 @@ public class VolumeScrollAccessibilityService extends AccessibilityService {
     private long lastPlayerDownAt = 0L;
     private int lastPlayerDownKeyCode = KeyEvent.KEYCODE_UNKNOWN;
 
+    private boolean playerSkipKeyActive = false;
+    private boolean playerSkipTriggered = false;
+    private boolean playerSkipChordConsumed = false;
+    private int playerSkipKeyCode = KeyEvent.KEYCODE_UNKNOWN;
+    private Runnable playerSkipRunnable;
+
     private View feedbackOverlayView;
     private WindowManager windowManager;
     private final Runnable removeFeedbackOverlayRunnable = this::removeFeedbackOverlay;
@@ -81,6 +95,7 @@ public class VolumeScrollAccessibilityService extends AccessibilityService {
         super.onCreate();
         settingsRepository = new SettingsRepository(this);
         powerManager = (PowerManager) getSystemService(POWER_SERVICE);
+        audioManager = (AudioManager) getSystemService(AUDIO_SERVICE);
         windowManager = getSystemService(WindowManager.class);
     }
 
@@ -112,12 +127,16 @@ public class VolumeScrollAccessibilityService extends AccessibilityService {
     @Override
     public void onInterrupt() {
         cancelPendingScroll();
+        cancelPlayerSkip();
         removeFeedbackOverlay();
     }
 
     @Override
     public void onDestroy() {
         super.onDestroy();
+        cancelPendingScroll();
+        cancelPlayerSkip();
+        cancelPlayerPresses();
         removeFeedbackOverlay();
     }
 
@@ -128,21 +147,33 @@ public class VolumeScrollAccessibilityService extends AccessibilityService {
             return super.onKeyEvent(event);
         }
 
+        if (event.getAction() == KeyEvent.ACTION_DOWN) {
+            setPressedState(keyCode, true);
+        } else if (event.getAction() == KeyEvent.ACTION_UP) {
+            setPressedState(keyCode, false);
+        }
+
         boolean featureEnabled = settingsRepository.isFeatureEnabled();
         boolean shortcutToggleEnabled = settingsRepository.isShortcutToggleEnabled();
 
+        boolean playerSkipMode = isPlayerSkipMode();
         boolean playerGestureMode = isPlayerGestureMode();
         boolean screenOnPlayerMode = isScreenOnPlayerMode();
 
         if (event.getAction() == KeyEvent.ACTION_DOWN) {
+            if (playerSkipMode) {
+                // Playing music: short press = media volume, long press = skip.
+                // Scrolling is intentionally suspended while audio is active.
+                handlePlayerSkipDown(event);
+                return true;
+            }
+
             if (event.getRepeatCount() > 0) {
                 return playerGestureMode || screenOnPlayerMode || featureEnabled;
             }
 
             if (playerGestureMode || screenOnPlayerMode) {
-                // Music player active: double/triple presses drive the player.
-                // Screen off: always. Screen on: only when volume scrolling is
-                // disabled, so the keys are free for the player.
+                // Fallback player gestures: double/triple presses drive the player.
                 handlePlayerGesturePress(keyCode);
                 return true;
             }
@@ -153,8 +184,6 @@ public class VolumeScrollAccessibilityService extends AccessibilityService {
                 markKeyPassedToSystem(keyCode, true);
                 return false;
             }
-
-            setPressedState(keyCode, true);
 
             if (shortcutToggleEnabled && volumeUpPressed && volumeDownPressed) {
                 cancelPendingScroll();
@@ -187,10 +216,13 @@ public class VolumeScrollAccessibilityService extends AccessibilityService {
         }
 
         if (event.getAction() == KeyEvent.ACTION_UP) {
+            if (playerSkipKeyActive || playerSkipChordConsumed) {
+                handlePlayerSkipUp(event);
+                return true;
+            }
             if (playerGestureMode || screenOnPlayerMode) {
                 return true; // keep the release consumed in player gesture mode
             }
-            setPressedState(keyCode, false);
             if (wasKeyPassedToSystem(keyCode)) {
                 markKeyPassedToSystem(keyCode, false);
                 return false;
@@ -286,24 +318,134 @@ public class VolumeScrollAccessibilityService extends AccessibilityService {
     }
 
     // ---------------------------------------------------------------------
-    // Player gestures while the screen is off
+    // Player control
+    // ---------------------------------------------------------------------
+
+    /**
+     * Long-press playback control. Active only while audio is actually
+     * playing and the user has enabled the feature. It takes priority over
+     * scrolling so short presses can adjust media volume and long presses
+     * can skip tracks.
+     */
+    private boolean isPlayerSkipMode() {
+        return settingsRepository.isVolumePlayerSkipEnabled()
+                && FolderPlayerService.CURRENT.playing
+                && (audioManager == null
+                || audioManager.getMode() == AudioManager.MODE_NORMAL);
+    }
+
+    private void handlePlayerSkipDown(KeyEvent event) {
+        int keyCode = event.getKeyCode();
+        if (event.getRepeatCount() > 0) {
+            return; // the long-press timer performs the action
+        }
+
+        boolean otherPressed = keyCode == KeyEvent.KEYCODE_VOLUME_UP
+                ? volumeDownPressed : volumeUpPressed;
+        if (otherPressed) {
+            if (!playerSkipTriggered) {
+                // Both volume keys held together: keep the existing random toggle.
+                cancelPlayerSkip();
+                handleVolumeChord();
+            }
+            // Consume the second key and both releases even if the first key
+            // already skipped a track.
+            playerSkipChordConsumed = true;
+            return;
+        }
+
+        cancelPlayerSkip();
+        playerSkipChordConsumed = false;
+        playerSkipKeyActive = true;
+        playerSkipTriggered = false;
+        playerSkipKeyCode = keyCode;
+        playerSkipRunnable = () -> {
+            if (!playerSkipKeyActive || !FolderPlayerService.CURRENT.playing) {
+                return;
+            }
+            playerSkipTriggered = true;
+            playerSkipRunnable = null;
+            FolderPlayerService.startCommand(this,
+                    keyCode == KeyEvent.KEYCODE_VOLUME_UP
+                            ? FolderPlayerService.ACTION_NEXT
+                            : FolderPlayerService.ACTION_PREV);
+            vibratePlayerFeedback();
+        };
+        handler.postDelayed(playerSkipRunnable, PLAYER_SKIP_LONG_PRESS_MS);
+    }
+
+    private void handlePlayerSkipUp(KeyEvent event) {
+        if (playerSkipChordConsumed) {
+            // The two-key chord owns both releases; clear only after both keys
+            // are up so neither release falls through to scrolling.
+            if (!volumeUpPressed && !volumeDownPressed) {
+                playerSkipChordConsumed = false;
+                cancelPlayerSkip();
+            }
+            return;
+        }
+
+        if (!playerSkipKeyActive) {
+            return;
+        }
+
+        boolean triggered = playerSkipTriggered;
+        int keyCode = playerSkipKeyCode;
+        cancelPlayerSkip();
+        if (!triggered) {
+            // The key-down was consumed to distinguish a tap from a hold.
+            // Apply the volume step now, exactly as the system would have.
+            adjustMediaVolume(keyCode == KeyEvent.KEYCODE_VOLUME_UP
+                    ? AudioManager.ADJUST_RAISE : AudioManager.ADJUST_LOWER);
+        }
+    }
+
+    private void cancelPlayerSkip() {
+        playerSkipKeyActive = false;
+        playerSkipTriggered = false;
+        playerSkipKeyCode = KeyEvent.KEYCODE_UNKNOWN;
+        if (playerSkipRunnable != null) {
+            handler.removeCallbacks(playerSkipRunnable);
+            playerSkipRunnable = null;
+        }
+    }
+
+    private void adjustMediaVolume(int direction) {
+        if (audioManager == null) {
+            audioManager = (AudioManager) getSystemService(AUDIO_SERVICE);
+        }
+        if (audioManager == null) {
+            return;
+        }
+        try {
+            audioManager.adjustStreamVolume(AudioManager.STREAM_MUSIC, direction,
+                    AudioManager.FLAG_SHOW_UI);
+        } catch (RuntimeException ignored) {
+            // Audio service may be restarting; the next press will retry.
+        }
+    }
+
+    // ---------------------------------------------------------------------
+    // Fallback player gestures (used when long-press skip is off)
     // ---------------------------------------------------------------------
 
     private boolean isPlayerGestureMode() {
         return powerManager != null
                 && !powerManager.isInteractive()
-                && FolderPlayerService.isRunning();
+                && FolderPlayerService.CURRENT.playing
+                && !settingsRepository.isVolumePlayerSkipEnabled();
     }
 
     /**
-     * Player gestures while the screen is ON: only when volume scrolling is
-     * disabled, so the keys are not needed for scrolling.
+     * Fallback player gestures while the screen is ON: only when volume
+     * scrolling is disabled, so the keys are not needed for scrolling.
      */
     private boolean isScreenOnPlayerMode() {
         return powerManager != null
                 && powerManager.isInteractive()
-                && FolderPlayerService.isRunning()
-                && !settingsRepository.isFeatureEnabled();
+                && FolderPlayerService.CURRENT.playing
+                && !settingsRepository.isFeatureEnabled()
+                && !settingsRepository.isVolumePlayerSkipEnabled();
     }
 
     private void handlePlayerGesturePress(int keyCode) {

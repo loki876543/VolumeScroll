@@ -68,6 +68,8 @@ public class MainActivity extends AppCompatActivity {
     private static final int REQUEST_PICK_MUSIC_FOLDER = 1005;
 
     private MaterialSwitch appFilterSwitch;
+    private MaterialSwitch volumePlayerSkipSwitch;
+    private TextView textVolumePlayerSkipHint;
     private com.google.android.material.card.MaterialCardView cardSteps;
     private LinearLayout calendarContainer;
     private LinearLayout calendarGrid;
@@ -142,6 +144,8 @@ public class MainActivity extends AppCompatActivity {
 
         this.appFilterSwitch = findViewById(R.id.switchAppFilter);
         this.dualKeyToggleSwitch = findViewById(R.id.switchDualKeyToggle);
+        this.volumePlayerSkipSwitch = findViewById(R.id.switchVolumePlayerSkip);
+        this.textVolumePlayerSkipHint = findViewById(R.id.textVolumePlayerSkipHint);
         this.cardSteps = findViewById(R.id.cardSteps);
         this.stepStatsText = findViewById(R.id.textStepStats);
         this.stepTabs = findViewById(R.id.stepTabs);
@@ -188,6 +192,7 @@ public class MainActivity extends AppCompatActivity {
 
         this.appFilterSwitch.setOnCheckedChangeListener(this::onAppFilterChecked);
         this.dualKeyToggleSwitch.setOnCheckedChangeListener(this::onDualKeyChecked);
+        this.volumePlayerSkipSwitch.setOnCheckedChangeListener(this::onVolumePlayerSkipChecked);
 
         this.stepTabs.addOnButtonCheckedListener(
                 (MaterialButtonToggleGroup group, int checkedId, boolean isChecked) -> {
@@ -341,6 +346,7 @@ public class MainActivity extends AppCompatActivity {
 
         appFilterSwitch.setChecked(appFilterEnabled);
         dualKeyToggleSwitch.setChecked(settingsRepository.isShortcutToggleEnabled());
+        volumePlayerSkipSwitch.setChecked(settingsRepository.isVolumePlayerSkipEnabled());
         pressesSlider.setValue(presses);
         pressesValueText.setText(String.valueOf(presses));
 
@@ -375,6 +381,8 @@ public class MainActivity extends AppCompatActivity {
         MaterialButton selectAppsButton = findViewById(R.id.buttonSelectApps);
 
         dualKeyToggleSwitch.setEnabled(serviceEnabled);
+        volumePlayerSkipSwitch.setEnabled(serviceEnabled);
+        textVolumePlayerSkipHint.setEnabled(serviceEnabled);
         appFilterSwitch.setEnabled(appFilterToggleEnabled);
         selectAppsButton.setEnabled(appPickerEnabled);
         pressesSlider.setEnabled(serviceEnabled);
@@ -386,6 +394,8 @@ public class MainActivity extends AppCompatActivity {
         float appPickerAlpha = appPickerEnabled ? 1.0f : 0.45f;
 
         dualKeyToggleSwitch.setAlpha(dim);
+        volumePlayerSkipSwitch.setAlpha(dim);
+        textVolumePlayerSkipHint.setAlpha(dim);
         appFilterSwitch.setAlpha(appFilterAlpha);
         selectAppsButton.setAlpha(appPickerAlpha);
         pressesSlider.setAlpha(dim);
@@ -404,6 +414,10 @@ public class MainActivity extends AppCompatActivity {
 
     private void onDualKeyChecked(CompoundButton buttonView, boolean isChecked) {
         settingsRepository.setShortcutToggleEnabled(isChecked);
+    }
+
+    private void onVolumePlayerSkipChecked(CompoundButton buttonView, boolean isChecked) {
+        settingsRepository.setVolumePlayerSkipEnabled(isChecked);
     }
 
     // ------------------------------------------------------------------
