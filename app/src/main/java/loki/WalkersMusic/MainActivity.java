@@ -347,6 +347,7 @@ public class MainActivity extends AppCompatActivity {
         appFilterSwitch.setChecked(appFilterEnabled);
         dualKeyToggleSwitch.setChecked(settingsRepository.isShortcutToggleEnabled());
         volumePlayerSkipSwitch.setChecked(settingsRepository.isVolumePlayerSkipEnabled());
+        updateVolumeSkipHint();
         pressesSlider.setValue(presses);
         pressesValueText.setText(String.valueOf(presses));
 
@@ -373,6 +374,15 @@ public class MainActivity extends AppCompatActivity {
 
         boolean serviceEnabled = updateServiceStatus();
         updateSettingsEnabledState(serviceEnabled, appFilterEnabled);
+    }
+
+    private void updateVolumeSkipHint() {
+        String hint = getString(R.string.hint_volume_player_skip);
+        if (SystemVolumeKeyLongPress.isSupported()
+                && !SystemVolumeKeyLongPress.hasPermission(this)) {
+            hint += "\n\n" + getString(R.string.hint_volume_player_skip_adb);
+        }
+        textVolumePlayerSkipHint.setText(hint);
     }
 
     private void updateSettingsEnabledState(boolean serviceEnabled, boolean appFilterEnabled) {

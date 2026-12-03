@@ -3,6 +3,7 @@
     <string name="label_dual_key_toggle">Use both volume buttons to switch random</string>
     <string name="label_volume_player_skip">Long-press volume to skip tracks</string>
     <string name="hint_volume_player_skip">While music plays: short press changes volume, long-press skips track. Volume scrolling pauses during playback.</string>
+    <string name="hint_volume_player_skip_adb">Screen-off control needs a one-time ADB grant:\nadb shell pm grant loki.WalkersMusic android.permission.SET_VOLUME_KEY_LONG_PRESS_LISTENER</string>
     <string name="label_presses_per_page">Volume presses per screen</string>
     <string name="label_app_filter">Only scroll in selected apps</string>
     <string name="label_select_apps">Select apps</string>

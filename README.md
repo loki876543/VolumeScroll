@@ -51,6 +51,16 @@ Using an Accessibility Service is the only way to do this.
 
 The same service also lets the volume keys control the built-in folder player: a short press adjusts media volume and a long press skips tracks while music is playing. The app doesn't need network permission and you can inspect the code yourself.
 
+### Screen-off track skipping
+
+Android routes volume keys around the accessibility pipeline while the screen is off and the keyguard is showing. On Android 10+ the player uses the system volume-key long-press listener for that case. Android protects it with a development permission, so grant it once over ADB after installing:
+
+```bash
+adb shell pm grant loki.WalkersMusic android.permission.SET_VOLUME_KEY_LONG_PRESS_LISTENER
+```
+
+Short presses still change the media volume. The two-button random toggle keeps working while the screen is on.
+
 ## Build (Developer)
 
 ### Requirements
