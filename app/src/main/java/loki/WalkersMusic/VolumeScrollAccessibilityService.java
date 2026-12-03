@@ -15,6 +15,7 @@ import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.os.VibratorManager;
 import android.util.DisplayMetrics;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
@@ -47,6 +48,7 @@ import java.util.Set;
  */
 public class VolumeScrollAccessibilityService extends AccessibilityService {
 
+    private static final String TAG = "LokiVolumeKeys";
     private static final long CHORD_WINDOW_MS = 50L;
     /** How close the two volume keys must be pressed to count as a chord (player mode). */
     private static final long PLAYER_CHORD_WINDOW_MS = 350L;
@@ -84,6 +86,7 @@ public class VolumeScrollAccessibilityService extends AccessibilityService {
     private boolean playerSkipTriggered = false;
     private boolean playerSkipChordConsumed = false;
     private int playerSkipKeyCode = KeyEvent.KEYCODE_UNKNOWN;
+    private long playerSkipDownAt = 0L;
     private Runnable playerSkipRunnable;
 
     private View feedbackOverlayView;
@@ -147,6 +150,15 @@ public class VolumeScrollAccessibilityService extends AccessibilityService {
             return super.onKeyEvent(event);
         }
 
+        boolean interactive = powerManager != null && powerManager.isInteractive();
+        Log.i(TAG, "key=" + keyCode + " action=" + event.getAction()
+                + " repeat=" + event.getRepeatCount()
+                + " interactive=" + interactive
+                + " playingNow=" + FolderPlayerService.isPlayingNow()
+                + " snapshot=" + FolderPlayerService.CURRENT.playing
+                + " mode=" + (audioManager != null ? audioManager.getMode() : -1)
+                + " skipPref=" + settingsRepository.isVolumePlayerSkipEnabled());
+
         if (event.getAction() == KeyEvent.ACTION_DOWN) {
             setPressedState(keyCode, true);
         } else if (event.getAction() == KeyEvent.ACTION_UP) {
@@ -169,7 +181,11 @@ public class VolumeScrollAccessibilityService extends AccessibilityService {
             }
 
             if (event.getRepeatCount() > 0) {
-                return playerGestureMode || screenOnPlayerMode || featureEnabled;
+                // Only swallow repeats when we actually own the key (player
+                // gestures or scrolling). With the screen off and no player,
+                // let the system keep adjusting the volume.
+                return playerGestureMode || screenOnPlayerMode
+                        || (featureEnabled && interactive);
             }
 
             if (playerGestureMode || screenOnPlayerMode) {
@@ -328,16 +344,35 @@ public class VolumeScrollAccessibilityService extends AccessibilityService {
      * can skip tracks.
      */
     private boolean isPlayerSkipMode() {
-        return settingsRepository.isVolumePlayerSkipEnabled()
-                && FolderPlayerService.CURRENT.playing
-                && (audioManager == null
-                || audioManager.getMode() == AudioManager.MODE_NORMAL);
+        if (!settingsRepository.isVolumePlayerSkipEnabled() || !isPlayerActiveForSkip()) {
+            return false;
+        }
+        // During calls the volume keys belong to the call stream.
+        int mode = audioManager != null ? audioManager.getMode() : AudioManager.MODE_NORMAL;
+        return mode != AudioManager.MODE_IN_CALL
+                && mode != AudioManager.MODE_IN_COMMUNICATION;
+    }
+
+    /**
+     * True when either the live service field or the published snapshot
+     * reports playback. Reading both keeps the gesture usable if one of them
+     * is momentarily out of date.
+     */
+    private boolean isPlayerActiveForSkip() {
+        return FolderPlayerService.isPlayingNow() || FolderPlayerService.CURRENT.playing;
     }
 
     private void handlePlayerSkipDown(KeyEvent event) {
         int keyCode = event.getKeyCode();
         if (event.getRepeatCount() > 0) {
-            return; // the long-press timer performs the action
+            // The posted timer normally performs the action. Repeats are a
+            // second trigger in case the main looper is stalled while the
+            // screen is off: once the key has been held long enough, skip.
+            if (playerSkipKeyActive && !playerSkipTriggered
+                    && SystemClock.uptimeMillis() - playerSkipDownAt >= PLAYER_SKIP_LONG_PRESS_MS) {
+                triggerPlayerSkip();
+            }
+            return;
         }
 
         boolean otherPressed = keyCode == KeyEvent.KEYCODE_VOLUME_UP
@@ -359,19 +394,35 @@ public class VolumeScrollAccessibilityService extends AccessibilityService {
         playerSkipKeyActive = true;
         playerSkipTriggered = false;
         playerSkipKeyCode = keyCode;
+        playerSkipDownAt = SystemClock.uptimeMillis();
         playerSkipRunnable = () -> {
-            if (!playerSkipKeyActive || !FolderPlayerService.CURRENT.playing) {
-                return;
-            }
-            playerSkipTriggered = true;
             playerSkipRunnable = null;
-            FolderPlayerService.startCommand(this,
-                    keyCode == KeyEvent.KEYCODE_VOLUME_UP
-                            ? FolderPlayerService.ACTION_NEXT
-                            : FolderPlayerService.ACTION_PREV);
-            vibratePlayerFeedback();
+            triggerPlayerSkip();
         };
         handler.postDelayed(playerSkipRunnable, PLAYER_SKIP_LONG_PRESS_MS);
+    }
+
+    /** Performs a pending track skip if the volume key is still held. */
+    private void triggerPlayerSkip() {
+        if (!playerSkipKeyActive || playerSkipTriggered) {
+            return;
+        }
+        if (!isPlayerActiveForSkip()) {
+            Log.i(TAG, "skip suppressed: player no longer playing");
+            return;
+        }
+        int keyCode = playerSkipKeyCode;
+        playerSkipTriggered = true;
+        if (playerSkipRunnable != null) {
+            handler.removeCallbacks(playerSkipRunnable);
+            playerSkipRunnable = null;
+        }
+        Log.i(TAG, "long-press skip key=" + keyCode);
+        FolderPlayerService.startCommand(this,
+                keyCode == KeyEvent.KEYCODE_VOLUME_UP
+                        ? FolderPlayerService.ACTION_NEXT
+                        : FolderPlayerService.ACTION_PREV);
+        vibratePlayerFeedback();
     }
 
     private void handlePlayerSkipUp(KeyEvent event) {
@@ -395,6 +446,7 @@ public class VolumeScrollAccessibilityService extends AccessibilityService {
         if (!triggered) {
             // The key-down was consumed to distinguish a tap from a hold.
             // Apply the volume step now, exactly as the system would have.
+            Log.i(TAG, "short press volume key=" + keyCode);
             adjustMediaVolume(keyCode == KeyEvent.KEYCODE_VOLUME_UP
                     ? AudioManager.ADJUST_RAISE : AudioManager.ADJUST_LOWER);
         }
@@ -404,6 +456,7 @@ public class VolumeScrollAccessibilityService extends AccessibilityService {
         playerSkipKeyActive = false;
         playerSkipTriggered = false;
         playerSkipKeyCode = KeyEvent.KEYCODE_UNKNOWN;
+        playerSkipDownAt = 0L;
         if (playerSkipRunnable != null) {
             handler.removeCallbacks(playerSkipRunnable);
             playerSkipRunnable = null;

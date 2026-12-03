@@ -98,6 +98,16 @@ public class FolderPlayerService extends Service {
         return sInstance != null;
     }
 
+    /**
+     * Live playback check that reads the running service directly instead of
+     * the published snapshot. The accessibility service uses this so volume
+     * long-presses keep working even if the snapshot is momentarily stale.
+     */
+    public static boolean isPlayingNow() {
+        FolderPlayerService service = sInstance;
+        return service != null && service.playing;
+    }
+
     /** Sends a command to the player; only meaningful while isRunning() is true. */
     public static void startCommand(Context context, String action) {
         try {
