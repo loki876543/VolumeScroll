@@ -59,6 +59,21 @@
   },
   "new_repos": {
     "seen": [
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89805628",
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89797677",
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89785584",
+      "github:faeldukewyn/lua-data-assetto-rpocket-corsa",
+      "github:miccosp/tracklimits-releases",
+      "github:jheansel-gif/monaco-rl",
+      "github:silxyst/lmdh-hud",
+      "github:rhythmerc/open-ac",
+      "github:mishan/lapseer",
+      "github:988strelizia/rfactor",
+      "github:felipepilotoo/pilotapp",
+      "github:neke1031/lmu-garage",
+      "github:s1mpdown/lmu-scheduler",
+      "github:avix3d/avix",
+      "github:kareltlach/bestlaps-collector",
       "github:gloarb/assettocorsapsvr2linux",
       "github:jerrywhites/ac-real-road-track",
       "github:skracing2727/rf2skroverlay",
@@ -174,8 +189,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-02 17:13",
-  "last_check_epoch": 1796231388.1704874,
+  "checked_at": "2026-12-03 07:54",
+  "last_check_epoch": 1796284266.125223,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
