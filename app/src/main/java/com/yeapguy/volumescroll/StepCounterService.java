@@ -242,8 +242,12 @@ public class StepCounterService extends Service implements SensorEventListener {
 
     private void onStepDetected(long stepMs, long nowMs) {
         // Per-step minute bucket: detector timestamps stay accurate even for
-        // batched delivery, unlike counter deltas.
-        this.store.addDetectedStep(stepMs);
+        // batched delivery, unlike counter deltas. Sensor timestamps are
+        // elapsedRealtime (ms since boot), so translate them to wall-clock
+        // epoch before bucketing by minute of day (1970 + uptime would show
+        // up as a bogus 03:18 stint).
+        long wallMs = System.currentTimeMillis() + (stepMs - nowMs);
+        this.store.addDetectedStep(wallMs);
         if (this.sessionFirstStepElapsed == 0L) {
             this.sessionFirstStepElapsed = nowMs;
             this.sessionSteps = 0;
