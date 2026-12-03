@@ -424,14 +424,19 @@
                         android:paddingEnd="2dp"
                         android:text="@string/player_btn_bookmark"
                         android:minHeight="40dp"
-                        android:textSize="15sp" />
+                        android:maxLines="1"
+                        android:textSize="15sp"
+                        app:autoSizeMaxTextSize="15sp"
+                        app:autoSizeMinTextSize="10sp"
+                        app:autoSizeStepGranularity="1sp"
+                        app:autoSizeTextType="uniform" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/buttonPlayerFiles"
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1.4"
+                        android:layout_weight="1"
                         android:insetLeft="2dp"
                         android:insetRight="2dp"
                         android:minWidth="0dp"

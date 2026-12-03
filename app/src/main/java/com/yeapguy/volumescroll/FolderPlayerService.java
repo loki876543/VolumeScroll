@@ -826,11 +826,14 @@ public class FolderPlayerService extends Service {
     /**
      * Folder switching works on every level and is never a dead button. From
      * a folder like "Rock/live" it goes to the next subfolder of "Rock"
-     * (siblings). When the current level has nothing to switch to (no
-     * sibling folders with music), it falls back to cycling through ALL
-     * folders of the library \u2014 jumping somewhere is better than doing
-     * nothing. Folders are walked in order (never randomized); in random
-     * mode the target folder starts at a random file instead of the first.
+     * (siblings). When the current level has no sibling folders with music,
+     * it climbs the folder tree: each ancestor level is searched for the next
+     * folder after the branch we are coming from, so the user lands on a
+     * higher-level folder instead of an arbitrary one. Only when no ancestor
+     * level has an alternative does it fall back to cycling through ALL
+     * folders of the library. Folders are walked in order (never randomized);
+     * in random mode the target folder starts at a random file instead of
+     * the first.
      */
     private void switchFolder(int direction) {
         ensureLibrary();
@@ -840,15 +843,40 @@ public class FolderPlayerService extends Service {
         }
         folderIdx = clampFolder(folderIdx);
         trackIdx = clampTrack(folderIdx, trackIdx);
-        String currentParent = parentPrefix(folders.get(folderIdx).name);
-        List<Integer> level = folderIndicesAtLevel(currentParent);
-        if (level.size() <= 1 || !level.contains(folderIdx)) {
-            // No siblings at this level (or stale index): cycle the whole
-            // library instead of doing nothing.
-            level = new ArrayList<>();
-            for (int i = 0; i < folders.size(); i++) {
-                level.add(i);
+        String currentName = folders.get(folderIdx).name;
+        String parent = parentPrefix(currentName);
+
+        // 1) Siblings at the current level: the usual Folder+/Folder- step.
+        List<Integer> level = folderIndicesAtLevel(parent);
+        if (level.size() > 1 && level.contains(folderIdx)) {
+            int pos = level.indexOf(folderIdx);
+            playFolder(level.get((pos + direction + level.size()) % level.size()));
+            return;
+        }
+
+        // 2) No siblings: climb the tree. At each ancestor level the position
+        // of the branch we are coming from decides the next folder. Name
+        // comparison also works when an intermediate folder holds no audio
+        // files and therefore has no entry of its own in the library.
+        String branch = currentName;
+        while (!parent.isEmpty()) {
+            branch = parent;
+            parent = parentPrefix(parent);
+            level = folderIndicesAtLevel(parent);
+            if (level.isEmpty()) {
+                continue;
             }
+            int next = nextBranchAtLevel(level, branch, direction);
+            if (next >= 0) {
+                playFolder(next);
+                return;
+            }
+        }
+
+        // 3) Last resort: cycle the whole library so the button never dies.
+        level = new ArrayList<>();
+        for (int i = 0; i < folders.size(); i++) {
+            level.add(i);
         }
         if (level.size() <= 1) {
             // Single-folder library: nowhere to switch.
@@ -859,9 +887,43 @@ public class FolderPlayerService extends Service {
         if (pos < 0) {
             pos = 0;
         }
-        int next = level.get((pos + direction + level.size()) % level.size());
-        int startTrack = random ? randomTrackIndex(next) : 0;
-        doPlay(next, startTrack, 0);
+        playFolder(level.get((pos + direction + level.size()) % level.size()));
+    }
+
+    /** Plays folder f from its first track (a random one in random mode). */
+    private void playFolder(int f) {
+        int startTrack = random ? randomTrackIndex(f) : 0;
+        doPlay(f, startTrack, 0);
+    }
+
+    /**
+     * The folder of {@code level} that comes next ({@code direction > 0}) or
+     * previous after {@code branch}, wrapping at the ends, or -1 when the
+     * level is empty. The branch itself needs no entry: names are compared,
+     * so "Rock" is found even when only "Rock/live" exists in the library.
+     */
+    private int nextBranchAtLevel(List<Integer> level, String branch, int direction) {
+        if (level.isEmpty()) {
+            return -1;
+        }
+        int previous = -1;
+        for (int i = 0; i < level.size(); i++) {
+            String name = folders.get(level.get(i)).name;
+            int cmp = name.compareToIgnoreCase(branch);
+            if (direction > 0) {
+                if (cmp > 0) {
+                    return level.get(i);
+                }
+            } else if (cmp < 0) {
+                previous = level.get(i);
+            }
+        }
+        if (direction > 0) {
+            // Nothing after the branch: wrap to the first folder of the level.
+            return level.get(0);
+        }
+        // Nothing before the branch: wrap to the last folder of the level.
+        return previous >= 0 ? previous : level.get(level.size() - 1);
     }
 
     /** A random track index of the given folder. */

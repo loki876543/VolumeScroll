@@ -65,6 +65,7 @@ public class MainActivity extends AppCompatActivity {
     private static final int REQUEST_PERMISSIONS_PLAYER = 1001;
     private static final int REQUEST_PERMISSIONS_STEPS = 1002;
     private static final int REQUEST_PICK_MUSIC_FILES = 1004;
+    private static final int REQUEST_PICK_MUSIC_FOLDER = 1005;
 
     private MaterialSwitch appFilterSwitch;
     private com.google.android.material.card.MaterialCardView cardSteps;
@@ -250,6 +251,10 @@ public class MainActivity extends AppCompatActivity {
         this.playerFolderNextButton.setOnClickListener(v -> sendPlayerCommand(FolderPlayerService.ACTION_NEXT_FOLDER));
         this.playerRandomButton.setOnClickListener(v -> sendPlayerCommand(FolderPlayerService.ACTION_TOGGLE_RANDOM));
         this.playerFilesButton.setOnClickListener(v -> openSystemFilePicker());
+        this.playerFilesButton.setOnLongClickListener(v -> {
+            openSystemFolderPicker();
+            return true;
+        });
         this.playerBookmarkButton.setOnClickListener(v -> onPlayerBookmarkClicked());
         attachTrackSwipeSeek();
         attachLoopSecondsSwipe();
@@ -996,6 +1001,28 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQUEST_PICK_MUSIC_FOLDER && resultCode == RESULT_OK && data != null) {
+            Uri treeUri = data.getData();
+            if (treeUri == null) {
+                return;
+            }
+            try {
+                final int takeFlags = data.getFlags()
+                        & (Intent.FLAG_GRANT_READ_URI_PERMISSION
+                        | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+                getContentResolver().takePersistableUriPermission(treeUri, takeFlags);
+            } catch (RuntimeException ignored) {
+                // Grant may already be held; the player will tell if not.
+            }
+            // A picked folder replaces every other source: the tree is scanned
+            // recursively and the remembered folder/track is restored when found.
+            settingsRepository.setPlayerTreeUri(treeUri.toString());
+            settingsRepository.setPlayerFileUris(null);
+            settingsRepository.setPlayerFolderDir(null);
+            settingsRepository.setPlayerStartFile(null);
+            deliverPlayerCommand(FolderPlayerService.ACTION_RELOAD);
+            return;
+        }
         if (requestCode == REQUEST_PICK_MUSIC_FILES && resultCode == RESULT_OK && data != null) {
             List<Uri> uris = new ArrayList<>();
             if (data.getClipData() != null) {
@@ -1065,6 +1092,22 @@ public class MainActivity extends AppCompatActivity {
             intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"audio/*", "video/*"});
             intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
             startActivityForResult(intent, REQUEST_PICK_MUSIC_FILES);
+        } catch (RuntimeException e) {
+            Toast.makeText(this, R.string.player_status_no_music, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    /**
+     * Opens the system folder selector (long-press on Select). The chosen tree
+     * is scanned recursively: its subfolders with audio files become the
+     * player folders and the selection is persisted across restarts.
+     */
+    private void openSystemFolderPicker() {
+        try {
+            Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+            startActivityForResult(intent, REQUEST_PICK_MUSIC_FOLDER);
         } catch (RuntimeException e) {
             Toast.makeText(this, R.string.player_status_no_music, Toast.LENGTH_SHORT).show();
         }
