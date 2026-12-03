@@ -144,7 +144,7 @@
                             android:textColor="?attr/colorOnSurfaceVariant" />
                     </LinearLayout>
 
-                    <com.yeapguy.volumescroll.MinuteGraphView
+                    <loki.WalkersMusic.MinuteGraphView
                         android:id="@+id/minuteGraph"
                         android:layout_width="match_parent"
                         android:layout_height="72dp"

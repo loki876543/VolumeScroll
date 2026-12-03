@@ -1,4 +1,4 @@
-package com.yeapguy.volumescroll;
+package loki.WalkersMusic;
 
 import android.graphics.drawable.Icon;
 import android.os.Build;

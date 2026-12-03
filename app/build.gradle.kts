@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.yeapguy.volumescroll"
+    namespace = "loki.WalkersMusic"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -11,13 +11,13 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.yeapguy.volumescroll"
+        applicationId = "loki.WalkersMusic"
         // Android 9 (API 28) is the minimum supported version. All features used
         // by the app are available from API 28 onwards.
         minSdk = 28
         targetSdk = 28
-        versionCode = 20
-        versionName = "1.9.2-pie"
+        versionCode = 1
+        versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

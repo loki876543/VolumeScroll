@@ -1,4 +1,4 @@
-package com.yeapguy.volumescroll;
+package loki.WalkersMusic;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -62,26 +62,26 @@ import java.util.concurrent.Executors;
  */
 public class FolderPlayerService extends Service {
 
-    public static final String ACTION_START = "com.yeapguy.volumescroll.player.START";
-    public static final String ACTION_TOGGLE = "com.yeapguy.volumescroll.player.TOGGLE_PLAY_PAUSE";
-    public static final String ACTION_NEXT = "com.yeapguy.volumescroll.player.NEXT_TRACK";
-    public static final String ACTION_PREV = "com.yeapguy.volumescroll.player.PREV_TRACK";
-    public static final String ACTION_NEXT_FOLDER = "com.yeapguy.volumescroll.player.NEXT_FOLDER";
-    public static final String ACTION_PREV_FOLDER = "com.yeapguy.volumescroll.player.PREV_FOLDER";
-    public static final String ACTION_REWIND_5S = "com.yeapguy.volumescroll.player.REWIND_5S";
-    public static final String ACTION_FORWARD = "com.yeapguy.volumescroll.player.FORWARD";
-    public static final String ACTION_TOGGLE_LOOP_5S = "com.yeapguy.volumescroll.player.TOGGLE_LOOP_5S";
-    public static final String ACTION_SEEK = "com.yeapguy.volumescroll.player.SEEK";
-    public static final String ACTION_SEEK_TO = "com.yeapguy.volumescroll.player.SEEK_TO";
+    public static final String ACTION_START = "loki.WalkersMusic.player.START";
+    public static final String ACTION_TOGGLE = "loki.WalkersMusic.player.TOGGLE_PLAY_PAUSE";
+    public static final String ACTION_NEXT = "loki.WalkersMusic.player.NEXT_TRACK";
+    public static final String ACTION_PREV = "loki.WalkersMusic.player.PREV_TRACK";
+    public static final String ACTION_NEXT_FOLDER = "loki.WalkersMusic.player.NEXT_FOLDER";
+    public static final String ACTION_PREV_FOLDER = "loki.WalkersMusic.player.PREV_FOLDER";
+    public static final String ACTION_REWIND_5S = "loki.WalkersMusic.player.REWIND_5S";
+    public static final String ACTION_FORWARD = "loki.WalkersMusic.player.FORWARD";
+    public static final String ACTION_TOGGLE_LOOP_5S = "loki.WalkersMusic.player.TOGGLE_LOOP_5S";
+    public static final String ACTION_SEEK = "loki.WalkersMusic.player.SEEK";
+    public static final String ACTION_SEEK_TO = "loki.WalkersMusic.player.SEEK_TO";
     public static final String EXTRA_SEEK_MS = "seek_ms";
-    public static final String ACTION_SET_LOOP_SECONDS = "com.yeapguy.volumescroll.player.SET_LOOP_SECONDS";
+    public static final String ACTION_SET_LOOP_SECONDS = "loki.WalkersMusic.player.SET_LOOP_SECONDS";
     public static final String EXTRA_LOOP_SECONDS = "loop_seconds";
-    public static final String ACTION_TOGGLE_RANDOM = "com.yeapguy.volumescroll.player.TOGGLE_RANDOM";
-    public static final String ACTION_ADD_BOOKMARK = "com.yeapguy.volumescroll.player.ADD_BOOKMARK";
-    public static final String ACTION_PLAY_BOOKMARK = "com.yeapguy.volumescroll.player.PLAY_BOOKMARK";
+    public static final String ACTION_TOGGLE_RANDOM = "loki.WalkersMusic.player.TOGGLE_RANDOM";
+    public static final String ACTION_ADD_BOOKMARK = "loki.WalkersMusic.player.ADD_BOOKMARK";
+    public static final String ACTION_PLAY_BOOKMARK = "loki.WalkersMusic.player.PLAY_BOOKMARK";
     public static final String EXTRA_TRACK_KEY = "track_key";
-    public static final String ACTION_RELOAD = "com.yeapguy.volumescroll.player.RELOAD_LIBRARY";
-    public static final String ACTION_STOP = "com.yeapguy.volumescroll.player.STOP";
+    public static final String ACTION_RELOAD = "loki.WalkersMusic.player.RELOAD_LIBRARY";
+    public static final String ACTION_STOP = "loki.WalkersMusic.player.STOP";
     /** Content-intent extra: the notification was tapped — open the player UI. */
     public static final String EXTRA_OPEN_PLAYER = "open_player";
 
