@@ -154,9 +154,12 @@ def fetch(sub: str, limit: int):
     body, code = "", "0"
     for host in ("www.reddit.com", "old.reddit.com"):
         url = f"https://{host}/r/{sub}/new/.rss?limit={limit}"
-        out = subprocess.run(["curl", "-s", "-w", "\n%{http_code}", "-A", UA, url],
-                             capture_output=True, text=True, timeout=60)
-        text = out.stdout
+        try:
+            out = subprocess.run(["curl", "-s", "-w", "\n%{http_code}", "-A", UA, url],
+                                 capture_output=True, text=True, timeout=60)
+            text = out.stdout
+        except (subprocess.TimeoutExpired, OSError):
+            continue
         code = text.rsplit("\n", 1)[-1].strip() if "\n" in text else "0"
         body = text.rsplit("\n", 1)[0] if "\n" in text else text
         if "<feed" in body:
@@ -200,10 +203,14 @@ def upd_epoch(entry):
 def fetch_url(url: str, attempts: int = 3):
     """Generic fetch-with-retry returning text that looks like an Atom feed."""
     for i in range(attempts):
-        out = subprocess.run(["curl", "-s", "-A", UA, url],
-                             capture_output=True, text=True, timeout=60)
-        if "<feed" in out.stdout:
-            return out.stdout
+        try:
+            out = subprocess.run(["curl", "-s", "-A", UA, url],
+                                 capture_output=True, text=True, timeout=60)
+            text = out.stdout
+        except (subprocess.TimeoutExpired, OSError):
+            text = ""
+        if "<feed" in text:
+            return text
         time.sleep(5 + 10 * i)
     return None
 
@@ -251,8 +258,11 @@ def check_youtube(state: dict, now_epoch: float):
     for name, feed_url in YT_FEEDS.items():
         out = ""
         for i in range(3):
-            out = subprocess.run(["curl", "-s", "-A", UA, feed_url],
-                                 capture_output=True, text=True, timeout=60).stdout
+            try:
+                out = subprocess.run(["curl", "-s", "-A", UA, feed_url],
+                                     capture_output=True, text=True, timeout=60).stdout
+            except (subprocess.TimeoutExpired, OSError):
+                out = ""
             if "<feed" in out:
                 break
             time.sleep(5 + 10 * i)
