@@ -11,6 +11,9 @@
   "youtube": {
     "NatterNet": {
       "seen_ids": [
+        "56IQbMAHdZQ",
+        "SHNzcAi36rU",
+        "OkVSNQe_fYo",
         "1pwZsWz14JI",
         "n_AynUlRX80",
         "DZcvp7ilhDs",
@@ -22,12 +25,9 @@
         "mFYROYRrD40",
         "tCV5sHbyZXo",
         "SLLy-tkdX9o",
-        "CdvHau0nxxo",
-        "R5jsK1O0FZ8",
-        "vMY8oWDKL_U",
-        "DSk6ZcNMU1Q"
+        "CdvHau0nxxo"
       ],
-      "newest_published": "2026-12-02T07:59:29+00:00"
+      "newest_published": "2026-12-05T02:25:52+00:00"
     }
   },
   "atom": {
@@ -59,6 +59,35 @@
   },
   "new_repos": {
     "seen": [
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89904911",
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89896514",
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89890727",
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89880468",
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89866883",
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89853674",
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89846243",
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89835192",
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89818564",
+      "github:joexiaoshenjing27/assettocorsa-lan-launcher",
+      "github:devmalekx/assetto-corsa-app",
+      "github:linkr12/assetto-telemetry-coach",
+      "github:snow-paws-engineering/assetto-corsa-physics-studio",
+      "github:slickscode/assetto-corsa-mods-still-learning",
+      "github:lngforgotten/roadsmith-releases",
+      "github:kyujian0101-star/racetele",
+      "github:filipeak/lapbench",
+      "github:panshangru-netizen/trackworm",
+      "github:rcamacho11/genxrace",
+      "github:preseznik/rfactor1vr",
+      "github:skracing2727/rf2tinybridge",
+      "github:skracing2727/skrhudplayer",
+      "github:euclidespilon-neto/g2-rf27",
+      "github:pedrin0405/g2-des-sistemas-rf27",
+      "github:candymanhype/candyracing-releases",
+      "github:overhaulk/apextrace",
+      "github:julianmackrel/ai-race-engineer",
+      "github:atypik972/lmu-wheel-switcher",
+      "github:rishavghosh605/masters-course-notes",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89805628",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89797677",
       "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89785584",
@@ -189,8 +218,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-03 07:54",
-  "last_check_epoch": 1796284266.125223,
+  "checked_at": "2026-12-05 18:01",
+  "last_check_epoch": 1796493263.2453122,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
@@ -211,6 +240,7 @@
   },
   "pubg": {
     "seen_ids": [
+      "2026.12.04|Notice on Rewards for the November Collaboration and Additional Drops",
       "2026.12.02|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/23~11/29)",
       "2026.12.01|Map Service Report - Update 44.2",
       "2026.12.01|December Store Update 2026",
@@ -219,8 +249,7 @@
       "2026.11.25|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/16~11/22)",
       "2026.11.25|PUBG Fantasy: PGC 2026",
       "2026.11.20|PUBG x IVE Collaboration Model Improvements",
-      "2026.11.18|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/09~11/15)",
-      "2026.11.17|PUBG UNITED 2026 Event Page Now Live"
+      "2026.11.18|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/09~11/15)"
     ]
   }
 }
