@@ -11,6 +11,7 @@
   "youtube": {
     "NatterNet": {
       "seen_ids": [
+        "hrkJYoD2Ngg",
         "56IQbMAHdZQ",
         "SHNzcAi36rU",
         "OkVSNQe_fYo",
@@ -24,15 +25,19 @@
         "7zpGwwVNbUU",
         "mFYROYRrD40",
         "tCV5sHbyZXo",
-        "SLLy-tkdX9o",
-        "CdvHau0nxxo"
+        "SLLy-tkdX9o"
       ],
-      "newest_published": "2026-12-05T02:25:52+00:00"
+      "newest_published": "2026-12-06T02:01:46+00:00"
     }
   },
   "atom": {
     "snake-d-ha": {
       "seen_ids": [
+        "https://snake-d-ha.livejournal.com/2049726.html",
+        "https://snake-d-ha.livejournal.com/2049315.html",
+        "https://snake-d-ha.livejournal.com/2049105.html",
+        "https://snake-d-ha.livejournal.com/2048942.html",
+        "https://snake-d-ha.livejournal.com/2048704.html",
         "https://snake-d-ha.livejournal.com/2048287.html",
         "https://snake-d-ha.livejournal.com/2048153.html",
         "https://snake-d-ha.livejournal.com/2047779.html",
@@ -47,18 +52,21 @@
         "https://snake-d-ha.livejournal.com/2045664.html",
         "https://snake-d-ha.livejournal.com/2045066.html",
         "https://snake-d-ha.livejournal.com/2044791.html",
-        "https://snake-d-ha.livejournal.com/2044647.html",
-        "https://snake-d-ha.livejournal.com/2044385.html",
-        "https://snake-d-ha.livejournal.com/2044033.html",
-        "https://snake-d-ha.livejournal.com/2043666.html",
-        "https://snake-d-ha.livejournal.com/2043608.html",
-        "https://snake-d-ha.livejournal.com/2043293.html"
+        "https://snake-d-ha.livejournal.com/2044647.html"
       ],
-      "newest_updated": "2026-12-01T22:49:57Z"
+      "newest_updated": "2026-12-06T02:06:13Z"
     }
   },
   "new_repos": {
     "seen": [
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89928569",
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89922635",
+      "github:pringa96/ace-liveries",
+      "github:poropi/ac_dash_no_1_emperor",
+      "github:retromodding90/open-rfactor",
+      "github:skracing2727/rf2simhubbridge",
+      "github:monervana/lmu-tablet",
+      "github:carlie-eddyyaw/7pse-mche-j9se-letl-l2mv-lmuy-t2ln-4fmk-upjl-qkb4-gnj",
       "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89904911",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89896514",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89890727",
@@ -218,8 +226,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-05 18:01",
-  "last_check_epoch": 1796493263.2453122,
+  "checked_at": "2026-12-06 04:57",
+  "last_check_epoch": 1796532860.233737,
   "subs": {
     "rfactor2": {
       "seen_ids": [],

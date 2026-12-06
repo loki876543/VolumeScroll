@@ -1,30 +1,23 @@
-=== 2026-12-05T20:54:23+03:00 ===
+=== 2026-12-06T07:54:20+03:00 ===
 INFO	github/ac-to-rf2	total=2	new=0
-YT_VIDEO	NatterNet	age=15.5h	Buckethead's AUDITION for RED HOT CHILI PEPPERS 😲 #buckethead #rhcp #guitar #music #facts #rock	https://www.youtube.com/shorts/56IQbMAHdZQ
-YT_VIDEO	NatterNet	age=40.2h	Buckethead SOFT BALLAD 🤘🏻 #guitar #music #buckethead #shorts #unmasked #gunsnroses #shred #smooth	https://www.youtube.com/shorts/SHNzcAi36rU
-YT_VIDEO	NatterNet	age=40.6h	Buckethead SMOOTH Riff 🤘🏻 #guitar #music #buckethead #shorts #unmasked #gunsnroses #shred #smooth	https://www.youtube.com/shorts/OkVSNQe_fYo
-INFO	youtube/NatterNet	total=15	new=3
-FAILED	atom/snake-d-ha
+YT_VIDEO	NatterNet	age=2.9h	Buckethead's STOLEN GUITARS 😲 #buckethead #guitar #music #facts #rock #unsolvedmystery #mystery	https://www.youtube.com/shorts/hrkJYoD2Ngg
+INFO	youtube/NatterNet	total=15	new=1
+ATOM_POST	snake-d-ha	age=2.8h	Китай как гегемон	Не первый раз с удивлением обнаруживаю, что на Китай натягивают шкуру и манеры Штатов, несмотря на принципиальные отличия их во всех смыслах. Орбита, сателлиты, влияние с интересами и так далее. На мой взгляд это крайне ошибочный подход. У Китая нет ни практики, ни стремления привлечь к себе людей или страны с чем бы то ни было для чего бы то ни было, и боже упаси как-то их поднимать, помочь или цивилизировать. У Китая есть Китай. И варвары разной степени полезности или вредности. Единственное вековечное стремление китайского государства — чтобы от него наконец все отстали. Очень его понимаю.
+ATOM_POST	snake-d-ha	age=24.9h	О производительности труда и теориях заговора — 2	К предыдущему. В тему Толкователь в кои-то веки выдал две хорошие картинки. Вот самая показательная. Тут были вопросы — что же в 1978-м такого магического случилось? Например, налоги на супербогачей в США, которые до этого были до 80%, спустили до 20%. И поехало.
+ATOM_POST	snake-d-ha	age=33.1h	О магии	Я думал, что малая авиация в GTA и подобных играх — просто компьютерное упрощение. Но нет! https://www.threads.com/share/P9yc82u4U ссылка — Обычный день на Аляске: пилот легкомоторного самолёта спокойно ждёт, пока проедут машины, чтобы взлететь прямо с шоссе 🛣️ На Аляске с дорогами туго, поэтому такие «вездеходы» (bush planes) там вместо обычных авто. Благодаря огромным шинам и особой конструкции крыла им нужно всего пара сотен метров для разбега — хоть с гравия, хоть с трассы. По местным законам взлетать с дорог общего пользования реально можно, главное — уступить дорогу автомобилям. — Вот вам и настоящий летающий автомобиль, а не та х@йня от Илона Маска. — Несколько сотен метров? Так у него что, 10 т груза на борту? Им хватит и 20 м. И дальше несколько крышесносящих видео, как мелкие самолеты без напряжения садятся буквально на полянку для шашлыка или на парковку заправки. Чистая магия для меня и полный слом парадигмы сакральности авиации.
+ATOM_POST	snake-d-ha	age=53.1h	О производительности труда и теориях заговора	Теории заговора любят все. Люди простые легко сваливают все свои неприятности на рептилоидов. Люди менее простые не менее легко объясняют все неприятные расчеты теориями заговоров жирных подвальщиков из Реддита. Кто-то в GTA6 догадывается Но иногда хочется что-нибудь такое запостить, покровосрывающее. Например, есть простая картинка. Это уже с учетом инфляции. Каждый час работы дает все больше результатов за счет технического прогресса. Жить от этого должно становиться все лучше, ведь правда ведь? Правда, но не для всех. Средний работник начал давать в 2,5 раза больше долларов на-гора, а вот зарабатывать стал больше на 20%. Кому же досталась разница?!? Об этом сложная наука экономика умалчивает. Но те, кто говорит, что еще полвека назад жили как-то честнее, однозначно должны носить шапочки из фольги.
+ATOM_POST	snake-d-ha	age=54.9h	О дотах	ChatGPT выпустил Dots - и это первый из больших их прорывов за этот год. Они наконец адаптировали OpenClaw. - Гайка, посмотри мою почту за последние несколько месяцев, дай мне перечень мусорных рассылок, что туда приходят, и поотписывайся от всех, кроме тех что я скажу оставить. - Гайка, задалбывай письмами про ХХХ поддержку банка, пиши по паре штук в день разного содержания, пока они не сдадутся. - Гайка, закажи мне в Юске три синих кресла с этого фото, добавь заехать их забрать в мой маршрут на вечер и пришли напоминалку, когда выезжать. Теперь это все работает. P. S. Давайте сюда названия своих дотов! P.P.S. - (босс - дот1) Так, банк снова хочет от нас документов. Нужна форма 1204. Подключай моих бездельников, пусть сделают ее до завтра! - (дот1 - дот12) Нужно сделать Ф1204 статус приоритетный срок до 9:00 05.12.26 специалист Иванов делает раздел 4 проверяет Петрова. - (дот12 - Кеша Иванов) Старый Ворчун снова хочет странного. Тебе нужно четвертый раздел 1204 сделать до завтра. Там работы часа на три реально, но нужно попасть в сроки. Почти все у нас есть, я посмотрела, только свести вместе и дать один запрос юристам. Я шаблон сделала, посмотри и отправляй, потом я еще их пингану. У тебя на четыре стоматолог, они как раз за это время успеют ответить - и до семи управишься, сразу отправишь Полине. И вечером мы ворвемся во вторую главу GTA! Примерно так это будет года через два максимум. Как ни странно, гораздо человечнее.
 INFO	pubg/news	total=10	matching=3	new=0
-NEW_REPO	github	AC	age=5.5h	rel=-	DevMalekx/assetto-corsa-app	galaxy app	https://github.com/DevMalekx/assetto-corsa-app
-NEW_REPO	github	AC	age=21.8h	rel=-	Linkr12/assetto-telemetry-coach		https://github.com/Linkr12/assetto-telemetry-coach
-NEW_REPO	github	AC	age=16.6h	rel=-	snow-paws-engineering/assetto-corsa-physics-studio	初代 Assetto Corsa の車両物理を可視化・編集する Windows 向けツール。CSP 設定の確認、タイヤ・サスペンション解析、INI・LUT の調整に対応。	https://github.com/snow-paws-engineering/assetto-corsa-physics-studio
-NEW_REPO	github	AC	age=16.0h	rel=-	SlicksCode/ASSETTO-CORSA-MODS-still-learning	im just tryna learn how to code tbh	https://github.com/SlicksCode/ASSETTO-CORSA-MODS-still-learning
-NEW_REPO	github	AC	age=20.2h	rel=v0.10.0	lngforgotten/roadsmith-releases	Downloads for Roadsmith, which makes Assetto Corsa tracks from real roads	https://github.com/lngforgotten/roadsmith-releases
-NEW_REPO	github	AC	age=4.9h	rel=-	kyujian0101-star/racetele	Telemetry analysis for F1 25/26 and Assetto Corsa (PC) — project showcase	https://github.com/kyujian0101-star/racetele
-NEW_REPO	github	AC	age=12.4h	rel=v0.8.0-beta.2	panshangru-netizen/TrackWorm	TrackWorm · 把真实道路做成神力科莎赛道。Build real roads and free-roam districts for Assetto Corsa. Edit by hand or review changes wit	https://github.com/panshangru-netizen/TrackWorm
-NEW_REPO	github	AC	age=19.2h	rel=-	rcamacho11/GenXRace	Your AI race engineer for Assetto Corsa. Reads live telemetry, calls one fix per corner on the straights, answers push-t	https://github.com/rcamacho11/GenXRace
-INFO	gh-search/AC	total=11	reported=8
-NEW_REPO	github	rF2	age=4.5h	rel=v0.1.2	preseznik/rFactor1VR	Stereo VR and a desktop launcher for rFactor (Steam 1.255): head-tracked cockpit through D3D9On12 and OpenXR, a mod arch	https://github.com/preseznik/rFactor1VR
-NEW_REPO	github	rF2	age=15.3h	rel=2026.12.05.1	skracing2727/rF2TinyBridge	TinyPedal's widgets drawn inside the rFactor 2 frame: keeps independent flip and VRR (unofficial add-on)	https://github.com/skracing2727/rF2TinyBridge
-INFO	gh-search/rF2	total=3	reported=2
+NEW_REPO	github	AC	age=10.0h	rel=-	Pringa96/ace-liveries	Assetto Corsa EVO content published via the Ronin Launcher.	https://github.com/Pringa96/ace-liveries
+NEW_REPO	github	AC	age=4.8h	rel=-	poropi/ac_dash_no_1_emperor	Assetto Corsa car mod: Dash No01 Emperor, a single-seat 4WD buggy (CC BY-NC 4.0)	https://github.com/poropi/ac_dash_no_1_emperor
+INFO	gh-search/AC	total=13	reported=2
+NEW_REPO	github	rF2	age=6.6h	rel=-	retromodding90/Open-rFactor	A complete recreation of the rFactor 1 engine, made in x64 with Vulkan. Needs your own copy of rFactor 1.	https://github.com/retromodding90/Open-rFactor
+NEW_REPO	github	rF2	age=9.9h	rel=-	skracing2727/rF2SimHubBridge	SimHub overlays drawn inside the rFactor 2 frame: keeps independent flip and VRR	https://github.com/skracing2727/rF2SimHubBridge
+INFO	gh-search/rF2	total=5	reported=2
 INFO	gh-search/rF2	total=0	reported=0
-INFO	gh-search/rF2	total=4	reported=0
-NEW_REPO	github	LMU	age=28.1h	rel=-	CandyManHype/CandyRacing-Releases	🏁 Overlays für Sim-Racing – Standings, Relative, Fuel-Rechner, Delta und mehr für iRacing und Le Mans Ultimate.	https://github.com/CandyManHype/CandyRacing-Releases
-NEW_REPO	github	LMU	age=0.2h	rel=-	overhaulk/ApexTrace	Live GT3 throttle and brake telemetry for Le Mans Ultimate, with a Windows overlay, distance-aligned reference laps, and	https://github.com/overhaulk/ApexTrace
-NEW_REPO	github	LMU	age=25.6h	rel=-	AtYPik972/Lmu-Wheel-Switcher	Utilitaire gratuit pour Le Mans Ultimate : change de volant/roue (GT3, LMP…) en un clic, sans éditer les fichiers du jeu	https://github.com/AtYPik972/Lmu-Wheel-Switcher
-INFO	gh-search/LMU	total=4	reported=3
-INFO	gh-search/LMU	total=2	reported=0
+INFO	gh-search/rF2	total=5	reported=0
+INFO	gh-search/LMU	total=4	reported=0
+INFO	gh-search/LMU	total=4	reported=0
 INFO	gitlab/AC	total=20	reported=0
 INFO	gitlab/rF2	total=20	reported=0
 INFO	gitlab/LMU	total=20	reported=0
