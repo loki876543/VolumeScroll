@@ -11,6 +11,7 @@
   "youtube": {
     "NatterNet": {
       "seen_ids": [
+        "vy_Iw8q4tTQ",
         "hrkJYoD2Ngg",
         "56IQbMAHdZQ",
         "SHNzcAi36rU",
@@ -24,10 +25,9 @@
         "UvBOv6_wcDY",
         "7zpGwwVNbUU",
         "mFYROYRrD40",
-        "tCV5sHbyZXo",
-        "SLLy-tkdX9o"
+        "tCV5sHbyZXo"
       ],
-      "newest_published": "2026-12-06T02:01:46+00:00"
+      "newest_published": "2026-12-07T01:34:32+00:00"
     }
   },
   "atom": {
@@ -59,6 +59,31 @@
   },
   "new_repos": {
     "seen": [
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89961680",
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89953894",
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89944540",
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89935229",
+      "github:saadbijapur20-dot/assettool",
+      "github:holloway-12/laptimes",
+      "github:jeanmgit/pure-gamma-noppf-",
+      "github:rotarymaster/assetto-corsa-installation-linux-bazzite-kde",
+      "github:pmzz1/ac-server-arm64",
+      "github:htearih/pitlane",
+      "github:ft5ftl/acr-ffb-plus",
+      "github:mdameenh/ac-dashboard",
+      "github:poon-kk/trackworm",
+      "github:befizzi/strecken-coach-releases",
+      "github:fredmayor88/acr-car-lab-companion",
+      "github:holdi601/3dheat-ext-acc",
+      "github:mdameenh/ac-recorder",
+      "github:holdi601/3dheat-ext-acevo",
+      "github:mikosh95/ac-corner-practice",
+      "github:fufu1856/rfactor1mobile",
+      "github:maple-glacier5/lmuv",
+      "github:thiago-sys/lmu-overlay-releases",
+      "github:joodyelgarhi710/roborally",
+      "github:joodyelgarhi710/football-team-resilience",
+      "github:v1ct0rde/ba-thesis-steam-self-publishing",
       "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89928569",
       "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89922635",
       "github:pringa96/ace-liveries",
@@ -226,8 +251,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-06 04:57",
-  "last_check_epoch": 1796532860.233737,
+  "checked_at": "2026-12-07 05:12",
+  "last_check_epoch": 1796619943.6955318,
   "subs": {
     "rfactor2": {
       "seen_ids": [],

@@ -1,23 +1,30 @@
-=== 2026-12-06T07:54:20+03:00 ===
+=== 2026-12-07T08:05:43+03:00 ===
 INFO	github/ac-to-rf2	total=2	new=0
-YT_VIDEO	NatterNet	age=2.9h	Buckethead's STOLEN GUITARS 😲 #buckethead #guitar #music #facts #rock #unsolvedmystery #mystery	https://www.youtube.com/shorts/hrkJYoD2Ngg
+YT_VIDEO	NatterNet	age=3.5h	BUCKETHEAD thinks SLASH Is... 😲 #buckethead #guitar #music #facts #rock #slash #gunsnroses #gnr	https://www.youtube.com/shorts/vy_Iw8q4tTQ
 INFO	youtube/NatterNet	total=15	new=1
-ATOM_POST	snake-d-ha	age=2.8h	Китай как гегемон	Не первый раз с удивлением обнаруживаю, что на Китай натягивают шкуру и манеры Штатов, несмотря на принципиальные отличия их во всех смыслах. Орбита, сателлиты, влияние с интересами и так далее. На мой взгляд это крайне ошибочный подход. У Китая нет ни практики, ни стремления привлечь к себе людей или страны с чем бы то ни было для чего бы то ни было, и боже упаси как-то их поднимать, помочь или цивилизировать. У Китая есть Китай. И варвары разной степени полезности или вредности. Единственное вековечное стремление китайского государства — чтобы от него наконец все отстали. Очень его понимаю.
-ATOM_POST	snake-d-ha	age=24.9h	О производительности труда и теориях заговора — 2	К предыдущему. В тему Толкователь в кои-то веки выдал две хорошие картинки. Вот самая показательная. Тут были вопросы — что же в 1978-м такого магического случилось? Например, налоги на супербогачей в США, которые до этого были до 80%, спустили до 20%. И поехало.
-ATOM_POST	snake-d-ha	age=33.1h	О магии	Я думал, что малая авиация в GTA и подобных играх — просто компьютерное упрощение. Но нет! https://www.threads.com/share/P9yc82u4U ссылка — Обычный день на Аляске: пилот легкомоторного самолёта спокойно ждёт, пока проедут машины, чтобы взлететь прямо с шоссе 🛣️ На Аляске с дорогами туго, поэтому такие «вездеходы» (bush planes) там вместо обычных авто. Благодаря огромным шинам и особой конструкции крыла им нужно всего пара сотен метров для разбега — хоть с гравия, хоть с трассы. По местным законам взлетать с дорог общего пользования реально можно, главное — уступить дорогу автомобилям. — Вот вам и настоящий летающий автомобиль, а не та х@йня от Илона Маска. — Несколько сотен метров? Так у него что, 10 т груза на борту? Им хватит и 20 м. И дальше несколько крышесносящих видео, как мелкие самолеты без напряжения садятся буквально на полянку для шашлыка или на парковку заправки. Чистая магия для меня и полный слом парадигмы сакральности авиации.
-ATOM_POST	snake-d-ha	age=53.1h	О производительности труда и теориях заговора	Теории заговора любят все. Люди простые легко сваливают все свои неприятности на рептилоидов. Люди менее простые не менее легко объясняют все неприятные расчеты теориями заговоров жирных подвальщиков из Реддита. Кто-то в GTA6 догадывается Но иногда хочется что-нибудь такое запостить, покровосрывающее. Например, есть простая картинка. Это уже с учетом инфляции. Каждый час работы дает все больше результатов за счет технического прогресса. Жить от этого должно становиться все лучше, ведь правда ведь? Правда, но не для всех. Средний работник начал давать в 2,5 раза больше долларов на-гора, а вот зарабатывать стал больше на 20%. Кому же досталась разница?!? Об этом сложная наука экономика умалчивает. Но те, кто говорит, что еще полвека назад жили как-то честнее, однозначно должны носить шапочки из фольги.
-ATOM_POST	snake-d-ha	age=54.9h	О дотах	ChatGPT выпустил Dots - и это первый из больших их прорывов за этот год. Они наконец адаптировали OpenClaw. - Гайка, посмотри мою почту за последние несколько месяцев, дай мне перечень мусорных рассылок, что туда приходят, и поотписывайся от всех, кроме тех что я скажу оставить. - Гайка, задалбывай письмами про ХХХ поддержку банка, пиши по паре штук в день разного содержания, пока они не сдадутся. - Гайка, закажи мне в Юске три синих кресла с этого фото, добавь заехать их забрать в мой маршрут на вечер и пришли напоминалку, когда выезжать. Теперь это все работает. P. S. Давайте сюда названия своих дотов! P.P.S. - (босс - дот1) Так, банк снова хочет от нас документов. Нужна форма 1204. Подключай моих бездельников, пусть сделают ее до завтра! - (дот1 - дот12) Нужно сделать Ф1204 статус приоритетный срок до 9:00 05.12.26 специалист Иванов делает раздел 4 проверяет Петрова. - (дот12 - Кеша Иванов) Старый Ворчун снова хочет странного. Тебе нужно четвертый раздел 1204 сделать до завтра. Там работы часа на три реально, но нужно попасть в сроки. Почти все у нас есть, я посмотрела, только свести вместе и дать один запрос юристам. Я шаблон сделала, посмотри и отправляй, потом я еще их пингану. У тебя на четыре стоматолог, они как раз за это время успеют ответить - и до семи управишься, сразу отправишь Полине. И вечером мы ворвемся во вторую главу GTA! Примерно так это будет года через два максимум. Как ни странно, гораздо человечнее.
+FAILED	atom/snake-d-ha
 INFO	pubg/news	total=10	matching=3	new=0
-NEW_REPO	github	AC	age=10.0h	rel=-	Pringa96/ace-liveries	Assetto Corsa EVO content published via the Ronin Launcher.	https://github.com/Pringa96/ace-liveries
-NEW_REPO	github	AC	age=4.8h	rel=-	poropi/ac_dash_no_1_emperor	Assetto Corsa car mod: Dash No01 Emperor, a single-seat 4WD buggy (CC BY-NC 4.0)	https://github.com/poropi/ac_dash_no_1_emperor
-INFO	gh-search/AC	total=13	reported=2
-NEW_REPO	github	rF2	age=6.6h	rel=-	retromodding90/Open-rFactor	A complete recreation of the rFactor 1 engine, made in x64 with Vulkan. Needs your own copy of rFactor 1.	https://github.com/retromodding90/Open-rFactor
-NEW_REPO	github	rF2	age=9.9h	rel=-	skracing2727/rF2SimHubBridge	SimHub overlays drawn inside the rFactor 2 frame: keeps independent flip and VRR	https://github.com/skracing2727/rF2SimHubBridge
-INFO	gh-search/rF2	total=5	reported=2
+NEW_REPO	github	AC	age=17.5h	rel=-	saadbijapur20-dot/assettool		https://github.com/saadbijapur20-dot/assettool
+NEW_REPO	github	AC	age=3.2h	rel=-	holloway-12/laptimes	Assetto Corsa lap time tracker	https://github.com/holloway-12/laptimes
+NEW_REPO	github	AC	age=4.4h	rel=AssettoCorsa	jeanmgit/Pure-Gamma-NoPPF-	Pure Gamma Settings for Assetto Corsa	https://github.com/jeanmgit/Pure-Gamma-NoPPF-
+NEW_REPO	github	AC	age=8.1h	rel=-	RotaryMaster/Assetto-Corsa-Installation-Linux-Bazzite-KDE		https://github.com/RotaryMaster/Assetto-Corsa-Installation-Linux-Bazzite-KDE
+NEW_REPO	github	AC	age=15.2h	rel=-	pmzz1/ac-server-arm64	Native Linux ARM64 Assetto Corsa full server stack: AssettoServer + assetto-server-manager (ARM64 build) + AC Stracker (	https://github.com/pmzz1/ac-server-arm64
+NEW_REPO	github	AC	age=5.0h	rel=-	hteariH/pitlane	Open-source Windows launcher and content manager for Assetto Corsa	https://github.com/hteariH/pitlane
+NEW_REPO	github	AC	age=8.8h	rel=v0.0.4	Ft5fTL/acr-ffb-plus	Telemetry-based force feedback for Assetto Corsa Rally (direct-drive / DirectInput wheelbases)	https://github.com/Ft5fTL/acr-ffb-plus
+NEW_REPO	github	AC	age=11.7h	rel=-	mdameenh/ac-dashboard	Minimal static Assetto Corsa practice-lap dashboard. No backend, account, or runtime dependency.	https://github.com/mdameenh/ac-dashboard
+NEW_REPO	github	AC	age=11.1h	rel=v1.0.4	BeFizzi/strecken-coach-releases	Strecken-Coach: kostenloser Fahr-Coach für Assetto Corsa EVO, ACC und AC · Downloads und Updates	https://github.com/BeFizzi/strecken-coach-releases
+NEW_REPO	github	AC	age=4.9h	rel=-	fredmayor88/acr-car-lab-companion	Companion app for ACR Car Lab: saves setups from the page straight into Assetto Corsa Rally (Windows)	https://github.com/fredmayor88/acr-car-lab-companion
+NEW_REPO	github	AC	age=15.7h	rel=-	Holdi601/3DHeat-Ext-ACC	Assetto Corsa Competizione tracks, cars and catalogue from your own install for 3DHeat. A separate, optional converter; 	https://github.com/Holdi601/3DHeat-Ext-ACC
+NEW_REPO	github	AC	age=11.7h	rel=-	mdameenh/ac-recorder	Records Assetto Corsa laps from shared memory into JSON files. This is the recorder repo; the web dashboard lives in `ac	https://github.com/mdameenh/ac-recorder
+NEW_REPO	github	AC	age=15.9h	rel=-	Holdi601/3DHeat-Ext-ACEvo	Assetto Corsa EVO tracks and cars from your own install for 3DHeat: track layouts as courses, every car's shape, the cat	https://github.com/Holdi601/3DHeat-Ext-ACEvo
+NEW_REPO	github	AC	age=9.9h	rel=-	MikoSh95/ac-corner-practice	Practice a single corner in Assetto Corsa 1: mark a spot (F9), teleport back to it with recorded speed/gear (F10). All i	https://github.com/MikoSh95/ac-corner-practice
+INFO	gh-search/AC	total=21	reported=14
+NEW_REPO	github	rF2	age=14.4h	rel=-	Fufu1856/Rfactor1Mobile	c'est facile avec ces token et chat gpt	https://github.com/Fufu1856/Rfactor1Mobile
+INFO	gh-search/rF2	total=5	reported=1
 INFO	gh-search/rF2	total=0	reported=0
-INFO	gh-search/rF2	total=5	reported=0
-INFO	gh-search/LMU	total=4	reported=0
-INFO	gh-search/LMU	total=4	reported=0
+INFO	gh-search/rF2	total=3	reported=0
+INFO	gh-search/LMU	total=1	reported=0
+INFO	gh-search/LMU	total=7	reported=0
 INFO	gitlab/AC	total=20	reported=0
 INFO	gitlab/rF2	total=20	reported=0
 INFO	gitlab/LMU	total=20	reported=0
