@@ -11,6 +11,8 @@
   "youtube": {
     "NatterNet": {
       "seen_ids": [
+        "4ut7RkATa-M",
+        "8KIV-a94sK4",
         "vy_Iw8q4tTQ",
         "hrkJYoD2Ngg",
         "56IQbMAHdZQ",
@@ -23,11 +25,9 @@
         "6DSAbmy8NOA",
         "9-lETQIKDRI",
         "UvBOv6_wcDY",
-        "7zpGwwVNbUU",
-        "mFYROYRrD40",
-        "tCV5sHbyZXo"
+        "7zpGwwVNbUU"
       ],
-      "newest_published": "2026-12-07T01:34:32+00:00"
+      "newest_published": "2026-12-08T02:13:49+00:00"
     }
   },
   "atom": {
@@ -59,6 +59,23 @@
   },
   "new_repos": {
     "seen": [
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-90013725",
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-90004805",
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89990764",
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89973401",
+      "gitlab:thomasbourimech/box-box",
+      "github:mbridger20/assetto_corsa_gym",
+      "github:wongws11/assetto-corsa-csp-car-mods",
+      "github:rustaceanoat49146/assetto-corsa-evo-trainer",
+      "github:manning20/assetto-corsa-rally-trainer-studio",
+      "github:zabooz/map2lap-tracks",
+      "github:script-hero/ecen404-2026fa-rf2",
+      "github:henaffg/wj6y-q9yl-69nu-jpw9-rf2q-s5tp-q58v-565c-9rij-stxk-nwf",
+      "github:lefoenk/nightlap-site",
+      "github:lmundz/lmundz",
+      "github:amoraes/lmu-raceengineer",
+      "github:eslamdev29/lmulk-lillah-market",
+      "github:v1ct0rde/dessinvictor_ba_code",
       "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89961680",
       "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89953894",
       "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89944540",
@@ -251,8 +268,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-07 05:12",
-  "last_check_epoch": 1796619943.6955318,
+  "checked_at": "2026-12-08 05:03",
+  "last_check_epoch": 1796705767.384357,
   "subs": {
     "rfactor2": {
       "seen_ids": [],

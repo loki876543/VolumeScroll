@@ -1,29 +1,19 @@
-=== 2026-12-07T08:05:43+03:00 ===
+=== 2026-12-08T07:56:07+03:00 ===
 INFO	github/ac-to-rf2	total=2	new=0
-YT_VIDEO	NatterNet	age=3.5h	BUCKETHEAD thinks SLASH Is... 😲 #buckethead #guitar #music #facts #rock #slash #gunsnroses #gnr	https://www.youtube.com/shorts/vy_Iw8q4tTQ
-INFO	youtube/NatterNet	total=15	new=1
+YT_VIDEO	NatterNet	age=2.7h	Buckethead - Soothsayer (GUITAR SOLO Isolated)	https://www.youtube.com/watch
+YT_VIDEO	NatterNet	age=3.3h	SLASH on BUCKETHEAD's Chinese Democracy playing😲#buckethead #guitar #music #rock #slash #gunsnroses	https://www.youtube.com/shorts/8KIV-a94sK4
+INFO	youtube/NatterNet	total=15	new=2
 FAILED	atom/snake-d-ha
 INFO	pubg/news	total=10	matching=3	new=0
-NEW_REPO	github	AC	age=17.5h	rel=-	saadbijapur20-dot/assettool		https://github.com/saadbijapur20-dot/assettool
-NEW_REPO	github	AC	age=3.2h	rel=-	holloway-12/laptimes	Assetto Corsa lap time tracker	https://github.com/holloway-12/laptimes
-NEW_REPO	github	AC	age=4.4h	rel=AssettoCorsa	jeanmgit/Pure-Gamma-NoPPF-	Pure Gamma Settings for Assetto Corsa	https://github.com/jeanmgit/Pure-Gamma-NoPPF-
-NEW_REPO	github	AC	age=8.1h	rel=-	RotaryMaster/Assetto-Corsa-Installation-Linux-Bazzite-KDE		https://github.com/RotaryMaster/Assetto-Corsa-Installation-Linux-Bazzite-KDE
-NEW_REPO	github	AC	age=15.2h	rel=-	pmzz1/ac-server-arm64	Native Linux ARM64 Assetto Corsa full server stack: AssettoServer + assetto-server-manager (ARM64 build) + AC Stracker (	https://github.com/pmzz1/ac-server-arm64
-NEW_REPO	github	AC	age=5.0h	rel=-	hteariH/pitlane	Open-source Windows launcher and content manager for Assetto Corsa	https://github.com/hteariH/pitlane
-NEW_REPO	github	AC	age=8.8h	rel=v0.0.4	Ft5fTL/acr-ffb-plus	Telemetry-based force feedback for Assetto Corsa Rally (direct-drive / DirectInput wheelbases)	https://github.com/Ft5fTL/acr-ffb-plus
-NEW_REPO	github	AC	age=11.7h	rel=-	mdameenh/ac-dashboard	Minimal static Assetto Corsa practice-lap dashboard. No backend, account, or runtime dependency.	https://github.com/mdameenh/ac-dashboard
-NEW_REPO	github	AC	age=11.1h	rel=v1.0.4	BeFizzi/strecken-coach-releases	Strecken-Coach: kostenloser Fahr-Coach für Assetto Corsa EVO, ACC und AC · Downloads und Updates	https://github.com/BeFizzi/strecken-coach-releases
-NEW_REPO	github	AC	age=4.9h	rel=-	fredmayor88/acr-car-lab-companion	Companion app for ACR Car Lab: saves setups from the page straight into Assetto Corsa Rally (Windows)	https://github.com/fredmayor88/acr-car-lab-companion
-NEW_REPO	github	AC	age=15.7h	rel=-	Holdi601/3DHeat-Ext-ACC	Assetto Corsa Competizione tracks, cars and catalogue from your own install for 3DHeat. A separate, optional converter; 	https://github.com/Holdi601/3DHeat-Ext-ACC
-NEW_REPO	github	AC	age=11.7h	rel=-	mdameenh/ac-recorder	Records Assetto Corsa laps from shared memory into JSON files. This is the recorder repo; the web dashboard lives in `ac	https://github.com/mdameenh/ac-recorder
-NEW_REPO	github	AC	age=15.9h	rel=-	Holdi601/3DHeat-Ext-ACEvo	Assetto Corsa EVO tracks and cars from your own install for 3DHeat: track layouts as courses, every car's shape, the cat	https://github.com/Holdi601/3DHeat-Ext-ACEvo
-NEW_REPO	github	AC	age=9.9h	rel=-	MikoSh95/ac-corner-practice	Practice a single corner in Assetto Corsa 1: mark a spot (F9), teleport back to it with recorded speed/gear (F10). All i	https://github.com/MikoSh95/ac-corner-practice
-INFO	gh-search/AC	total=21	reported=14
-NEW_REPO	github	rF2	age=14.4h	rel=-	Fufu1856/Rfactor1Mobile	c'est facile avec ces token et chat gpt	https://github.com/Fufu1856/Rfactor1Mobile
-INFO	gh-search/rF2	total=5	reported=1
+NEW_REPO	github	AC	age=10.5h	rel=-	mbridger20/assetto_corsa_gym	Assetto Corsa gym and reinforcement learning workspace	https://github.com/mbridger20/assetto_corsa_gym
+NEW_REPO	github	AC	age=13.8h	rel=-	wongws11/assetto-corsa-csp-car-mods	A Codex skill for building, tuning, and troubleshooting Assetto Corsa car mods with CSP.	https://github.com/wongws11/assetto-corsa-csp-car-mods
+NEW_REPO	github	AC	age=20.7h	rel=schulterndorf_grafenstein-v1	zabooz/map2lap-tracks	Official Map2Lap tracks for Assetto Corsa	https://github.com/zabooz/map2lap-tracks
+INFO	gh-search/AC	total=20	reported=3
+INFO	gh-search/rF2	total=1	reported=0
 INFO	gh-search/rF2	total=0	reported=0
-INFO	gh-search/rF2	total=3	reported=0
-INFO	gh-search/LMU	total=1	reported=0
+INFO	gh-search/rF2	total=2	reported=0
+NEW_REPO	github	LMU	age=15.9h	rel=-	LeFoenk/nightlap-site	Website of Nightlap, a casting companion for Le Mans Ultimate leagues	https://github.com/LeFoenk/nightlap-site
+INFO	gh-search/LMU	total=1	reported=1
 INFO	gh-search/LMU	total=7	reported=0
 INFO	gitlab/AC	total=20	reported=0
 INFO	gitlab/rF2	total=20	reported=0
