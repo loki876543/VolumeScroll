@@ -11,6 +11,7 @@
   "youtube": {
     "NatterNet": {
       "seen_ids": [
+        "UfH0w4NHr6E",
         "4ut7RkATa-M",
         "8KIV-a94sK4",
         "vy_Iw8q4tTQ",
@@ -24,10 +25,9 @@
         "pQ7swibiaGA",
         "6DSAbmy8NOA",
         "9-lETQIKDRI",
-        "UvBOv6_wcDY",
-        "7zpGwwVNbUU"
+        "UvBOv6_wcDY"
       ],
-      "newest_published": "2026-12-08T02:13:49+00:00"
+      "newest_published": "2026-12-09T02:04:31+00:00"
     }
   },
   "atom": {
@@ -59,6 +59,24 @@
   },
   "new_repos": {
     "seen": [
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-90064532",
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-90054897",
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-90040536",
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-90025327",
+      "github:barrierdockerfile/assetto-corsa-csp-pure",
+      "github:jansen383/assetto-corsa-csp-pure",
+      "github:draulpozas/assettomapper",
+      "github:yates28857/assetto-corsa-csp-pure",
+      "github:lilian1134/zeronoise",
+      "github:equin0ox/ac-cutdelta",
+      "github:frsttw/vs-drift-cam",
+      "github:davidedonadio/acsm-infra",
+      "github:akakf-spec/telemetry-assistantt",
+      "github:paulinevlld-code/lmusique",
+      "github:giuseppepasculli9433/lmu-lab",
+      "github:kap5yl/lmu_pitcrew_releases",
+      "github:lindnert/affectivecomputing",
+      "github:bzekriia/borrowing-english-libfixes-into-ukrainian",
       "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-90013725",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-90004805",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89990764",
@@ -268,8 +286,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-08 05:03",
-  "last_check_epoch": 1796705767.384357,
+  "checked_at": "2026-12-09 05:25",
+  "last_check_epoch": 1796793503.1848862,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
