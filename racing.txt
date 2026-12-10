@@ -1,20 +1,25 @@
-=== 2026-12-09T08:18:23+03:00 ===
+=== 2026-12-10T08:32:25+03:00 ===
 INFO	github/ac-to-rf2	total=2	new=0
-YT_VIDEO	NatterNet	age=3.2h	Buckethead's FAVORITE GUITAR PART 🤗 #buckethead #guitar #music #rock #stevelukather #mj #humannature	https://www.youtube.com/shorts/UfH0w4NHr6E
+YT_VIDEO	NatterNet	age=4.4h	Buckethead's Biggest Guitar INFLUENCE 🤯 😲 #buckethead #guitar #music #facts #rock #shawnlane	https://www.youtube.com/shorts/_m-TcoJ-0DU
 INFO	youtube/NatterNet	total=15	new=1
 FAILED	atom/snake-d-ha
 INFO	pubg/news	total=10	matching=3	new=0
-NEW_REPO	github	AC	age=18.4h	rel=v0.1.0	draulpozas/assettomapper	Build drivable Assetto Corsa tracks of real places: real terrain, OpenStreetMap roads, villages and signs, orthophoto gr	https://github.com/draulpozas/assettomapper
-NEW_REPO	github	AC	age=9.8h	rel=v1.0.0	Lilian1134/ZeroNoise	Automatic setup tuner for Assetto Corsa, driven by simulation. CSP app.	https://github.com/Lilian1134/ZeroNoise
-NEW_REPO	github	AC	age=17.8h	rel=-	Equin0oX/ac-cutdelta	Time-gain track limits for Assetto Corsa servers (CSP online script)	https://github.com/Equin0oX/ac-cutdelta
-NEW_REPO	github	AC	age=11.8h	rel=v2.0.0	frsttw/VS-Drift-Cam	Live drift camera controls for Assetto Corsa: position, pitch, yaw, roll and dynamic FOV.	https://github.com/frsttw/VS-Drift-Cam
-NEW_REPO	github	AC	age=12.0h	rel=-	DavideDonadio/acsm-infra	Reproducible AWS infrastructure and configuration management for Assetto Corsa Server Manager using Terraform, Ansible, 	https://github.com/DavideDonadio/acsm-infra
-NEW_REPO	github	AC	age=20.9h	rel=-	akaKF-spec/Telemetry-Assistantt	es una herramienta open source en Python de telemetría y coaching para Assetto Corsa. A diferencia de otras herramientas	https://github.com/akaKF-spec/Telemetry-Assistantt
-INFO	gh-search/AC	total=16	reported=6
+NEW_REPO	github	AC	age=9.0h	rel=-	deggio/assetto-overlay		https://github.com/deggio/assetto-overlay
+NEW_REPO	github	AC	age=19.3h	rel=-	mihiii1337/assetto-corsa-competizione-server-bots	Windows bot client for private Assetto Corsa Competizione multiplayer sessions. Targets the official Dedicated Server an	https://github.com/mihiii1337/assetto-corsa-competizione-server-bots
+NEW_REPO	github	AC	age=16.5h	rel=v1.3.0	serkandemir-sketch/kafa-takip	iPhone veya webcam ile kafa takibi - opentrack/TrackIR uyumlu (MSFS, Assetto Corsa...)	https://github.com/serkandemir-sketch/kafa-takip
+NEW_REPO	github	AC	age=5.0h	rel=v1.57	crabman823/dronecam	DroneCam: fly an FPV drone in Assetto Corsa (CSP app). Download: Releases	https://github.com/crabman823/dronecam
+NEW_REPO	github	AC	age=5.9h	rel=-	AlphaGuerilla/mhgc-drs	F1-style DRS rules for Assetto Corsa servers via a CSP online script.	https://github.com/AlphaGuerilla/mhgc-drs
+NEW_REPO	github	AC	age=15.4h	rel=v1.2.1	fonsecajr/AC-MAXTraffic	Live Free Roam traffic density controller & Traffic Jam tuner for Assetto Corsa EVO (Single Player)	https://github.com/fonsecajr/AC-MAXTraffic
+NEW_REPO	github	AC	age=12.3h	rel=v0.1.0	PixelovyLabyrintDev/acevo-cpu-compat	Unofficial Assetto Corsa EVO CPU compatibility patcher with optional DLSS setup for Steam build 27201243	https://github.com/PixelovyLabyrintDev/acevo-cpu-compat
+NEW_REPO	github	AC	age=7.5h	rel=v2026.12.09c	crabman823/dronecam-server	Server viewer for the DroneCam Assetto Corsa app: everyone on the server sees the drones	https://github.com/crabman823/dronecam-server
+NEW_REPO	github	AC	age=4.1h	rel=-	maxygambo12/TrackForge	Turn any real road into an Assetto Corsa track: OSM roads, LiDAR terrain, buildings and trees.	https://github.com/maxygambo12/TrackForge
+NEW_REPO	github	AC	age=13.6h	rel=v1.1.0	fonsecajr/ACE-TrackDay	Circuit Track Day & Touristenfahrten multi-class AI session builder for Assetto Corsa EVO (Single Player, zero memory pa	https://github.com/fonsecajr/ACE-TrackDay
+NEW_REPO	github	AC	age=16.2h	rel=-	Areszada/Paddock-Virtual-BR	Paddock Virtual BR é uma comunidade brasileira dedicada ao automobilismo virtual e ao Assetto Corsa, reunindo apaixonado	https://github.com/Areszada/Paddock-Virtual-BR
+INFO	gh-search/AC	total=17	reported=11
 INFO	gh-search/rF2	total=0	reported=0
 INFO	gh-search/rF2	total=0	reported=0
-INFO	gh-search/rF2	total=2	reported=0
-INFO	gh-search/LMU	total=1	reported=0
+INFO	gh-search/rF2	total=0	reported=0
+INFO	gh-search/LMU	total=0	reported=0
 INFO	gh-search/LMU	total=9	reported=0
 INFO	gitlab/AC	total=20	reported=0
 INFO	gitlab/rF2	total=20	reported=0

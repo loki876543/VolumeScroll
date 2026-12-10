@@ -11,6 +11,7 @@
   "youtube": {
     "NatterNet": {
       "seen_ids": [
+        "_m-TcoJ-0DU",
         "UfH0w4NHr6E",
         "4ut7RkATa-M",
         "8KIV-a94sK4",
@@ -24,10 +25,9 @@
         "DZcvp7ilhDs",
         "pQ7swibiaGA",
         "6DSAbmy8NOA",
-        "9-lETQIKDRI",
-        "UvBOv6_wcDY"
+        "9-lETQIKDRI"
       ],
-      "newest_published": "2026-12-09T02:04:31+00:00"
+      "newest_published": "2026-12-10T01:08:45+00:00"
     }
   },
   "atom": {
@@ -59,6 +59,24 @@
   },
   "new_repos": {
     "seen": [
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-90120761",
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-90110441",
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-90093475",
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-90073509",
+      "github:deggio/assetto-overlay",
+      "github:mihiii1337/assetto-corsa-competizione-server-bots",
+      "github:serkandemir-sketch/kafa-takip",
+      "github:crabman823/dronecam",
+      "github:alphaguerilla/mhgc-drs",
+      "github:fonsecajr/ac-maxtraffic",
+      "github:pixelovylabyrintdev/acevo-cpu-compat",
+      "github:crabman823/dronecam-server",
+      "github:maxygambo12/trackforge",
+      "github:fonsecajr/ace-trackday",
+      "github:areszada/paddock-virtual-br",
+      "github:setcho200/ingenieur-course-lmu",
+      "github:philipmits2007-prog/lmu-rugby-winter-challenge",
+      "github:mauricehuguenin/foci-mops-lmu_concentration_driven",
       "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-90064532",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-90054897",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-90040536",
@@ -286,8 +304,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-09 05:25",
-  "last_check_epoch": 1796793503.1848862,
+  "checked_at": "2026-12-10 05:39",
+  "last_check_epoch": 1796880745.5820372,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
@@ -308,6 +326,8 @@
   },
   "pubg": {
     "seen_ids": [
+      "2026.12.09|Watch PGC 2026 Grand Finals and Get Drops!",
+      "2026.12.09|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/30~12/06)",
       "2026.12.04|Notice on Rewards for the November Collaboration and Additional Drops",
       "2026.12.02|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/23~11/29)",
       "2026.12.01|Map Service Report - Update 44.2",
@@ -315,9 +335,7 @@
       "2026.12.01|Patch Notes - Update 44.2",
       "2026.12.01|THE SQUAD feat. IVE",
       "2026.11.25|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/16~11/22)",
-      "2026.11.25|PUBG Fantasy: PGC 2026",
-      "2026.11.20|PUBG x IVE Collaboration Model Improvements",
-      "2026.11.18|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/09~11/15)"
+      "2026.11.25|PUBG Fantasy: PGC 2026"
     ]
   }
 }
