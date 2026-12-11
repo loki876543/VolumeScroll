@@ -1,26 +1,25 @@
-=== 2026-12-10T08:32:25+03:00 ===
+=== 2026-12-11T08:26:15+03:00 ===
 INFO	github/ac-to-rf2	total=2	new=0
-YT_VIDEO	NatterNet	age=4.4h	Buckethead's Biggest Guitar INFLUENCE 🤯 😲 #buckethead #guitar #music #facts #rock #shawnlane	https://www.youtube.com/shorts/_m-TcoJ-0DU
+YT_VIDEO	NatterNet	age=4.2h	Buckethead TECHNIQUE FARMING 😲 #buckethead #guitar #music #facts #rock #farming #aura #aurafarming	https://www.youtube.com/shorts/_OQsw8dz6xc
 INFO	youtube/NatterNet	total=15	new=1
 FAILED	atom/snake-d-ha
 INFO	pubg/news	total=10	matching=3	new=0
-NEW_REPO	github	AC	age=9.0h	rel=-	deggio/assetto-overlay		https://github.com/deggio/assetto-overlay
-NEW_REPO	github	AC	age=19.3h	rel=-	mihiii1337/assetto-corsa-competizione-server-bots	Windows bot client for private Assetto Corsa Competizione multiplayer sessions. Targets the official Dedicated Server an	https://github.com/mihiii1337/assetto-corsa-competizione-server-bots
-NEW_REPO	github	AC	age=16.5h	rel=v1.3.0	serkandemir-sketch/kafa-takip	iPhone veya webcam ile kafa takibi - opentrack/TrackIR uyumlu (MSFS, Assetto Corsa...)	https://github.com/serkandemir-sketch/kafa-takip
-NEW_REPO	github	AC	age=5.0h	rel=v1.57	crabman823/dronecam	DroneCam: fly an FPV drone in Assetto Corsa (CSP app). Download: Releases	https://github.com/crabman823/dronecam
-NEW_REPO	github	AC	age=5.9h	rel=-	AlphaGuerilla/mhgc-drs	F1-style DRS rules for Assetto Corsa servers via a CSP online script.	https://github.com/AlphaGuerilla/mhgc-drs
-NEW_REPO	github	AC	age=15.4h	rel=v1.2.1	fonsecajr/AC-MAXTraffic	Live Free Roam traffic density controller & Traffic Jam tuner for Assetto Corsa EVO (Single Player)	https://github.com/fonsecajr/AC-MAXTraffic
-NEW_REPO	github	AC	age=12.3h	rel=v0.1.0	PixelovyLabyrintDev/acevo-cpu-compat	Unofficial Assetto Corsa EVO CPU compatibility patcher with optional DLSS setup for Steam build 27201243	https://github.com/PixelovyLabyrintDev/acevo-cpu-compat
-NEW_REPO	github	AC	age=7.5h	rel=v2026.12.09c	crabman823/dronecam-server	Server viewer for the DroneCam Assetto Corsa app: everyone on the server sees the drones	https://github.com/crabman823/dronecam-server
-NEW_REPO	github	AC	age=4.1h	rel=-	maxygambo12/TrackForge	Turn any real road into an Assetto Corsa track: OSM roads, LiDAR terrain, buildings and trees.	https://github.com/maxygambo12/TrackForge
-NEW_REPO	github	AC	age=13.6h	rel=v1.1.0	fonsecajr/ACE-TrackDay	Circuit Track Day & Touristenfahrten multi-class AI session builder for Assetto Corsa EVO (Single Player, zero memory pa	https://github.com/fonsecajr/ACE-TrackDay
-NEW_REPO	github	AC	age=16.2h	rel=-	Areszada/Paddock-Virtual-BR	Paddock Virtual BR é uma comunidade brasileira dedicada ao automobilismo virtual e ao Assetto Corsa, reunindo apaixonado	https://github.com/Areszada/Paddock-Virtual-BR
-INFO	gh-search/AC	total=17	reported=11
+NEW_REPO	github	AC	age=9.4h	rel=v0.6.4	Evgeniy955/AssettoCorsaEVO-UA	Українська локалізація Assetto Corsa EVO — інформація та версійні релізи.	https://github.com/Evgeniy955/AssettoCorsaEVO-UA
+NEW_REPO	github	AC	age=7.6h	rel=-	nikF2458/pandasPy-analyzing-	Terminal Pandas lessons (1-9) using Assetto_Corsa_Cars.csv via node run.js (1-9)	https://github.com/nikF2458/pandasPy-analyzing-
+NEW_REPO	github	AC	age=16.9h	rel=-	Blumlaut/acevo-eifel-boundarybreak	Remove the artificial map border in Assetto Corsa EVO Eifel free roam	https://github.com/Blumlaut/acevo-eifel-boundarybreak
+NEW_REPO	github	AC	age=8.0h	rel=-	gtrexe2458/pandasPy-analyzing-	Terminal Pandas lessons (1-9) using Assetto_Corsa_Cars.csv via node run.js (1-9)	https://github.com/gtrexe2458/pandasPy-analyzing-
+NEW_REPO	github	AC	age=20.2h	rel=it-1.0.0	VincentChevalier44/SpotterEngineer-Languages	Language packs (interface texts and radio voices) for SpotterEngineer, the voice spotter and race engineer for Assetto C	https://github.com/VincentChevalier44/SpotterEngineer-Languages
+NEW_REPO	github	AC	age=1.8h	rel=v1.1.3	boratemur/Synx-Telemetry-for-ETS2-AC	Real-time Assetto Corsa & Euro Truck Simulator 2 telemetry dashboard with a Button Box that sends keystrokes back to the	https://github.com/boratemur/Synx-Telemetry-for-ETS2-AC
+NEW_REPO	github	AC	age=9.4h	rel=-	Akashic101/syndicate-motorsport-hub	Syndicate Motorsport's website and data: results from our Assetto Corsa servers, driver profiles with ELO, licences and 	https://github.com/Akashic101/syndicate-motorsport-hub
+NEW_REPO	github	AC	age=11.6h	rel=app	massxxx/ultimo-giorno-campione	Gioco di moto in 3D visto dalla sella: una carriera di 3 stagioni su 4 piste ispirate a quelle vere, con assetto da rego	https://github.com/massxxx/ultimo-giorno-campione
+INFO	gh-search/AC	total=19	reported=8
 INFO	gh-search/rF2	total=0	reported=0
 INFO	gh-search/rF2	total=0	reported=0
 INFO	gh-search/rF2	total=0	reported=0
-INFO	gh-search/LMU	total=0	reported=0
-INFO	gh-search/LMU	total=9	reported=0
+NEW_REPO	github	LMU	age=3.9h	rel=-	nikomagit/Amokin-Coach-LMU	Coach de frenada, trail braking y trazado ideal por clase para Le Mans Ultimate	https://github.com/nikomagit/Amokin-Coach-LMU
+INFO	gh-search/LMU	total=1	reported=1
+NEW_REPO	github	LMU	age=5.5h	rel=-	aaronreynoza/apex-engineer-supabase	Unified racing telemetry (LMU + AIM) on Supabase with an MCP race engineer	https://github.com/aaronreynoza/apex-engineer-supabase
+INFO	gh-search/LMU	total=12	reported=1
 INFO	gitlab/AC	total=20	reported=0
 INFO	gitlab/rF2	total=20	reported=0
 INFO	gitlab/LMU	total=20	reported=0
@@ -28,7 +27,7 @@ FAILED	codeberg/AC	throttled or unavailable
 FAILED	codeberg/rF2	throttled or unavailable
 FAILED	codeberg/LMU	throttled or unavailable
 INFO	rfactor2	total_entries=0	fresh=0	matching=0
-FAILED	assettocorsa	last_http=302
-INFO	simracing	total_entries=0	fresh=0	matching=0
-FAILED	lemansultimate	last_http=302
+INFO	assettocorsa	total_entries=0	fresh=0	matching=0
+FAILED	simracing	last_http=302
+INFO	lemansultimate	total_entries=0	fresh=0	matching=0
 state updated

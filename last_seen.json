@@ -11,6 +11,7 @@
   "youtube": {
     "NatterNet": {
       "seen_ids": [
+        "_OQsw8dz6xc",
         "_m-TcoJ-0DU",
         "UfH0w4NHr6E",
         "4ut7RkATa-M",
@@ -24,10 +25,9 @@
         "n_AynUlRX80",
         "DZcvp7ilhDs",
         "pQ7swibiaGA",
-        "6DSAbmy8NOA",
-        "9-lETQIKDRI"
+        "6DSAbmy8NOA"
       ],
-      "newest_published": "2026-12-10T01:08:45+00:00"
+      "newest_published": "2026-12-11T01:15:14+00:00"
     }
   },
   "atom": {
@@ -59,6 +59,25 @@
   },
   "new_repos": {
     "seen": [
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-90170490",
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-90160609",
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-90146042",
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-90129207",
+      "github:evgeniy955/assettocorsaevo-ua",
+      "github:nikf2458/pandaspy-analyzing-",
+      "github:blumlaut/acevo-eifel-boundarybreak",
+      "github:gtrexe2458/pandaspy-analyzing-",
+      "github:vincentchevalier44/spotterengineer-languages",
+      "github:boratemur/synx-telemetry-for-ets2-ac",
+      "github:akashic101/syndicate-motorsport-hub",
+      "github:massxxx/ultimo-giorno-campione",
+      "github:nikomagit/amokin-coach-lmu",
+      "github:random-school-stuff/vhj.lmucd7",
+      "github:nexusfindstore-sys/a34lmusicpresskit",
+      "github:nexusfindstore-sys/a34lmusicoffical",
+      "github:aapolloo/lmu_tel_renewed",
+      "github:bridgee/lmu-interactive-map-model",
+      "github:aaronreynoza/apex-engineer-supabase",
       "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-90120761",
       "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-90110441",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-90093475",
@@ -304,8 +323,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-10 05:39",
-  "last_check_epoch": 1796880745.5820372,
+  "checked_at": "2026-12-11 05:33",
+  "last_check_epoch": 1796966775.668928,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
