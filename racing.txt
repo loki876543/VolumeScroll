@@ -1,25 +1,15 @@
-=== 2026-12-11T08:26:15+03:00 ===
+=== 2026-12-11T14:22:27+03:00 ===
 INFO	github/ac-to-rf2	total=2	new=0
-YT_VIDEO	NatterNet	age=4.2h	Buckethead TECHNIQUE FARMING 😲 #buckethead #guitar #music #facts #rock #farming #aura #aurafarming	https://www.youtube.com/shorts/_OQsw8dz6xc
+YT_VIDEO	NatterNet	age=2.9h	BREAKING! Buckethead has NASTY Fall 😢 #buckethead #guitar #music #fall #accident #bloopers #sad	https://www.youtube.com/shorts/DVZx76eblMQ
 INFO	youtube/NatterNet	total=15	new=1
 FAILED	atom/snake-d-ha
 INFO	pubg/news	total=10	matching=3	new=0
-NEW_REPO	github	AC	age=9.4h	rel=v0.6.4	Evgeniy955/AssettoCorsaEVO-UA	Українська локалізація Assetto Corsa EVO — інформація та версійні релізи.	https://github.com/Evgeniy955/AssettoCorsaEVO-UA
-NEW_REPO	github	AC	age=7.6h	rel=-	nikF2458/pandasPy-analyzing-	Terminal Pandas lessons (1-9) using Assetto_Corsa_Cars.csv via node run.js (1-9)	https://github.com/nikF2458/pandasPy-analyzing-
-NEW_REPO	github	AC	age=16.9h	rel=-	Blumlaut/acevo-eifel-boundarybreak	Remove the artificial map border in Assetto Corsa EVO Eifel free roam	https://github.com/Blumlaut/acevo-eifel-boundarybreak
-NEW_REPO	github	AC	age=8.0h	rel=-	gtrexe2458/pandasPy-analyzing-	Terminal Pandas lessons (1-9) using Assetto_Corsa_Cars.csv via node run.js (1-9)	https://github.com/gtrexe2458/pandasPy-analyzing-
-NEW_REPO	github	AC	age=20.2h	rel=it-1.0.0	VincentChevalier44/SpotterEngineer-Languages	Language packs (interface texts and radio voices) for SpotterEngineer, the voice spotter and race engineer for Assetto C	https://github.com/VincentChevalier44/SpotterEngineer-Languages
-NEW_REPO	github	AC	age=1.8h	rel=v1.1.3	boratemur/Synx-Telemetry-for-ETS2-AC	Real-time Assetto Corsa & Euro Truck Simulator 2 telemetry dashboard with a Button Box that sends keystrokes back to the	https://github.com/boratemur/Synx-Telemetry-for-ETS2-AC
-NEW_REPO	github	AC	age=9.4h	rel=-	Akashic101/syndicate-motorsport-hub	Syndicate Motorsport's website and data: results from our Assetto Corsa servers, driver profiles with ELO, licences and 	https://github.com/Akashic101/syndicate-motorsport-hub
-NEW_REPO	github	AC	age=11.6h	rel=app	massxxx/ultimo-giorno-campione	Gioco di moto in 3D visto dalla sella: una carriera di 3 stagioni su 4 piste ispirate a quelle vere, con assetto da rego	https://github.com/massxxx/ultimo-giorno-campione
-INFO	gh-search/AC	total=19	reported=8
+INFO	gh-search/AC	total=10	reported=0
 INFO	gh-search/rF2	total=0	reported=0
 INFO	gh-search/rF2	total=0	reported=0
 INFO	gh-search/rF2	total=0	reported=0
-NEW_REPO	github	LMU	age=3.9h	rel=-	nikomagit/Amokin-Coach-LMU	Coach de frenada, trail braking y trazado ideal por clase para Le Mans Ultimate	https://github.com/nikomagit/Amokin-Coach-LMU
-INFO	gh-search/LMU	total=1	reported=1
-NEW_REPO	github	LMU	age=5.5h	rel=-	aaronreynoza/apex-engineer-supabase	Unified racing telemetry (LMU + AIM) on Supabase with an MCP race engineer	https://github.com/aaronreynoza/apex-engineer-supabase
-INFO	gh-search/LMU	total=12	reported=1
+INFO	gh-search/LMU	total=1	reported=0
+INFO	gh-search/LMU	total=7	reported=0
 INFO	gitlab/AC	total=20	reported=0
 INFO	gitlab/rF2	total=20	reported=0
 INFO	gitlab/LMU	total=20	reported=0
@@ -27,7 +17,7 @@ FAILED	codeberg/AC	throttled or unavailable
 FAILED	codeberg/rF2	throttled or unavailable
 FAILED	codeberg/LMU	throttled or unavailable
 INFO	rfactor2	total_entries=0	fresh=0	matching=0
-INFO	assettocorsa	total_entries=0	fresh=0	matching=0
-FAILED	simracing	last_http=302
-INFO	lemansultimate	total_entries=0	fresh=0	matching=0
+FAILED	assettocorsa	last_http=302
+INFO	simracing	total_entries=0	fresh=0	matching=0
+FAILED	lemansultimate	last_http=302
 state updated
