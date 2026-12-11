@@ -1,7 +1,6 @@
-=== 2026-12-11T14:22:27+03:00 ===
+=== 2026-12-11T14:59:06+03:00 ===
 INFO	github/ac-to-rf2	total=2	new=0
-YT_VIDEO	NatterNet	age=2.9h	BREAKING! Buckethead has NASTY Fall 😢 #buckethead #guitar #music #fall #accident #bloopers #sad	https://www.youtube.com/shorts/DVZx76eblMQ
-INFO	youtube/NatterNet	total=15	new=1
+INFO	youtube/NatterNet	total=15	new=0
 FAILED	atom/snake-d-ha
 INFO	pubg/news	total=10	matching=3	new=0
 INFO	gh-search/AC	total=10	reported=0
@@ -17,7 +16,7 @@ FAILED	codeberg/AC	throttled or unavailable
 FAILED	codeberg/rF2	throttled or unavailable
 FAILED	codeberg/LMU	throttled or unavailable
 INFO	rfactor2	total_entries=0	fresh=0	matching=0
-FAILED	assettocorsa	last_http=302
-INFO	simracing	total_entries=0	fresh=0	matching=0
-FAILED	lemansultimate	last_http=302
+INFO	assettocorsa	total_entries=0	fresh=0	matching=0
+FAILED	simracing	last_http=302
+INFO	lemansultimate	total_entries=0	fresh=0	matching=0
 state updated
