@@ -59,6 +59,7 @@
   },
   "new_repos": {
     "seen": [
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-90191535",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-90178482",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-90170490",
       "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-90160609",
@@ -324,8 +325,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-11 12:06",
-  "last_check_epoch": 1796990346.0828917,
+  "checked_at": "2026-12-11 13:12",
+  "last_check_epoch": 1796994315.5330527,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
