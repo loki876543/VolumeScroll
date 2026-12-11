@@ -204,8 +204,7 @@ public class MainActivity extends AppCompatActivity {
                         return;
                     }
                     int tab = checkedId == R.id.buttonTabCalendar ? SettingsRepository.TAB_CALENDAR
-                            : checkedId == R.id.buttonTabRolling ? SettingsRepository.TAB_ROLLING
-                            : SettingsRepository.TAB_GRAPH;
+                            : SettingsRepository.TAB_ROLLING;
                     if (tab != settingsRepository.getStepStatsTab()) {
                         settingsRepository.setStepStatsTab(tab);
                     }
@@ -213,7 +212,6 @@ public class MainActivity extends AppCompatActivity {
                 });
         int initialTab = settingsRepository.getStepStatsTab();
         this.stepTabs.check(initialTab == SettingsRepository.TAB_ROLLING ? R.id.buttonTabRolling
-                : initialTab == SettingsRepository.TAB_GRAPH ? R.id.buttonTabGraph
                 : R.id.buttonTabCalendar);
 
         this.monthPrevButton.setOnClickListener(v -> {
@@ -446,11 +444,11 @@ public class MainActivity extends AppCompatActivity {
         int tab = settingsRepository.getStepStatsTab();
         boolean calendarTab = tab == SettingsRepository.TAB_CALENDAR;
         boolean rollingTab = tab == SettingsRepository.TAB_ROLLING;
-        boolean graphTab = tab == SettingsRepository.TAB_GRAPH;
 
         calendarContainer.setVisibility(calendarTab ? View.VISIBLE : View.GONE);
+        // Stats tab: rolling stats above the minute graph (and speed warning slider).
         stepStatsText.setVisibility(rollingTab ? View.VISIBLE : View.GONE);
-        graphTabContainer.setVisibility(graphTab ? View.VISIBLE : View.GONE);
+        graphTabContainer.setVisibility(rollingTab ? View.VISIBLE : View.GONE);
 
         StepStatsStore store = new StepStatsStore(this);
         if (calendarTab) {
@@ -458,8 +456,6 @@ public class MainActivity extends AppCompatActivity {
         }
         if (rollingTab) {
             stepStatsText.setText(buildSpeedText(store, buildRollingStats(store)));
-        }
-        if (graphTab) {
             updateMinuteGraph(store);
         }
     }
