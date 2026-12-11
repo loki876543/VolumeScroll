@@ -66,6 +66,8 @@ public class MainActivity extends AppCompatActivity {
     private static final int REQUEST_PERMISSIONS_STEPS = 1002;
     private static final int REQUEST_PICK_MUSIC_FILES = 1004;
     private static final int REQUEST_PICK_MUSIC_FOLDER = 1005;
+    private static final String STATE_PLAYER_PERMISSION_REQUESTED =
+            "player_media_permission_requested";
 
     private MaterialSwitch appFilterSwitch;
     private com.google.android.material.card.MaterialCardView cardSteps;
@@ -109,6 +111,7 @@ public class MainActivity extends AppCompatActivity {
     private long lastCalendarMonthKey = Long.MIN_VALUE;
     private long lastCalendarTodaySteps = -1;
     private boolean seekingByUser = false;
+    private boolean playerMediaPermissionRequested = false;
     private String pendingPlayerCommand = null;
     private boolean randomStyleApplied = false;
     private boolean randomStyledOn = false;
@@ -127,6 +130,10 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        if (savedInstanceState != null) {
+            playerMediaPermissionRequested = savedInstanceState.getBoolean(
+                    STATE_PLAYER_PERMISSION_REQUESTED, false);
+        }
         this.settingsRepository = new SettingsRepository(this);
         this.settingsChangeListener = new SharedPreferences.OnSharedPreferenceChangeListener() {
             @Override
@@ -286,15 +293,26 @@ public class MainActivity extends AppCompatActivity {
         super.onResume();
         bindCurrentSettings();
         scheduleStatusRefreshes();
+        // Android 13+ needs a separate audio permission for the folder player.
+        boolean requestingPlayerPermission = ensurePlayerMediaPermission();
         // Step counting is always on when the device has a pedometer.
         if (StepCounterService.hasPedometer(this)) {
-            ensureActivityRecognitionPermission();
+            if (!requestingPlayerPermission) {
+                ensureActivityRecognitionPermission();
+            }
             startStepCounting();
         }
         updateStepStats();
         updatePlayerUi();
         statusRefreshHandler.removeCallbacks(uiTickerRunnable);
         statusRefreshHandler.postDelayed(uiTickerRunnable, 1000L);
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putBoolean(STATE_PLAYER_PERMISSION_REQUESTED,
+                playerMediaPermissionRequested);
     }
 
     @Override
@@ -970,6 +988,22 @@ public class MainActivity extends AppCompatActivity {
             permissions.add(Manifest.permission.READ_EXTERNAL_STORAGE);
         }
         requestPermissions(permissions.toArray(new String[0]), REQUEST_PERMISSIONS_PLAYER);
+    }
+
+    /**
+     * Android 13+ asks once for audio access as soon as the player screen
+     * opens. If the user declines, pressing any player button asks again.
+     */
+    private boolean ensurePlayerMediaPermission() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
+                || playerMediaPermissionRequested
+                || hasStoragePermission()) {
+            return false;
+        }
+        playerMediaPermissionRequested = true;
+        requestPermissions(new String[]{Manifest.permission.READ_MEDIA_AUDIO},
+                REQUEST_PERMISSIONS_PLAYER);
+        return true;
     }
 
     @Override

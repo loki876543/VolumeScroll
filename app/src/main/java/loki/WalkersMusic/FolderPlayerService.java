@@ -1262,16 +1262,27 @@ public class FolderPlayerService extends Service {
         PendingIntent contentIntent = PendingIntent.getActivity(
                 this, 11, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
-        Notification.MediaStyle style = new Notification.MediaStyle()
-                .setShowActionsInCompactView(1, 2, 3)
-                .setMediaSession(session.getSessionToken());
+        // Both notification states are custom: Android does not allow a
+        // different set of standard action buttons in the collapsed and
+        // expanded views.
+        RemoteViews compact = new RemoteViews(getPackageName(),
+                R.layout.notif_player_compact);
+        compact.setTextViewText(R.id.notif_title, title);
+        compact.setTextViewText(R.id.notif_text, text);
+        compact.setOnClickPendingIntent(R.id.notif_root, contentIntent);
+        compact.setOnClickPendingIntent(R.id.notif_btn_folder_prev,
+                commandIntent(ACTION_PREV_FOLDER, 0));
+        compact.setOnClickPendingIntent(R.id.notif_btn_random,
+                commandIntent(ACTION_TOGGLE_RANDOM, 3));
+        compact.setOnClickPendingIntent(R.id.notif_btn_folder_next,
+                commandIntent(ACTION_NEXT_FOLDER, 5));
 
         // Expanded view: custom layout with a progress bar (scrollbar) and
-        // all five buttons including folder prev/next. Android 9's MediaStyle
-        // template has no progress bar, so the expanded state uses RemoteViews.
+        // the five transport buttons.
         RemoteViews views = new RemoteViews(getPackageName(), R.layout.notif_player);
         views.setTextViewText(R.id.notif_title, title);
         views.setTextViewText(R.id.notif_text, text);
+        views.setOnClickPendingIntent(R.id.notif_root, contentIntent);
         boolean showProgress = snapshot.ready && snapshot.durationMs > 0;
         views.setViewVisibility(R.id.notif_progress,
                 showProgress ? android.view.View.VISIBLE : android.view.View.GONE);
@@ -1281,18 +1292,21 @@ public class FolderPlayerService extends Service {
         }
         views.setOnClickPendingIntent(R.id.notif_btn_folder_prev,
                 commandIntent(ACTION_PREV_FOLDER, 0));
-        views.setOnClickPendingIntent(R.id.notif_btn_rewind, commandIntent(ACTION_REWIND_5S, 2));
-        views.setOnClickPendingIntent(R.id.notif_btn_random, commandIntent(ACTION_TOGGLE_RANDOM, 3));
-        views.setOnClickPendingIntent(R.id.notif_btn_forward, commandIntent(ACTION_FORWARD, 4));
+        views.setOnClickPendingIntent(R.id.notif_btn_prev,
+                commandIntent(ACTION_PREV, 2));
+        views.setOnClickPendingIntent(R.id.notif_btn_play_pause,
+                commandIntent(ACTION_TOGGLE, 3));
+        views.setOnClickPendingIntent(R.id.notif_btn_next,
+                commandIntent(ACTION_NEXT, 4));
         views.setOnClickPendingIntent(R.id.notif_btn_folder_next,
                 commandIntent(ACTION_NEXT_FOLDER, 5));
-        views.setOnClickPendingIntent(R.id.notif_btn_bookmark,
-                commandIntent(ACTION_ADD_BOOKMARK, 6));
+        views.setImageViewResource(R.id.notif_btn_play_pause,
+                snapshot.playing ? android.R.drawable.ic_media_pause
+                        : android.R.drawable.ic_media_play);
+        views.setContentDescription(R.id.notif_btn_play_pause,
+                getString(snapshot.playing ? R.string.player_btn_pause
+                        : R.string.player_btn_play));
 
-        // Five action slots: folder prev, track prev, play/pause, track next,
-        // folder next. The bookmark button and the extra rewind/forward
-        // buttons live in the expanded RemoteViews, which has no five-action
-        // limit.
         return new Notification.Builder(this, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_qs_tile)
                 .setContentTitle(title)
@@ -1302,19 +1316,9 @@ public class FolderPlayerService extends Service {
                 // demote (and eventually stop) the service after a long pause.
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
-                .setStyle(style)
+                .setVisibility(Notification.VISIBILITY_PUBLIC)
+                .setCustomContentView(compact)
                 .setCustomBigContentView(views)
-                .addAction(android.R.drawable.ic_menu_revert,
-                        getString(R.string.player_btn_folder_prev), commandIntent(ACTION_PREV_FOLDER, 0))
-                .addAction(android.R.drawable.ic_media_previous,
-                        getString(R.string.player_btn_prev), commandIntent(ACTION_PREV, 2))
-                .addAction(snapshot.playing ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play,
-                        snapshot.playing ? getString(R.string.player_btn_pause) : getString(R.string.player_btn_play),
-                        commandIntent(ACTION_TOGGLE, 3))
-                .addAction(android.R.drawable.ic_media_next,
-                        getString(R.string.player_btn_next), commandIntent(ACTION_NEXT, 4))
-                .addAction(android.R.drawable.ic_menu_more,
-                        getString(R.string.player_btn_folder_next), commandIntent(ACTION_NEXT_FOLDER, 5))
                 .build();
     }
 
