@@ -502,21 +502,10 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     * Stats text followed by the small records line, including today's average speed.
+     * Stats text (rolling averages).
      */
     private CharSequence buildSpeedText(StepStatsStore store, String statsText) {
-        String unit = getString(R.string.stat_speed_unit);
-        int bestToday = Math.round(store.getBestSpeedToday() * 60f);
-        int record = Math.round(store.getBestSpeedAllTime() * 60f);
-        float avgToday = store.getAvgSpeedToday();
-        String avg = avgToday > 0f ? String.valueOf(Math.round(avgToday)) : "\u2014";
-        String recordsLine = getString(R.string.stat_speed_best_today) + " "
-                + (bestToday > 0 ? String.valueOf(bestToday) : "\u2014")
-                + " \u00B7 " + getString(R.string.stat_speed_record) + " "
-                + (record > 0 ? String.valueOf(record) : "\u2014")
-                + " (" + unit + ") \u00B7 avg: " + avg + "\n";
-
-        return statsText + "\n" + recordsLine;
+        return statsText;
     }
 
     private void rebuildCalendar(StepStatsStore store, long todaySteps, boolean force) {
