@@ -44,7 +44,6 @@ public final class SettingsRepository {
     private static final String KEY_INVERT_DIRECTION = "invert_direction";
     private static final String KEY_PRESSES_PER_PAGE = "presses_per_page";
     private static final String KEY_SHORTCUT_TOGGLE_ENABLED = "shortcut_toggle_enabled";
-    private static final String KEY_VOLUME_PLAYER_SKIP = "volume_player_skip";
     private static final String KEY_STEP_STATS_CALENDAR_MODE = "step_stats_calendar_mode";
     private static final String KEY_STEP_STATS_TAB = "step_stats_tab";
     private static final String KEY_PLAYER_TREE_URI = "player_tree_uri";
@@ -134,20 +133,6 @@ public final class SettingsRepository {
 
     public void setShortcutToggleEnabled(boolean enabled) {
         this.sharedPreferences.edit().putBoolean(KEY_SHORTCUT_TOGGLE_ENABLED, enabled).apply();
-    }
-
-    /**
-     * When true, long-pressing a volume key while the folder player is playing
-     * skips to the next/previous track. A short press still adjusts the media
-     * volume. Volume scrolling pauses while playback is active so the same keys
-     * can be used for both actions.
-     */
-    public boolean isVolumePlayerSkipEnabled() {
-        return this.sharedPreferences.getBoolean(KEY_VOLUME_PLAYER_SKIP, true);
-    }
-
-    public void setVolumePlayerSkipEnabled(boolean enabled) {
-        this.sharedPreferences.edit().putBoolean(KEY_VOLUME_PLAYER_SKIP, enabled).apply();
     }
 
     /**

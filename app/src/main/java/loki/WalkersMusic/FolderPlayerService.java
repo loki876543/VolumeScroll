@@ -22,11 +22,7 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
-import android.os.VibrationEffect;
-import android.os.Vibrator;
 import android.net.Uri;
-import android.util.Log;
-import android.view.KeyEvent;
 import android.widget.RemoteViews;
 
 import java.io.File;
@@ -89,7 +85,6 @@ public class FolderPlayerService extends Service {
     /** Content-intent extra: the notification was tapped — open the player UI. */
     public static final String EXTRA_OPEN_PLAYER = "open_player";
 
-    private static final String TAG = "LokiVolumeKeys";
     private static final int NOTIFICATION_ID = 42;
     private static final String CHANNEL_ID = "music_player";
 
@@ -101,16 +96,6 @@ public class FolderPlayerService extends Service {
 
     public static boolean isRunning() {
         return sInstance != null;
-    }
-
-    /**
-     * Live playback check that reads the running service directly instead of
-     * the published snapshot. The accessibility service uses this so volume
-     * long-presses keep working even if the snapshot is momentarily stale.
-     */
-    public static boolean isPlayingNow() {
-        FolderPlayerService service = sInstance;
-        return service != null && service.playing;
     }
 
     /** Sends a command to the player; only meaningful while isRunning() is true. */
@@ -190,12 +175,11 @@ public class FolderPlayerService extends Service {
     private AudioManager audioManager;
     private AudioFocusRequest focusRequest;
     private SettingsRepository settingsRepository;
-    private SystemVolumeKeyLongPress systemVolumeKeyLongPress;
 
     private volatile List<MusicLibrary.Folder> folders = Collections.emptyList();
     private int folderIdx = 0;
     private int trackIdx = 0;
-    private volatile boolean playing = false;
+    private boolean playing = false;
     private boolean random = false;
     private boolean scanning = false;
     private boolean scanned = false;
@@ -248,8 +232,6 @@ public class FolderPlayerService extends Service {
         loopSeconds = settingsRepository.getPlayerLoopSeconds();
 
         audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
-        systemVolumeKeyLongPress = new SystemVolumeKeyLongPress(
-                this, mainHandler, this::onSystemVolumeLongPress);
         player = new MediaPlayer();
         player.setWakeMode(this, android.os.PowerManager.PARTIAL_WAKE_LOCK);
         player.setAudioAttributes(new AudioAttributes.Builder()
@@ -382,10 +364,6 @@ public class FolderPlayerService extends Service {
         try {
             unregisterReceiver(becomingNoisyReceiver);
         } catch (RuntimeException ignored) {
-        }
-        if (systemVolumeKeyLongPress != null) {
-            systemVolumeKeyLongPress.release();
-            systemVolumeKeyLongPress = null;
         }
         if (audioManager != null) {
             if (focusRequest != null) {
@@ -1192,7 +1170,6 @@ public class FolderPlayerService extends Service {
         Snapshot snapshot = buildSnapshot();
         CURRENT = snapshot;
         updateSession(snapshot);
-        updateSystemVolumeLongPress();
         if (updateNotification) {
             NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
             if (nm != null) {
@@ -1262,57 +1239,6 @@ public class FolderPlayerService extends Service {
         }
         metadata.putLong(android.media.MediaMetadata.METADATA_KEY_DURATION, snapshot.durationMs);
         session.setMetadata(metadata.build());
-    }
-
-    /**
-     * Keeps the system-wide volume-key long-press hook installed exactly while
-     * our player owns audio playback. The hook is what makes long presses work
-     * once the screen is off and the secure keyguard is showing, where the
-     * accessibility service never receives key events.
-     */
-    private void updateSystemVolumeLongPress() {
-        SystemVolumeKeyLongPress helper = systemVolumeKeyLongPress;
-        if (helper == null || settingsRepository == null) {
-            return;
-        }
-        helper.setEnabled(playing
-                && settingsRepository.isVolumePlayerSkipEnabled()
-                && !isInCall());
-    }
-
-    private boolean isInCall() {
-        if (audioManager == null) {
-            return false;
-        }
-        int mode = audioManager.getMode();
-        return mode == AudioManager.MODE_IN_CALL
-                || mode == AudioManager.MODE_IN_COMMUNICATION;
-    }
-
-    /** Called by the system hook on the main thread for a long-press gesture. */
-    private void onSystemVolumeLongPress(int keyCode) {
-        if (!playing
-                || !settingsRepository.isVolumePlayerSkipEnabled()
-                || isInCall()) {
-            Log.i(TAG, "system long-press ignored: playback or mode changed");
-            return;
-        }
-        Log.i(TAG, "system long-press skip key=" + keyCode);
-        startCommand(this, keyCode == KeyEvent.KEYCODE_VOLUME_UP
-                ? ACTION_NEXT : ACTION_PREV);
-        vibratePlayerFeedback();
-    }
-
-    private void vibratePlayerFeedback() {
-        try {
-            Vibrator vibrator = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
-            if (vibrator != null && vibrator.hasVibrator()) {
-                vibrator.vibrate(VibrationEffect.createOneShot(
-                        40L, VibrationEffect.DEFAULT_AMPLITUDE));
-            }
-        } catch (RuntimeException ignored) {
-            // Haptics are best-effort.
-        }
     }
 
     private Notification buildNotification(Snapshot snapshot) {
