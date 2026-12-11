@@ -1289,8 +1289,84 @@ public class FolderPlayerService extends Service {
     }
 
     private Notification buildNotification(Snapshot snapshot) {
-        // One merged notification for both services (steps above player).
-        return StepCounterService.buildSharedNotification(this, StepCounterService.STEP_SNAPSHOT, snapshot);
+        String title = snapshot.ready && snapshot.fileName != null
+                ? snapshot.fileName : getString(R.string.app_name);
+        String text;
+        if (snapshot.scanning) {
+            text = getString(R.string.player_status_scanning);
+        } else if (snapshot.error != null) {
+            text = snapshot.error;
+        } else if (snapshot.ready) {
+            text = snapshot.folderName + " \u00B7 " + (snapshot.trackIndex + 1) + "/" + snapshot.trackCount;
+        } else {
+            text = getString(R.string.player_status_idle);
+        }
+
+        Intent open = new Intent(this, MainActivity.class);
+        open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        open.putExtra(EXTRA_OPEN_PLAYER, true);
+        // Distinct request code: the steps notification uses another one.
+        PendingIntent contentIntent = PendingIntent.getActivity(
+                this, 11, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+
+        // Both notification states are custom: Android does not allow a
+        // different set of standard action buttons in the collapsed and
+        // expanded views.
+        RemoteViews compact = new RemoteViews(getPackageName(),
+                R.layout.notif_player_compact);
+        compact.setTextViewText(R.id.notif_title, title);
+        compact.setTextViewText(R.id.notif_text, text);
+        compact.setOnClickPendingIntent(R.id.notif_root, contentIntent);
+        compact.setOnClickPendingIntent(R.id.notif_btn_folder_prev,
+                commandIntent(ACTION_PREV_FOLDER, 0));
+        compact.setOnClickPendingIntent(R.id.notif_btn_random,
+                commandIntent(ACTION_TOGGLE_RANDOM, 3));
+        compact.setOnClickPendingIntent(R.id.notif_btn_folder_next,
+                commandIntent(ACTION_NEXT_FOLDER, 5));
+
+        // Expanded view: custom layout with a progress bar (scrollbar) and
+        // the five transport buttons.
+        RemoteViews views = new RemoteViews(getPackageName(), R.layout.notif_player);
+        views.setTextViewText(R.id.notif_title, title);
+        views.setTextViewText(R.id.notif_text, text);
+        views.setOnClickPendingIntent(R.id.notif_root, contentIntent);
+        boolean showProgress = snapshot.ready && snapshot.durationMs > 0;
+        views.setViewVisibility(R.id.notif_progress,
+                showProgress ? android.view.View.VISIBLE : android.view.View.GONE);
+        if (showProgress) {
+            views.setProgressBar(R.id.notif_progress, snapshot.durationMs,
+                    Math.min(snapshot.positionMs, snapshot.durationMs), false);
+        }
+        views.setOnClickPendingIntent(R.id.notif_btn_folder_prev,
+                commandIntent(ACTION_PREV_FOLDER, 0));
+        views.setOnClickPendingIntent(R.id.notif_btn_prev,
+                commandIntent(ACTION_PREV, 2));
+        views.setOnClickPendingIntent(R.id.notif_btn_play_pause,
+                commandIntent(ACTION_TOGGLE, 3));
+        views.setOnClickPendingIntent(R.id.notif_btn_next,
+                commandIntent(ACTION_NEXT, 4));
+        views.setOnClickPendingIntent(R.id.notif_btn_folder_next,
+                commandIntent(ACTION_NEXT_FOLDER, 5));
+        views.setImageViewResource(R.id.notif_btn_play_pause,
+                snapshot.playing ? android.R.drawable.ic_media_pause
+                        : android.R.drawable.ic_media_play);
+        views.setContentDescription(R.id.notif_btn_play_pause,
+                getString(snapshot.playing ? R.string.player_btn_pause
+                        : R.string.player_btn_play));
+
+        return new Notification.Builder(this, CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_qs_tile)
+                .setContentTitle(title)
+                .setContentText(text)
+                .setContentIntent(contentIntent)
+                // Always ongoing: swiping the paused notification away used to
+                // demote (and eventually stop) the service after a long pause.
+                .setOngoing(true)
+                .setOnlyAlertOnce(true)
+                .setVisibility(Notification.VISIBILITY_PUBLIC)
+                .setCustomContentView(compact)
+                .setCustomBigContentView(views)
+                .build();
     }
 
     private PendingIntent commandIntent(String action, int requestCode) {
