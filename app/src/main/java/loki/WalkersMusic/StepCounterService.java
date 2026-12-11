@@ -66,6 +66,25 @@ public class StepCounterService extends Service implements SensorEventListener {
     private static final Deque<Long> sMinuteStepTimes = new ArrayDeque<>();
     private static long sLastMinuteStepElapsed = 0L;
 
+    /** Latest step state, read by the player service when building the merged notification. */
+    static volatile StepSnapshot STEP_SNAPSHOT = StepSnapshot.EMPTY;
+
+    static final class StepSnapshot {
+        static final StepSnapshot EMPTY = new StepSnapshot(0L, false, 0L, 0L, "\u2014");
+        final long stepsToday;
+        final boolean walking;
+        final long currentWalkMs;
+        final long walkTodayMs;
+        final String speedText;
+        StepSnapshot(long stepsToday, boolean walking, long currentWalkMs, long walkTodayMs, String speedText) {
+            this.stepsToday = stepsToday;
+            this.walking = walking;
+            this.currentWalkMs = currentWalkMs;
+            this.walkTodayMs = walkTodayMs;
+            this.speedText = speedText;
+        }
+    }
+
     private SensorManager sensorManager;
     private StepStatsStore store;
     private SettingsRepository settingsRepository;
@@ -169,10 +188,15 @@ public class StepCounterService extends Service implements SensorEventListener {
     }
 
     private void startAsForeground() {
-        Notification notification = buildMergedNotification();
+        STEP_SNAPSHOT = currentStepSnapshot();
+        Notification notification = buildSharedNotification(this, STEP_SNAPSHOT, FolderPlayerService.CURRENT);
         // Both services share the same notification ID; the last one posted wins.
-        startForeground(SHARED_NOTIFICATION_ID, notification,
-                android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_HEALTH);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(SHARED_NOTIFICATION_ID, notification,
+                    android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_HEALTH);
+        } else {
+            startForeground(SHARED_NOTIFICATION_ID, notification);
+        }
     }
 
     private void registerListeners() {
@@ -445,9 +469,10 @@ public class StepCounterService extends Service implements SensorEventListener {
     }
 
     private void updateNotification() {
+        STEP_SNAPSHOT = currentStepSnapshot();
         NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm != null) {
-            nm.notify(NOTIFICATION_ID, buildNotification());
+            nm.notify(SHARED_NOTIFICATION_ID, buildSharedNotification(this, STEP_SNAPSHOT, FolderPlayerService.CURRENT));
         }
     }
 
@@ -467,148 +492,113 @@ public class StepCounterService extends Service implements SensorEventListener {
     }
 
     private void createNotificationChannel() {
-        // Use the shared channel so steps and player share one notification.
         ensurePlayerChannel(this);
-        // Device-specific step channel is no longer needed as the main notification is shared.
-        // The old channel ID is kept for backward-compatibility of any leftover posts.
     }
 
-    /**
-     * Build a merged notification that shows steps on top and player controls below.
-     * Used when both the step service and player service are running, sharing the
-     * same notification ID ({@link #SHARED_NOTIFICATION_ID}).
-     */
-    private Notification buildMergedNotification() {
+    private StepSnapshot currentStepSnapshot() {
         long stepsToday = this.store.getStepsToday();
         boolean walking = this.walkSessionStartElapsed != 0;
         long currentWalkMs = walking ? SystemClock.elapsedRealtime() - this.walkSessionStartElapsed : 0L;
         long walkTodayMs = this.store.getWalkTimeTodayMs();
-        String stepsFormatted = NumberFormat.getIntegerInstance().format(stepsToday);
+        return new StepSnapshot(stepsToday, walking, currentWalkMs, walkTodayMs, this.cachedSpeedText);
+    }
 
-        RemoteViews stepsCompact = new RemoteViews(getPackageName(), R.layout.notif_steps_compact);
-        RemoteViews playerCompact = new RemoteViews(getPackageName(), R.layout.notif_player_compact);
-        RemoteViews big = new RemoteViews(getPackageName(), R.layout.notif_steps_expanded);
+    /**
+     * Builds the single merged notification (steps on top, player below) used by
+     * both foreground services. Either side may be "idle" when its service is not
+     * running, but the layout always shows both sections.
+     */
+    static Notification buildSharedNotification(Context ctx, StepSnapshot stepSnap, FolderPlayerService.Snapshot playerSnap) {
+        if (stepSnap == null) stepSnap = StepSnapshot.EMPTY;
+        if (playerSnap == null) playerSnap = FolderPlayerService.Snapshot.IDLE;
 
-        // Steps section (top of merged view)
-        String speedText = this.cachedSpeedText;
-        stepsCompact.setTextViewText(R.id.notifStepsValue, stepsFormatted);
-        applyWalkViews(stepsCompact, walking, currentWalkMs, walkTodayMs);
-        stepsCompact.setTextViewText(R.id.notifSpeedMinuteValue, speedText);
+        String stepsFormatted = NumberFormat.getIntegerInstance().format(stepSnap.stepsToday);
 
-        // Player section (bottom of merged view) – reuse the player compact layout
-        // with its normal content; the player service's snapshot will be filled in by
-        // the caller, or we use placeholders here.
-        playerCompact.setTextViewText(R.id.notif_title, getString(R.string.app_name));
-        playerCompact.setTextViewText(R.id.notif_text, getString(R.string.player_status_idle));
+        RemoteViews compact = new RemoteViews(ctx.getPackageName(), R.layout.notif_merged_compact);
+        RemoteViews big = new RemoteViews(ctx.getPackageName(), R.layout.notif_merged);
 
-        Intent open = new Intent(this, MainActivity.class);
+        // ---- Steps section (both layouts share the same IDs) ----
+        bindSteps(compact, ctx, stepsFormatted, stepSnap);
+        bindSteps(big, ctx, stepsFormatted, stepSnap);
+
+        // ---- Player section ----
+        bindPlayer(ctx, compact, big, playerSnap);
+
+        Intent open = new Intent(ctx, MainActivity.class);
         open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent contentIntent = PendingIntent.getActivity(
-                this, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                ctx, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        compact.setOnClickPendingIntent(R.id.notif_root, contentIntent);
+        big.setOnClickPendingIntent(R.id.notif_root, contentIntent);
 
-        // Player button intents use the player service's actions; we use low request codes
-        // that don't conflict with the player service's own intents (0,1,2,...).
-        playerCompact.setOnClickPendingIntent(R.id.notif_btn_folder_prev,
-                commandIntentFolderPrev(0));
-        playerCompact.setOnClickPendingIntent(R.id.notif_btn_random,
-                commandIntentToggleRandom(3));
-        playerCompact.setOnClickPendingIntent(R.id.notif_btn_folder_next,
-                commandIntentFolderNext(5));
+        String contentTitle = playerSnap.ready && playerSnap.fileName != null
+                ? playerSnap.fileName : ctx.getString(R.string.app_name);
+        String contentText = stepsFormatted + " " + ctx.getString(R.string.notif_label_steps);
 
-        stepsCompact.setOnClickPendingIntent(R.id.notif_root, contentIntent);
-
-        // Build the big (expanded) view: steps row + player row
-        big.setTextViewText(R.id.notifStepsValue, stepsFormatted);
-        applyWalkViews(big, walking, currentWalkMs, walkTodayMs);
-        big.setTextViewText(R.id.notifSpeedMinuteValue, speedText);
-
-        // Add the player compact view below the steps view in the expanded layout.
-        // We inflate the player compact and set its IDs into the big RemoteViews.
-        // Since RemoteViews doesn't support adding another RemoteViews as a child,
-        // we manually copy the player compact's content into the big layout's
-        // designated area. For simplicity, we set the player title/text at the
-        // bottom of the expanded view using placeholder strings; the actual player
-        // state will be reflected when the player service updates the shared notification.
-        big.setTextViewText(R.id.notifWalkValue, "");  // placeholder: player section
-        big.setTextViewText(R.id.notifWalkLabel, ""); // placeholder
-
-        return new Notification.Builder(this, SHARED_CHANNEL_ID)
+        return new Notification.Builder(ctx, SHARED_CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_qs_tile)
-                .setContentTitle("Loki")
-                .setContentText(String.valueOf(stepsToday) + " steps")
+                .setContentTitle(contentTitle)
+                .setContentText(contentText)
                 .setContentIntent(contentIntent)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
-                .setCustomContentView(stepsCompact)
+                .setCustomContentView(compact)
                 .setCustomBigContentView(big)
                 .build();
     }
 
-    /** Helper: pending intent for folder previous (player service action). */
-    private PendingIntent commandIntentFolderPrev(int requestCode) {
-        Intent intent = new Intent(this, FolderPlayerService.class).setAction(FolderPlayerService.ACTION_PREV_FOLDER);
-        return PendingIntent.getService(this, requestCode, intent,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-    }
-
-    /** Helper: pending intent for random toggle (player service action). */
-    private PendingIntent commandIntentToggleRandom(int requestCode) {
-        Intent intent = new Intent(this, FolderPlayerService.class).setAction(FolderPlayerService.ACTION_TOGGLE_RANDOM);
-        return PendingIntent.getService(this, requestCode, intent,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-    }
-
-    /** Helper: pending intent for folder next (player service action). */
-    private PendingIntent commandIntentFolderNext(int requestCode) {
-        Intent intent = new Intent(this, FolderPlayerService.class).setAction(FolderPlayerService.ACTION_NEXT_FOLDER);
-        return PendingIntent.getService(this, requestCode, intent,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-    }
-
-    private Notification buildNotification() {
-        long stepsToday = this.store.getStepsToday();
-        boolean walking = this.walkSessionStartElapsed != 0;
-        long currentWalkMs = walking ? SystemClock.elapsedRealtime() - this.walkSessionStartElapsed : 0L;
-        long walkTodayMs = this.store.getWalkTimeTodayMs();
-        String stepsFormatted = NumberFormat.getIntegerInstance().format(stepsToday);
-
-        RemoteViews compact = new RemoteViews(getPackageName(), R.layout.notif_steps_compact);
-        RemoteViews big = new RemoteViews(getPackageName(), R.layout.notif_steps_expanded);
-
-        // Row 1 of both views: three large numbers — steps | walked | speed.
-        // The speed is cached and refreshed at most once a minute.
-        String speedText = this.cachedSpeedText;
-
-        compact.setTextViewText(R.id.notifStepsValue, stepsFormatted);
-        applyWalkViews(compact, walking, currentWalkMs, walkTodayMs);
-        compact.setTextViewText(R.id.notifSpeedMinuteValue, speedText);
-
-        big.setTextViewText(R.id.notifStepsValue, stepsFormatted);
-        applyWalkViews(big, walking, currentWalkMs, walkTodayMs);
-        big.setTextViewText(R.id.notifSpeedMinuteValue, speedText);
-
-        Intent open = new Intent(this, MainActivity.class);
-        open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        // Distinct request code: the player notification uses another one.
-        PendingIntent contentIntent = PendingIntent.getActivity(
-                this, 12, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-
-        return new Notification.Builder(this, CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_qs_tile)
-                .setContent(compact)
-                .setCustomBigContentView(big)
-                .setOngoing(true)
-                .setOnlyAlertOnce(true)
-                .setContentIntent(contentIntent)
-                .build();
-    }
-
-    private void applyWalkViews(RemoteViews views, boolean walking, long currentWalkMs, long walkTodayMs) {
-        long minutes = walking ? currentWalkMs : walkTodayMs;
+    private static void bindSteps(RemoteViews views, Context ctx, String stepsFormatted, StepSnapshot stepSnap) {
+        views.setTextViewText(R.id.notifStepsValue, stepsFormatted);
+        long minutes = stepSnap.walking ? stepSnap.currentWalkMs : stepSnap.walkTodayMs;
         views.setTextViewText(R.id.notifWalkValue, StepStatsStore.formatMinutesOnly(minutes));
-        views.setTextViewText(R.id.notifWalkLabel, walking
-                ? getString(R.string.notif_label_walking)
-                : getString(R.string.notif_label_walk_today));
+        views.setTextViewText(R.id.notifWalkLabel, stepSnap.walking
+                ? ctx.getString(R.string.notif_label_walking)
+                : ctx.getString(R.string.notif_label_walk_today));
+        views.setTextViewText(R.id.notifSpeedMinuteValue, stepSnap.speedText != null ? stepSnap.speedText : "\u2014");
+    }
+
+    private static void bindPlayer(Context ctx, RemoteViews compact, RemoteViews big, FolderPlayerService.Snapshot snapshot) {
+        String title = snapshot.ready && snapshot.fileName != null
+                ? snapshot.fileName : ctx.getString(R.string.app_name);
+        String text;
+        if (snapshot.scanning) {
+            text = ctx.getString(R.string.player_status_scanning);
+        } else if (snapshot.error != null) {
+            text = snapshot.error;
+        } else if (snapshot.ready) {
+            text = snapshot.folderName + " \u00B7 " + (snapshot.trackIndex + 1) + "/" + snapshot.trackCount;
+        } else {
+            text = ctx.getString(R.string.player_status_idle);
+        }
+
+        compact.setTextViewText(R.id.notif_title, title);
+        compact.setTextViewText(R.id.notif_text, text);
+        compact.setOnClickPendingIntent(R.id.notif_btn_folder_prev, playerCommandIntent(ctx, FolderPlayerService.ACTION_PREV_FOLDER, 0));
+        compact.setOnClickPendingIntent(R.id.notif_btn_random, playerCommandIntent(ctx, FolderPlayerService.ACTION_TOGGLE_RANDOM, 3));
+        compact.setOnClickPendingIntent(R.id.notif_btn_folder_next, playerCommandIntent(ctx, FolderPlayerService.ACTION_NEXT_FOLDER, 5));
+
+        big.setTextViewText(R.id.notif_title, title);
+        big.setTextViewText(R.id.notif_text, text);
+        boolean showProgress = snapshot.ready && snapshot.durationMs > 0;
+        big.setViewVisibility(R.id.notif_progress, showProgress ? android.view.View.VISIBLE : android.view.View.GONE);
+        if (showProgress) {
+            big.setProgressBar(R.id.notif_progress, snapshot.durationMs, Math.min(snapshot.positionMs, snapshot.durationMs), false);
+        }
+        big.setOnClickPendingIntent(R.id.notif_btn_folder_prev, playerCommandIntent(ctx, FolderPlayerService.ACTION_PREV_FOLDER, 0));
+        big.setOnClickPendingIntent(R.id.notif_btn_prev, playerCommandIntent(ctx, FolderPlayerService.ACTION_PREV, 2));
+        big.setOnClickPendingIntent(R.id.notif_btn_play_pause, playerCommandIntent(ctx, FolderPlayerService.ACTION_TOGGLE, 3));
+        big.setOnClickPendingIntent(R.id.notif_btn_next, playerCommandIntent(ctx, FolderPlayerService.ACTION_NEXT, 4));
+        big.setOnClickPendingIntent(R.id.notif_btn_folder_next, playerCommandIntent(ctx, FolderPlayerService.ACTION_NEXT_FOLDER, 5));
+        big.setImageViewResource(R.id.notif_btn_play_pause,
+                snapshot.playing ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play);
+        big.setContentDescription(R.id.notif_btn_play_pause,
+                ctx.getString(snapshot.playing ? R.string.player_btn_pause : R.string.player_btn_play));
+    }
+
+    private static PendingIntent playerCommandIntent(Context ctx, String action, int requestCode) {
+        Intent intent = new Intent(ctx, FolderPlayerService.class).setAction(action);
+        return PendingIntent.getService(ctx, requestCode, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 }
