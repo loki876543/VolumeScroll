@@ -824,15 +824,15 @@ public class FolderPlayerService extends Service {
         }
 
         if (longMode && dataSourceSet && player != null) {
-            long duration = player.getDuration();
-            long pos = player.getCurrentPosition();
-            long trackDurationSecs = duration / 1000L;
+            int duration = player.getDuration();
+            int pos = player.getCurrentPosition();
+            int tenMinutesMs = 10 * 60 * 1000;
 
             if (direction > 0) {
                 // Next: seek forward 10 minutes, or advance to next track at end.
-                long seekTarget = pos + 10 * 60 * 1000L;
+                long seekTarget = (long) pos + tenMinutesMs;
                 if (seekTarget < duration) {
-                    seekRelative(seekTarget - pos);
+                    seekRelative(tenMinutesMs);
                 } else {
                     // Past the end: play the next track.
                     int[] next = nextSequential(folderIdx, trackIdx, direction);
@@ -841,9 +841,9 @@ public class FolderPlayerService extends Service {
             } else {
                 // Prev: seek backward 10 minutes, but not below 0.
                 // If we are in the first 10-minute block, go to previous track.
-                long seekTarget = pos - 10 * 60 * 1000L;
+                int seekTarget = pos - tenMinutesMs;
                 if (seekTarget > 0) {
-                    seekRelative(seekTarget - pos);
+                    seekRelative(-tenMinutesMs);
                 } else {
                     // In the first 10-minute block or at start: go to previous track.
                     int[] next = nextSequential(folderIdx, trackIdx, direction);
