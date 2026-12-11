@@ -53,6 +53,7 @@ public final class SettingsRepository {
     private static final String KEY_PLAYER_LAST_TRACK = "player_last_track";
     private static final String KEY_PLAYER_LAST_POSITION_MS = "player_last_position_ms";
     private static final String KEY_PLAYER_RANDOM = "player_random";
+    private static final String KEY_PLAYER_LONG_MODE = "player_long_mode";
     private static final String KEY_PLAYER_LOOP_SECONDS = "player_loop_seconds";
     private static final String KEY_PLAYER_BOOKMARKS = "player_bookmarks";
     private static final String KEY_PLAYER_FILE_URIS = "player_file_uris";
@@ -197,13 +198,14 @@ public final class SettingsRepository {
     }
 
     // ------------------------------------------------------------------
-    // Step stats bottom tab: Calendar / Rolling / Graph
+    // Step stats bottom tab: Calendar / Stats (with the minute graph)
     // ------------------------------------------------------------------
 
     public static final int TAB_CALENDAR = 0;
     public static final int TAB_ROLLING = 1;
-    public static final int TAB_GRAPH = 2;
-    /** Removed Speed tab value; old installs fall back to the Graph tab. */
+    /** Removed Graph tab value; old installs now show it inside Stats. */
+    private static final int LEGACY_TAB_GRAPH = 2;
+    /** Removed Speed tab value; old installs fall back to Stats as well. */
     private static final int LEGACY_TAB_SPEED = 3;
 
     /**
@@ -213,10 +215,10 @@ public final class SettingsRepository {
     public int getStepStatsTab() {
         if (this.sharedPreferences.contains(KEY_STEP_STATS_TAB)) {
             int tab = this.sharedPreferences.getInt(KEY_STEP_STATS_TAB, TAB_CALENDAR);
-            if (tab == LEGACY_TAB_SPEED) {
-                return TAB_GRAPH;
+            if (tab == LEGACY_TAB_GRAPH || tab == LEGACY_TAB_SPEED) {
+                return TAB_ROLLING;
             }
-            if (tab < TAB_CALENDAR || tab > TAB_GRAPH) {
+            if (tab < TAB_CALENDAR || tab > TAB_ROLLING) {
                 return TAB_CALENDAR;
             }
             return tab;
@@ -225,7 +227,7 @@ public final class SettingsRepository {
     }
 
     public void setStepStatsTab(int tab) {
-        int safe = Math.max(TAB_CALENDAR, Math.min(tab, TAB_GRAPH));
+        int safe = Math.max(TAB_CALENDAR, Math.min(tab, TAB_ROLLING));
         this.sharedPreferences.edit()
                 .putInt(KEY_STEP_STATS_TAB, safe)
                 .putBoolean(KEY_STEP_STATS_CALENDAR_MODE, safe == TAB_CALENDAR)
@@ -323,6 +325,15 @@ public final class SettingsRepository {
 
     public void setPlayerRandom(boolean random) {
         this.sharedPreferences.edit().putBoolean(KEY_PLAYER_RANDOM, random).apply();
+    }
+
+    /** True when Next/Prev should jump 10 minutes inside long tracks. */
+    public boolean getPlayerLongMode() {
+        return this.sharedPreferences.getBoolean(KEY_PLAYER_LONG_MODE, false);
+    }
+
+    public void setPlayerLongMode(boolean longMode) {
+        this.sharedPreferences.edit().putBoolean(KEY_PLAYER_LONG_MODE, longMode).apply();
     }
 
     /** Seconds the \u2212N s button loops / rewinds (1..30, default 5). */

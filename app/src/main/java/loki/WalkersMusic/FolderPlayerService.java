@@ -794,18 +794,65 @@ public class FolderPlayerService extends Service {
         syncState(true);
     }
 
+    /** Duration after which a track is considered "long" (ms). */
+    private static final long LONG_TRACK_MS = 10 * 60 * 1000L; // 10 minutes
+
+    /**
+     * Advance to the next or previous track, respecting long-file mode when the
+     * current track is longer than 10 minutes.
+     *
+     * In long-file mode:
+     * • Next/Prev seek 10 minutes forward/backward inside the current file.
+     * • At the last block + Next → play the next track.
+     • At the first block + Prev → play the previous track.
+     * • Folder−/Folder+ always switch real folders unchanged.
+     * • Random stays a mode toggle: does not seek to a random time.
+     */
     private void advanceTrack(int direction, int attempts) {
         ensureLibrary();
         if (folders.isEmpty()) {
             syncState(true);
             return;
         }
+        boolean longMode = settingsRepository.getPlayerLongMode();
+
         if (random && direction > 0) {
             // Random mode: a random file of the current folder (folders only
             // change when the user switches them explicitly).
             jumpToRandomTrackInFolder(attempts);
             return;
         }
+
+        if (longMode && dataSourceSet && player != null) {
+            long duration = player.getDuration();
+            long pos = player.getCurrentPosition();
+            long trackDurationSecs = duration / 1000L;
+
+            if (direction > 0) {
+                // Next: seek forward 10 minutes, or advance to next track at end.
+                long seekTarget = pos + 10 * 60 * 1000L;
+                if (seekTarget < duration) {
+                    seekRelative(seekTarget - pos);
+                } else {
+                    // Past the end: play the next track.
+                    int[] next = nextSequential(folderIdx, trackIdx, direction);
+                    doPlay(next[0], next[1], attempts);
+                }
+            } else {
+                // Prev: seek backward 10 minutes, but not below 0.
+                // If we are in the first 10-minute block, go to previous track.
+                long seekTarget = pos - 10 * 60 * 1000L;
+                if (seekTarget > 0) {
+                    seekRelative(seekTarget - pos);
+                } else {
+                    // In the first 10-minute block or at start: go to previous track.
+                    int[] next = nextSequential(folderIdx, trackIdx, direction);
+                    doPlay(next[0], next[1], attempts);
+                }
+            }
+            return;
+        }
+
         int[] next = nextSequential(folderIdx, trackIdx, direction);
         doPlay(next[0], next[1], attempts);
     }

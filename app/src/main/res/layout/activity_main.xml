@@ -412,6 +412,21 @@
                         android:textSize="15sp" />
 
                     <com.google.android.material.button.MaterialButton
+                        android:id="@+id/buttonPlayerLong"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:insetLeft="2dp"
+                        android:insetRight="2dp"
+                        android:minWidth="0dp"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="2dp"
+                        android:text="@string/player_btn_long"
+                        android:minHeight="40dp"
+                        android:textSize="15sp" />
+
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/buttonPlayerBookmark"
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="0dp"

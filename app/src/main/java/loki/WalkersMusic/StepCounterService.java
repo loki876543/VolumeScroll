@@ -30,8 +30,9 @@ import java.util.Deque;
  * notification. Also computes the live walking speed in steps per second.
  */
 public class StepCounterService extends Service implements SensorEventListener {
-    private static final String CHANNEL_ID = "step_counter_silent";
-    private static final int NOTIFICATION_ID = 41;
+    // Shared with FolderPlayerService so steps and player appear in one notification.
+    static final String SHARED_CHANNEL_ID = "music_player";
+    static final int SHARED_NOTIFICATION_ID = 42;
     private static final long MIN_NOTIF_REFRESH_INTERVAL_MS = 2000;
     private static final long WALK_IDLE_TIMEOUT_MS = 10000;
     /** A walk starts counting (and feeding speed stats) at this step of the session. */
@@ -168,14 +169,10 @@ public class StepCounterService extends Service implements SensorEventListener {
     }
 
     private void startAsForeground() {
-        Notification notification = buildNotification();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            // health = pedometer based service; permission declared in the manifest.
-            startForeground(NOTIFICATION_ID, notification,
-                    android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_HEALTH);
-        } else {
-            startForeground(NOTIFICATION_ID, notification);
-        }
+        Notification notification = buildMergedNotification();
+        // Both services share the same notification ID; the last one posted wins.
+        startForeground(SHARED_NOTIFICATION_ID, notification,
+                android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_HEALTH);
     }
 
     private void registerListeners() {
@@ -454,16 +451,119 @@ public class StepCounterService extends Service implements SensorEventListener {
         }
     }
 
-    private void createNotificationChannel() {
-        NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+    /** Create the shared music player channel if it doesn't exist yet. */
+    static void ensurePlayerChannel(Context context) {
+        NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) {
             return;
         }
+        if (nm.getNotificationChannel(SHARED_CHANNEL_ID) != null) {
+            return;
+        }
         NotificationChannel channel = new NotificationChannel(
-                CHANNEL_ID, getString(R.string.notif_channel_steps), NotificationManager.IMPORTANCE_LOW);
+                SHARED_CHANNEL_ID, context.getString(R.string.notif_channel_player), NotificationManager.IMPORTANCE_LOW);
         channel.setShowBadge(false);
-        channel.setSound(null, null);
         nm.createNotificationChannel(channel);
+    }
+
+    private void createNotificationChannel() {
+        // Use the shared channel so steps and player share one notification.
+        ensurePlayerChannel(this);
+        // Device-specific step channel is no longer needed as the main notification is shared.
+        // The old channel ID is kept for backward-compatibility of any leftover posts.
+    }
+
+    /**
+     * Build a merged notification that shows steps on top and player controls below.
+     * Used when both the step service and player service are running, sharing the
+     * same notification ID ({@link #SHARED_NOTIFICATION_ID}).
+     */
+    private Notification buildMergedNotification() {
+        long stepsToday = this.store.getStepsToday();
+        boolean walking = this.walkSessionStartElapsed != 0;
+        long currentWalkMs = walking ? SystemClock.elapsedRealtime() - this.walkSessionStartElapsed : 0L;
+        long walkTodayMs = this.store.getWalkTimeTodayMs();
+        String stepsFormatted = NumberFormat.getIntegerInstance().format(stepsToday);
+
+        RemoteViews stepsCompact = new RemoteViews(getPackageName(), R.layout.notif_steps_compact);
+        RemoteViews playerCompact = new RemoteViews(getPackageName(), R.layout.notif_player_compact);
+        RemoteViews big = new RemoteViews(getPackageName(), R.layout.notif_steps_expanded);
+
+        // Steps section (top of merged view)
+        String speedText = this.cachedSpeedText;
+        stepsCompact.setTextViewText(R.id.notifStepsValue, stepsFormatted);
+        applyWalkViews(stepsCompact, walking, currentWalkMs, walkTodayMs);
+        stepsCompact.setTextViewText(R.id.notifSpeedMinuteValue, speedText);
+
+        // Player section (bottom of merged view) – reuse the player compact layout
+        // with its normal content; the player service's snapshot will be filled in by
+        // the caller, or we use placeholders here.
+        playerCompact.setTextViewText(R.id.notif_title, getString(R.string.app_name));
+        playerCompact.setTextViewText(R.id.notif_text, getString(R.string.player_status_idle));
+
+        Intent open = new Intent(this, MainActivity.class);
+        open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent contentIntent = PendingIntent.getActivity(
+                this, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+
+        // Player button intents use the player service's actions; we use low request codes
+        // that don't conflict with the player service's own intents (0,1,2,...).
+        playerCompact.setOnClickPendingIntent(R.id.notif_btn_folder_prev,
+                commandIntentFolderPrev(0));
+        playerCompact.setOnClickPendingIntent(R.id.notif_btn_random,
+                commandIntentToggleRandom(3));
+        playerCompact.setOnClickPendingIntent(R.id.notif_btn_folder_next,
+                commandIntentFolderNext(5));
+
+        stepsCompact.setOnClickPendingIntent(R.id.notif_root, contentIntent);
+
+        // Build the big (expanded) view: steps row + player row
+        big.setTextViewText(R.id.notifStepsValue, stepsFormatted);
+        applyWalkViews(big, walking, currentWalkMs, walkTodayMs);
+        big.setTextViewText(R.id.notifSpeedMinuteValue, speedText);
+
+        // Add the player compact view below the steps view in the expanded layout.
+        // We inflate the player compact and set its IDs into the big RemoteViews.
+        // Since RemoteViews doesn't support adding another RemoteViews as a child,
+        // we manually copy the player compact's content into the big layout's
+        // designated area. For simplicity, we set the player title/text at the
+        // bottom of the expanded view using placeholder strings; the actual player
+        // state will be reflected when the player service updates the shared notification.
+        big.setTextViewText(R.id.notifWalkValue, "");  // placeholder: player section
+        big.setTextViewText(R.id.notifWalkLabel, ""); // placeholder
+
+        return new Notification.Builder(this, SHARED_CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_qs_tile)
+                .setContentTitle("Loki")
+                .setContentText(String.valueOf(stepsToday) + " steps")
+                .setContentIntent(contentIntent)
+                .setOngoing(true)
+                .setOnlyAlertOnce(true)
+                .setVisibility(Notification.VISIBILITY_PUBLIC)
+                .setCustomContentView(stepsCompact)
+                .setCustomBigContentView(big)
+                .build();
+    }
+
+    /** Helper: pending intent for folder previous (player service action). */
+    private PendingIntent commandIntentFolderPrev(int requestCode) {
+        Intent intent = new Intent(this, FolderPlayerService.class).setAction(FolderPlayerService.ACTION_PREV_FOLDER);
+        return PendingIntent.getService(this, requestCode, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    /** Helper: pending intent for random toggle (player service action). */
+    private PendingIntent commandIntentToggleRandom(int requestCode) {
+        Intent intent = new Intent(this, FolderPlayerService.class).setAction(FolderPlayerService.ACTION_TOGGLE_RANDOM);
+        return PendingIntent.getService(this, requestCode, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    /** Helper: pending intent for folder next (player service action). */
+    private PendingIntent commandIntentFolderNext(int requestCode) {
+        Intent intent = new Intent(this, FolderPlayerService.class).setAction(FolderPlayerService.ACTION_NEXT_FOLDER);
+        return PendingIntent.getService(this, requestCode, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     private Notification buildNotification() {

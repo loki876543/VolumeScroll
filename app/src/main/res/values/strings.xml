@@ -64,6 +64,7 @@
     <string name="player_btn_notify_rewind">Rewind</string>
     <string name="player_btn_notify_forward">Forward</string>
     <string name="player_btn_random">Random</string>
+    <string name="player_btn_long">10m</string>
     <string name="player_btn_rewind_fmt">−%1$d s</string>
     <string name="player_btn_loop_on_fmt">−%1$d s ⟳</string>
     <string name="player_random">Random</string>

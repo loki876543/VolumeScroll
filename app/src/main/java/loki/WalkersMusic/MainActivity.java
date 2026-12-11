@@ -102,6 +102,7 @@ public class MainActivity extends AppCompatActivity {
     private MaterialButton playerFolderNextButton;
     private MaterialButton playerRewindButton;
     private MaterialButton playerRandomButton;
+    private MaterialButton playerLongButton;
     private MaterialButton playerFilesButton;
     private MaterialButton playerBookmarkButton;
     private TextView playerBookmarksTitle;
@@ -178,6 +179,7 @@ public class MainActivity extends AppCompatActivity {
         this.playerFolderNextButton = findViewById(R.id.buttonPlayerFolderNext);
         this.playerRewindButton = findViewById(R.id.buttonPlayerRewind);
         this.playerRandomButton = findViewById(R.id.buttonPlayerRandom);
+        this.playerLongButton = findViewById(R.id.buttonPlayerLong);
         this.playerFilesButton = findViewById(R.id.buttonPlayerFiles);
         this.playerBookmarkButton = findViewById(R.id.buttonPlayerBookmark);
         this.playerBookmarksTitle = findViewById(R.id.textPlayerBookmarksTitle);
@@ -257,6 +259,10 @@ public class MainActivity extends AppCompatActivity {
         this.playerFolderPrevButton.setOnClickListener(v -> sendPlayerCommand(FolderPlayerService.ACTION_PREV_FOLDER));
         this.playerFolderNextButton.setOnClickListener(v -> sendPlayerCommand(FolderPlayerService.ACTION_NEXT_FOLDER));
         this.playerRandomButton.setOnClickListener(v -> sendPlayerCommand(FolderPlayerService.ACTION_TOGGLE_RANDOM));
+        this.playerLongButton.setOnClickListener(v -> {
+            settingsRepository.setPlayerLongMode(!settingsRepository.getPlayerLongMode());
+            bindCurrentSettings();
+        });
         this.playerFilesButton.setOnClickListener(v -> openSystemFilePicker());
         this.playerFilesButton.setOnLongClickListener(v -> {
             openSystemFolderPicker();
