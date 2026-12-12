@@ -1,15 +1,20 @@
-=== 2026-12-11T18:34:45+03:00 ===
+=== 2026-12-12T08:10:22+03:00 ===
 INFO	github/ac-to-rf2	total=2	new=0
 INFO	youtube/NatterNet	total=15	new=0
 FAILED	atom/snake-d-ha
 INFO	pubg/news	total=10	matching=3	new=0
-INFO	gh-search/AC	total=10	reported=0
+NEW_REPO	github	AC	age=11.3h	rel=-	yanivbendavid/ac-lap-matcher	Assetto Corsa pace matcher, Content Manager preset export and 3D car viewer	https://github.com/yanivbendavid/ac-lap-matcher
+NEW_REPO	github	AC	age=2.3h	rel=-	StLCards1985/S10-Digital-Dash	A recreation of the 1989 Chevrolet S10 digital cluster for SimHub and Assetto Corsa, with three telemetry pages, sequent	https://github.com/StLCards1985/S10-Digital-Dash
+INFO	gh-search/AC	total=12	reported=2
 INFO	gh-search/rF2	total=0	reported=0
 INFO	gh-search/rF2	total=0	reported=0
 INFO	gh-search/rF2	total=0	reported=0
-INFO	gh-search/LMU	total=1	reported=0
-INFO	gh-search/LMU	total=7	reported=0
-INFO	gitlab/AC	total=20	reported=0
+NEW_REPO	github	LMU	age=5.6h	rel=-	laionel00/WolfTelemetry	🐺 Wolf Telemetry — Advanced sim racing telemetry platform for Le Mans Ultimate (LMU). Real-time performance analysis, la	https://github.com/laionel00/WolfTelemetry
+NEW_REPO	github	LMU	age=13.8h	rel=-	JChadwickEngineering/lmu-pitwall	Pit wall for Le Mans Ultimate team races. Reads the game's shared memory to show where your car would rejoin if it pitte	https://github.com/JChadwickEngineering/lmu-pitwall
+INFO	gh-search/LMU	total=3	reported=2
+INFO	gh-search/LMU	total=10	reported=0
+NEW_REPO	gitlab	AC	age=4.4h	rel=-	mokeybytes/ACC-Server-Stats-Discord-Bot	Discord bot for Assetto Corsa Competizione servers that tracks lap times, announces records, and reports driver and trac	https://gitlab.com/mokeybytes/ACC-Server-Stats-Discord-Bot
+INFO	gitlab/AC	total=20	reported=1
 INFO	gitlab/rF2	total=20	reported=0
 INFO	gitlab/LMU	total=20	reported=0
 FAILED	codeberg/AC	throttled or unavailable

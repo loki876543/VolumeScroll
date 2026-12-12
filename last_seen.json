@@ -59,6 +59,12 @@
   },
   "new_repos": {
     "seen": [
+      "gitlab:mokeybytes/acc-server-stats-discord-bot",
+      "github:yanivbendavid/ac-lap-matcher",
+      "github:stlcards1985/s10-digital-dash",
+      "github:laionel00/wolftelemetry",
+      "github:jchadwickengineering/lmu-pitwall",
+      "github:yankai-wu-lmu/tiny-decoder",
       "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-90191535",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-90178482",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-90170490",
@@ -325,8 +331,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-11 15:41",
-  "last_check_epoch": 1797003285.5776093,
+  "checked_at": "2026-12-12 05:17",
+  "last_check_epoch": 1797052222.550299,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
