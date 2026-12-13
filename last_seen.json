@@ -59,6 +59,26 @@
   },
   "new_repos": {
     "seen": [
+      "github:wastetoken/assettocorsamapmaker",
+      "github:packtyrantfall/assettocorsasetup-manager",
+      "github:damianfdza/assetto-corsa",
+      "github:le672/assetto-corsa-zh-cn",
+      "github:top4patk/azure-drift-launcher",
+      "github:trollmeneerr/pelican-assetto-corsa-mods-and-settings",
+      "github:assettorallytimes/artimes",
+      "github:taview/acinputtrace",
+      "github:elcortomaltess/acr-stage-manager",
+      "github:cybercyriac/simdash",
+      "github:avatarlive/maroute",
+      "github:ridfa1819-ux/pxn-cb1-acr-fix",
+      "github:mdameenh/ac-analytics",
+      "github:raphaelbchede/rfactory",
+      "github:punchiaga/rf2",
+      "github:n6mud/rf2ks",
+      "github:gold-target/lmu-notifier",
+      "github:vitacodez/speedingresults",
+      "github:yiddifliddo/race-pitwall",
+      "github:laghert/lmusic",
       "gitlab:mokeybytes/acc-server-stats-discord-bot",
       "github:yanivbendavid/ac-lap-matcher",
       "github:stlcards1985/s10-digital-dash",
@@ -331,8 +351,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-12 05:17",
-  "last_check_epoch": 1797052222.550299,
+  "checked_at": "2026-12-13 06:00",
+  "last_check_epoch": 1797141199.358594,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
