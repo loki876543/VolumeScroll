@@ -11,6 +11,7 @@
   "youtube": {
     "NatterNet": {
       "seen_ids": [
+        "EkHfgRUzaVU",
         "DVZx76eblMQ",
         "_OQsw8dz6xc",
         "_m-TcoJ-0DU",
@@ -24,10 +25,9 @@
         "OkVSNQe_fYo",
         "1pwZsWz14JI",
         "n_AynUlRX80",
-        "DZcvp7ilhDs",
-        "pQ7swibiaGA"
+        "DZcvp7ilhDs"
       ],
-      "newest_published": "2026-12-11T08:27:19+00:00"
+      "newest_published": "2026-12-14T01:46:57+00:00"
     }
   },
   "atom": {
@@ -59,6 +59,31 @@
   },
   "new_repos": {
     "seen": [
+      "github:souley15/assetto_ia",
+      "github:valnezjr/caetech-toolkit-assetto",
+      "github:valnezjr/caetech-runtime-assetto",
+      "github:arakiw/ac2evo-converter",
+      "github:benhigham/ace-dualsense-feedback",
+      "github:woodsideac/woodside",
+      "github:yanivbendavid/ac-race-commentator",
+      "github:yde5536/urigg-acclaptimer",
+      "github:blumlaut/acevo-scriptkit",
+      "github:assettocn/openshelf",
+      "github:kuiich/driver-spectate",
+      "github:maggiololuca/acclivedashboard",
+      "github:r1v3r-0/assetto-corsa-tyre-degredation-percentage-telemetry-inspo-f1-25-game-",
+      "github:assetto-corsa-trainer-panel/.github",
+      "github:stralec/eifelrp",
+      "github:laurensvr3/crashreport",
+      "github:willzpop/dlssnr-centre-proxy",
+      "github:yanivbendavid/ac-human-ai",
+      "github:martimmelorodrigues190-byte/jona-ingenieur-radio",
+      "github:ku3rb1s/corsaplay",
+      "github:rmcruzv/madcatzwindowsbridge",
+      "github:karya1979/split-lmu-gratis",
+      "github:uanvyhdonotad/lmujxuqw",
+      "github:omocedadefiw8067/lmusacgl",
+      "github:willzpop/ghostcoach",
       "github:wastetoken/assettocorsamapmaker",
       "github:packtyrantfall/assettocorsasetup-manager",
       "github:damianfdza/assetto-corsa",
@@ -351,8 +376,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-13 06:00",
-  "last_check_epoch": 1797141199.358594,
+  "checked_at": "2026-12-14 05:43",
+  "last_check_epoch": 1797226557.9124002,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
@@ -373,6 +398,7 @@
   },
   "pubg": {
     "seen_ids": [
+      "2026.12.13|2027 PUBG Esports",
       "2026.12.09|Watch PGC 2026 Grand Finals and Get Drops!",
       "2026.12.09|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/30~12/06)",
       "2026.12.04|Notice on Rewards for the November Collaboration and Additional Drops",
@@ -381,8 +407,7 @@
       "2026.12.01|December Store Update 2026",
       "2026.12.01|Patch Notes - Update 44.2",
       "2026.12.01|THE SQUAD feat. IVE",
-      "2026.11.25|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/16~11/22)",
-      "2026.11.25|PUBG Fantasy: PGC 2026"
+      "2026.11.25|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/16~11/22)"
     ]
   }
 }
