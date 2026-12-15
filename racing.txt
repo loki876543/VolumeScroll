@@ -1,36 +1,28 @@
-=== 2026-12-14T08:35:57+03:00 ===
+=== 2026-12-15T08:29:37+03:00 ===
 INFO	github/ac-to-rf2	total=2	new=0
-YT_VIDEO	NatterNet	age=3.8h	Buckethead sang about WHO?? 🍆 😲 #buckethead #guitar #music #facts #rock #funny #omg #odd #singing	https://www.youtube.com/shorts/EkHfgRUzaVU
-INFO	youtube/NatterNet	total=15	new=1
+YT_VIDEO	NatterNet	age=4.2h	Buckethead ANGRY at Fan 😲😠 #buckethead #guitar #music #facts #rock #angry #fan #concert #shorts	https://www.youtube.com/shorts/UeJLFdWO0js
+YT_VIDEO	NatterNet	age=17.4h	The 19 Year BUCKETHEAD HOAX 😲 #buckethead #guitar #music #facts #rock #mystery #solved #mmpr #ost	https://www.youtube.com/shorts/y_JmqiW9_Xo
+INFO	youtube/NatterNet	total=15	new=2
 FAILED	atom/snake-d-ha
 INFO	pubg/news	total=10	matching=3	new=0
-NEW_REPO	github	AC	age=5.8h	rel=-	Souley15/Assetto_IA		https://github.com/Souley15/Assetto_IA
-NEW_REPO	github	AC	age=9.5h	rel=-	valnezjr/caetech-toolkit-assetto	Caetech Toolkit web para Assetto Corsa: editor, configuração e conector local	https://github.com/valnezjr/caetech-toolkit-assetto
-NEW_REPO	github	AC	age=18.2h	rel=-	valnezjr/caetech-runtime-assetto	Distribuição e canal de atualização do Caetech Runtime para Assetto Corsa	https://github.com/valnezjr/caetech-runtime-assetto
-NEW_REPO	github	AC	age=7.9h	rel=v0.10.0	ArakiW/ac2evo-converter	Assetto Corsa (AC1) to Assetto Corsa EVO (0.10.0+) one-click official .kspkg mod converter	https://github.com/ArakiW/ac2evo-converter
-NEW_REPO	github	AC	age=21.1h	rel=-	benhigham/ace-dualsense-feedback	DualSense functionality in Assetto Corsa Evo	https://github.com/benhigham/ace-dualsense-feedback
-NEW_REPO	github	AC	age=5.9h	rel=v0.1	WoodsideAC/woodside	California Highway 84 recreated in Assetto Corsa	https://github.com/WoodsideAC/woodside
-NEW_REPO	github	AC	age=14.5h	rel=v0.9.0	yde5536/URIGG-ACCLapTimer	ACC(Assetto Corsa Competizione) 랩타임 자동 기록기 · Windows	https://github.com/yde5536/URIGG-ACCLapTimer
-NEW_REPO	github	AC	age=8.9h	rel=v0.1.0	Blumlaut/acevo-scriptkit	Script and plugin loader for Assetto Corsa EVO	https://github.com/Blumlaut/acevo-scriptkit
-NEW_REPO	github	AC	age=2.1h	rel=-	AssettoCN/openshelf	OpenShelf - open-source Assetto Corsa Lua plugin store (MIT)	https://github.com/AssettoCN/openshelf
-NEW_REPO	github	AC	age=15.2h	rel=v0.1.0	kuIich/driver-spectate	Spectate server for assetto corsa running on the drivers PC	https://github.com/kuIich/driver-spectate
-NEW_REPO	github	AC	age=17.5h	rel=-	MaggioloLuca/AccLiveDashboard	A Python live dashboard and tool for Assetto Corsa Competizione	https://github.com/MaggioloLuca/AccLiveDashboard
-NEW_REPO	github	AC	age=14.5h	rel=-	r1v3r-0/Assetto-Corsa-Tyre-degredation-percentage-telemetry-Inspo-F1-25-game-	a small lua app that shows colour coded tyres and their percentage of degradation, just like the f1-25 game.	https://github.com/r1v3r-0/Assetto-Corsa-Tyre-degredation-percentage-telemetry-Inspo-F1-25-game-
-NEW_REPO	github	AC	age=5.2h	rel=-	stralec/EifelRP	External read-only smartphone overlay & career RP companion for Assetto Corsa EVO Eifel Free Roam	https://github.com/stralec/EifelRP
-NEW_REPO	github	AC	age=10.9h	rel=-	LaurensVR3/CrashReport	Incident report videos for Low Fuel Motorsport (LFM) in Assetto Corsa, made for you after the race	https://github.com/LaurensVR3/CrashReport
-NEW_REPO	github	AC	age=14.3h	rel=-	willzpop/dlssnr-centre-proxy	Assetto Corsa + CSP: foveated DLSS 5 neural rendering (centre screen only) via an nvngx_dlssnr.dll proxy	https://github.com/willzpop/dlssnr-centre-proxy
-NEW_REPO	github	AC	age=9.3h	rel=-	yanivbendavid/ac-human-ai	Assetto Corsa CSP Lua app: smarter, human-like AI with 15 driver personalities, cleaner starts and overtaking	https://github.com/yanivbendavid/ac-human-ai
-NEW_REPO	github	AC	age=8.9h	rel=-	martimmelorodrigues190-byte/jona-ingenieur-radio	Ingénieur de course radio en français pour Assetto Corsa (Python) : télémétrie, stratégie d'endurance, voix, musique Spo	https://github.com/martimmelorodrigues190-byte/jona-ingenieur-radio
-NEW_REPO	github	AC	age=11.2h	rel=-	Ku3rb1s/CorsaPlay	CarPlay for your race car: a CarPlay-style screen for the center display in Assetto Corsa EVO. Map & navigation, lap tim	https://github.com/Ku3rb1s/CorsaPlay
-NEW_REPO	github	AC	age=9.4h	rel=-	rmcruzv/madCatzWindowsBridge	Use the Mad Catz Force Feedback Racing Wheel for Xbox One on a Windows 10/11 PC, with force feedback, in games such as A	https://github.com/rmcruzv/madCatzWindowsBridge
-INFO	gh-search/AC	total=34	reported=19
-INFO	gh-search/rF2	total=1	reported=0
+NEW_REPO	github	AC	age=6.7h	rel=-	mercatinofacebook44-code/Assetto-corsa-tempi-		https://github.com/mercatinofacebook44-code/Assetto-corsa-tempi-
+NEW_REPO	github	AC	age=18.1h	rel=-	The0Cosmo/Assetto-Corsa-Nucleus-Handler	Experimental Assetto Corsa Content Manager handler for Nucleus Co-op	https://github.com/The0Cosmo/Assetto-Corsa-Nucleus-Handler
+NEW_REPO	github	AC	age=28.2h	rel=-	RyMac8/Purdue-Assetto-Corsa-Track		https://github.com/RyMac8/Purdue-Assetto-Corsa-Track
+NEW_REPO	github	AC	age=19.1h	rel=-	EndMaharajaPull/assetto-corsa-setup-manager	Small offline Windows panel for Assetto Corsa Setup profiles — edit, back up and restore values in plain local files, no	https://github.com/EndMaharajaPull/assetto-corsa-setup-manager
+NEW_REPO	github	AC	age=14.1h	rel=v0.7.0	Blumlaut/acevo-community-patches	Tweaks and patches for Assetto Corsa EVO	https://github.com/Blumlaut/acevo-community-patches
+NEW_REPO	github	AC	age=7.1h	rel=-	Siri0728/Evo-RP	Role Play overlay that adds fun progression functionality to Assetto Corsa Evo	https://github.com/Siri0728/Evo-RP
+NEW_REPO	github	AC	age=5.7h	rel=-	unadamlar/tuzla-karting-ac	Tuzla Karting Park for Assetto Corsa. Python generator for the Istanbul circuit, track meshes, scenery and AI lines.	https://github.com/unadamlar/tuzla-karting-ac
+NEW_REPO	github	AC	age=6.9h	rel=v0.1.0	selowx/EvoCompanion	Modular Read-Only Telemetry Companion, TCU Autoshifter, Turn Blinker & FFB Toolkit for Assetto Corsa EVO (.NET 10 + WPF)	https://github.com/selowx/EvoCompanion
+NEW_REPO	github	AC	age=8.9h	rel=v0.1.0	onepunchconsulting-art/ac-race-launcher	Race configurator for Assetto Corsa on Linux/Proton: pick track, car, session, assists and controls, then start acs.exe 	https://github.com/onepunchconsulting-art/ac-race-launcher
+NEW_REPO	github	AC	age=6.6h	rel=-	T3R4Bit/gridkeeper	Host an Assetto Corsa server for friends over Tailscale - one-click Windows panel, chat admin commands, incident limits,	https://github.com/T3R4Bit/gridkeeper
+NEW_REPO	github	AC	age=0.9h	rel=-	hahaNewman/FSEC-E18X-Ultra-AC	UNNC Speeduck E18X Vespera Ultra (0.10.7X-Ultra) & FSEC 2026 Hefei Luogang Park Track (v6.6 Slalom 16) for Assetto Corsa	https://github.com/hahaNewman/FSEC-E18X-Ultra-AC
+INFO	gh-search/AC	total=32	reported=11
 INFO	gh-search/rF2	total=0	reported=0
-INFO	gh-search/rF2	total=1	reported=0
-NEW_REPO	github	LMU	age=7.6h	rel=-	Karya1979/split-lmu-gratis	SPLIT Overlay per Le Mans Ultimate - versione gratuita: setup da scaricare (www.splitoverlay.it)	https://github.com/Karya1979/split-lmu-gratis
-INFO	gh-search/LMU	total=5	reported=1
-NEW_REPO	github	LMU	age=14.3h	rel=-	willzpop/ghostcoach	Sim racing coach for iRacing, LMU, AC, AC EVO and AMS2: Garage 61 reference laps, live overlays, your own sector lines, 	https://github.com/willzpop/ghostcoach
-INFO	gh-search/LMU	total=6	reported=1
+INFO	gh-search/rF2	total=0	reported=0
+INFO	gh-search/rF2	total=2	reported=0
+NEW_REPO	github	LMU	age=13.3h	rel=-	DavorSp/pitwiz	Lap comparison, tyre degradation and strategy analysis for F1 and Le Mans Ultimate telemetry.	https://github.com/DavorSp/pitwiz
+INFO	gh-search/LMU	total=3	reported=1
+INFO	gh-search/LMU	total=7	reported=0
 INFO	gitlab/AC	total=20	reported=0
 INFO	gitlab/rF2	total=20	reported=0
 INFO	gitlab/LMU	total=20	reported=0
@@ -38,7 +30,7 @@ FAILED	codeberg/AC	throttled or unavailable
 FAILED	codeberg/rF2	throttled or unavailable
 FAILED	codeberg/LMU	throttled or unavailable
 INFO	rfactor2	total_entries=0	fresh=0	matching=0
-INFO	assettocorsa	total_entries=0	fresh=0	matching=0
-FAILED	simracing	last_http=302
-INFO	lemansultimate	total_entries=0	fresh=0	matching=0
+FAILED	assettocorsa	last_http=302
+INFO	simracing	total_entries=0	fresh=0	matching=0
+FAILED	lemansultimate	last_http=302
 state updated

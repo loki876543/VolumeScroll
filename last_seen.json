@@ -11,6 +11,8 @@
   "youtube": {
     "NatterNet": {
       "seen_ids": [
+        "UeJLFdWO0js",
+        "y_JmqiW9_Xo",
         "EkHfgRUzaVU",
         "DVZx76eblMQ",
         "_OQsw8dz6xc",
@@ -23,11 +25,9 @@
         "56IQbMAHdZQ",
         "SHNzcAi36rU",
         "OkVSNQe_fYo",
-        "1pwZsWz14JI",
-        "n_AynUlRX80",
-        "DZcvp7ilhDs"
+        "1pwZsWz14JI"
       ],
-      "newest_published": "2026-12-14T01:46:57+00:00"
+      "newest_published": "2026-12-15T01:16:07+00:00"
     }
   },
   "atom": {
@@ -59,6 +59,23 @@
   },
   "new_repos": {
     "seen": [
+      "github:mercatinofacebook44-code/assetto-corsa-tempi-",
+      "github:the0cosmo/assetto-corsa-nucleus-handler",
+      "github:rymac8/purdue-assetto-corsa-track",
+      "github:endmaharajapull/assetto-corsa-setup-manager",
+      "github:blumlaut/acevo-community-patches",
+      "github:xmykell/myhud",
+      "github:siri0728/evo-rp",
+      "github:unadamlar/tuzla-karting-ac",
+      "github:selowx/evocompanion",
+      "github:onepunchconsulting-art/ac-race-launcher",
+      "github:t3r4bit/gridkeeper",
+      "github:hahanewman/fsec-e18x-ultra-ac",
+      "github:bob11247/48-data-transmission-using-rf24-receiver-",
+      "github:bob11247/48-data-transmission-using-rf24-translator-",
+      "github:davorsp/pitwiz",
+      "github:cenniifokofi7/lmudbalt",
+      "github:marky0-commit/lmu-osd",
       "github:souley15/assetto_ia",
       "github:valnezjr/caetech-toolkit-assetto",
       "github:valnezjr/caetech-runtime-assetto",
@@ -376,8 +393,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-14 05:43",
-  "last_check_epoch": 1797226557.9124002,
+  "checked_at": "2026-12-15 05:36",
+  "last_check_epoch": 1797312577.170409,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
