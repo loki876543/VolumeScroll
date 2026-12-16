@@ -1,28 +1,25 @@
-=== 2026-12-15T08:29:37+03:00 ===
+=== 2026-12-16T07:35:03+03:00 ===
 INFO	github/ac-to-rf2	total=2	new=0
-YT_VIDEO	NatterNet	age=4.2h	Buckethead ANGRY at Fan 😲😠 #buckethead #guitar #music #facts #rock #angry #fan #concert #shorts	https://www.youtube.com/shorts/UeJLFdWO0js
-YT_VIDEO	NatterNet	age=17.4h	The 19 Year BUCKETHEAD HOAX 😲 #buckethead #guitar #music #facts #rock #mystery #solved #mmpr #ost	https://www.youtube.com/shorts/y_JmqiW9_Xo
-INFO	youtube/NatterNet	total=15	new=2
+FAILED	youtube/NatterNet
 FAILED	atom/snake-d-ha
 INFO	pubg/news	total=10	matching=3	new=0
-NEW_REPO	github	AC	age=6.7h	rel=-	mercatinofacebook44-code/Assetto-corsa-tempi-		https://github.com/mercatinofacebook44-code/Assetto-corsa-tempi-
-NEW_REPO	github	AC	age=18.1h	rel=-	The0Cosmo/Assetto-Corsa-Nucleus-Handler	Experimental Assetto Corsa Content Manager handler for Nucleus Co-op	https://github.com/The0Cosmo/Assetto-Corsa-Nucleus-Handler
-NEW_REPO	github	AC	age=28.2h	rel=-	RyMac8/Purdue-Assetto-Corsa-Track		https://github.com/RyMac8/Purdue-Assetto-Corsa-Track
-NEW_REPO	github	AC	age=19.1h	rel=-	EndMaharajaPull/assetto-corsa-setup-manager	Small offline Windows panel for Assetto Corsa Setup profiles — edit, back up and restore values in plain local files, no	https://github.com/EndMaharajaPull/assetto-corsa-setup-manager
-NEW_REPO	github	AC	age=14.1h	rel=v0.7.0	Blumlaut/acevo-community-patches	Tweaks and patches for Assetto Corsa EVO	https://github.com/Blumlaut/acevo-community-patches
-NEW_REPO	github	AC	age=7.1h	rel=-	Siri0728/Evo-RP	Role Play overlay that adds fun progression functionality to Assetto Corsa Evo	https://github.com/Siri0728/Evo-RP
-NEW_REPO	github	AC	age=5.7h	rel=-	unadamlar/tuzla-karting-ac	Tuzla Karting Park for Assetto Corsa. Python generator for the Istanbul circuit, track meshes, scenery and AI lines.	https://github.com/unadamlar/tuzla-karting-ac
-NEW_REPO	github	AC	age=6.9h	rel=v0.1.0	selowx/EvoCompanion	Modular Read-Only Telemetry Companion, TCU Autoshifter, Turn Blinker & FFB Toolkit for Assetto Corsa EVO (.NET 10 + WPF)	https://github.com/selowx/EvoCompanion
-NEW_REPO	github	AC	age=8.9h	rel=v0.1.0	onepunchconsulting-art/ac-race-launcher	Race configurator for Assetto Corsa on Linux/Proton: pick track, car, session, assists and controls, then start acs.exe 	https://github.com/onepunchconsulting-art/ac-race-launcher
-NEW_REPO	github	AC	age=6.6h	rel=-	T3R4Bit/gridkeeper	Host an Assetto Corsa server for friends over Tailscale - one-click Windows panel, chat admin commands, incident limits,	https://github.com/T3R4Bit/gridkeeper
-NEW_REPO	github	AC	age=0.9h	rel=-	hahaNewman/FSEC-E18X-Ultra-AC	UNNC Speeduck E18X Vespera Ultra (0.10.7X-Ultra) & FSEC 2026 Hefei Luogang Park Track (v6.6 Slalom 16) for Assetto Corsa	https://github.com/hahaNewman/FSEC-E18X-Ultra-AC
-INFO	gh-search/AC	total=32	reported=11
-INFO	gh-search/rF2	total=0	reported=0
+NEW_REPO	github	AC	age=5.5h	rel=-	lucasbarria/pistas-assetto-corsa		https://github.com/lucasbarria/pistas-assetto-corsa
+NEW_REPO	github	AC	age=11.9h	rel=-	dmax23-it/banco-prova-assetto	Gioco di corse dall'alto per imparare la dinamica dell'auto	https://github.com/dmax23-it/banco-prova-assetto
+NEW_REPO	github	AC	age=18.1h	rel=-	russ1chhoff-cmd/New-Penalty-system-like-Real-Penalty-for-assetto-corsa	Doing "new" real penalty for free.	https://github.com/russ1chhoff-cmd/New-Penalty-system-like-Real-Penalty-for-assetto-corsa
+NEW_REPO	github	AC	age=10.1h	rel=v0.7.16	scoroo/SCOROO-Livery-Studio	SCOROO Livery Studio — 3D livery, material and parts editor for Assetto Corsa. Windows · Arabic & English.	https://github.com/scoroo/SCOROO-Livery-Studio
+NEW_REPO	github	AC	age=16.5h	rel=v0.3.0	yanivbendavid/ac-racer-info	Racer Info: VR-readable HUD for Assetto Corsa (CSP Lua app) with position, gear, speed, pace and standings	https://github.com/yanivbendavid/ac-racer-info
+NEW_REPO	github	AC	age=6.2h	rel=-	user1231423/fanal-ac	Ribeira da Janela - Fanal (ER209, Madeira): a real hillclimb for Assetto Corsa, built from OpenStreetMap and elevation d	https://github.com/user1231423/fanal-ac
+NEW_REPO	github	AC	age=11.5h	rel=v2.6.1	EthanMelamed/ac-coach	Real-time voice coaching for Assetto Corsa: physics-based braking calls and a Claude-powered coach that teaches one skil	https://github.com/EthanMelamed/ac-coach
+NEW_REPO	github	AC	age=22.5h	rel=v6.6-Slalom16	hahaNewman/FSEC-Luogang-2026-AC	FSEC 2026 Hefei Luogang Park Track (v6.6 Slalom 16) for Assetto Corsa — Autocross & Endurance layouts with 16m slaloms, 	https://github.com/hahaNewman/FSEC-Luogang-2026-AC
+NEW_REPO	github	AC	age=10.3h	rel=v2.0.0	huhuhuzx/ACEVO-Studio	Assetto Corsa EVO 遥测工作台 · 飞智 APEX 6 握把与扳机振动、灯效联动、场景调校和离线回放（Windows x64）	https://github.com/huhuhuzx/ACEVO-Studio
+INFO	gh-search/AC	total=23	reported=9
+NEW_REPO	github	rF2	age=8.5h	rel=-	Nick96988/dragfactor-archive	DragFactor Archive — preserving 16 years of the DragFactor rFactor drag mod community	https://github.com/Nick96988/dragfactor-archive
+INFO	gh-search/rF2	total=1	reported=1
 INFO	gh-search/rF2	total=0	reported=0
 INFO	gh-search/rF2	total=2	reported=0
-NEW_REPO	github	LMU	age=13.3h	rel=-	DavorSp/pitwiz	Lap comparison, tyre degradation and strategy analysis for F1 and Le Mans Ultimate telemetry.	https://github.com/DavorSp/pitwiz
-INFO	gh-search/LMU	total=3	reported=1
-INFO	gh-search/LMU	total=7	reported=0
+INFO	gh-search/LMU	total=1	reported=0
+NEW_REPO	github	LMU	age=7.0h	rel=-	luisclement/LC-Racing-LMU-Result-Tracker		https://github.com/luisclement/LC-Racing-LMU-Result-Tracker
+INFO	gh-search/LMU	total=9	reported=1
 INFO	gitlab/AC	total=20	reported=0
 INFO	gitlab/rF2	total=20	reported=0
 INFO	gitlab/LMU	total=20	reported=0

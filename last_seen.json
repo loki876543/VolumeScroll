@@ -59,6 +59,23 @@
   },
   "new_repos": {
     "seen": [
+      "github:lucasbarria/pistas-assetto-corsa",
+      "github:dmax23-it/banco-prova-assetto",
+      "github:russ1chhoff-cmd/new-penalty-system-like-real-penalty-for-assetto-corsa",
+      "github:smooth-dog/rideout-live-map",
+      "github:scoroo/scoroo-livery-studio",
+      "github:yanivbendavid/ac-racer-info",
+      "github:user1231423/fanal-ac",
+      "github:ethanmelamed/ac-coach",
+      "github:hahanewman/fsec-luogang-2026-ac",
+      "github:huhuhuzx/acevo-studio",
+      "github:nick96988/dragfactor-archive",
+      "github:emilanonym/lmu-buchung-shared",
+      "github:elhormadigouc8867/lmudyezf",
+      "github:conium-maculatum/lmu-erasmus",
+      "github:verbrannter-toast/lmu-flag-display",
+      "github:luisclement/lc-racing-lmu-result-tracker",
+      "github:jonas-srd/jonas-srd.github.io",
       "github:mercatinofacebook44-code/assetto-corsa-tempi-",
       "github:the0cosmo/assetto-corsa-nucleus-handler",
       "github:rymac8/purdue-assetto-corsa-track",
@@ -393,8 +410,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-15 05:36",
-  "last_check_epoch": 1797312577.170409,
+  "checked_at": "2026-12-16 04:43",
+  "last_check_epoch": 1797395703.3361535,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
