@@ -1,25 +1,34 @@
-=== 2026-12-16T07:35:03+03:00 ===
+=== 2026-12-17T07:33:33+03:00 ===
 INFO	github/ac-to-rf2	total=2	new=0
-FAILED	youtube/NatterNet
+YT_VIDEO	NatterNet	age=3.0h	Buckethead BREAKS HIS GUITAR😢#buckethead #guitar #music #fail  #accident #bloopers #sad #brokenheart	https://www.youtube.com/shorts/Psvu2LqmJ3c
+YT_VIDEO	NatterNet	age=46.6h	Buckethead & P Sticks - Mirage & Rocking Chair Meditations (2026)	https://www.youtube.com/watch
+INFO	youtube/NatterNet	total=15	new=2
 FAILED	atom/snake-d-ha
 INFO	pubg/news	total=10	matching=3	new=0
-NEW_REPO	github	AC	age=5.5h	rel=-	lucasbarria/pistas-assetto-corsa		https://github.com/lucasbarria/pistas-assetto-corsa
-NEW_REPO	github	AC	age=11.9h	rel=-	dmax23-it/banco-prova-assetto	Gioco di corse dall'alto per imparare la dinamica dell'auto	https://github.com/dmax23-it/banco-prova-assetto
-NEW_REPO	github	AC	age=18.1h	rel=-	russ1chhoff-cmd/New-Penalty-system-like-Real-Penalty-for-assetto-corsa	Doing "new" real penalty for free.	https://github.com/russ1chhoff-cmd/New-Penalty-system-like-Real-Penalty-for-assetto-corsa
-NEW_REPO	github	AC	age=10.1h	rel=v0.7.16	scoroo/SCOROO-Livery-Studio	SCOROO Livery Studio — 3D livery, material and parts editor for Assetto Corsa. Windows · Arabic & English.	https://github.com/scoroo/SCOROO-Livery-Studio
-NEW_REPO	github	AC	age=16.5h	rel=v0.3.0	yanivbendavid/ac-racer-info	Racer Info: VR-readable HUD for Assetto Corsa (CSP Lua app) with position, gear, speed, pace and standings	https://github.com/yanivbendavid/ac-racer-info
-NEW_REPO	github	AC	age=6.2h	rel=-	user1231423/fanal-ac	Ribeira da Janela - Fanal (ER209, Madeira): a real hillclimb for Assetto Corsa, built from OpenStreetMap and elevation d	https://github.com/user1231423/fanal-ac
-NEW_REPO	github	AC	age=11.5h	rel=v2.6.1	EthanMelamed/ac-coach	Real-time voice coaching for Assetto Corsa: physics-based braking calls and a Claude-powered coach that teaches one skil	https://github.com/EthanMelamed/ac-coach
-NEW_REPO	github	AC	age=22.5h	rel=v6.6-Slalom16	hahaNewman/FSEC-Luogang-2026-AC	FSEC 2026 Hefei Luogang Park Track (v6.6 Slalom 16) for Assetto Corsa — Autocross & Endurance layouts with 16m slaloms, 	https://github.com/hahaNewman/FSEC-Luogang-2026-AC
-NEW_REPO	github	AC	age=10.3h	rel=v2.0.0	huhuhuzx/ACEVO-Studio	Assetto Corsa EVO 遥测工作台 · 飞智 APEX 6 握把与扳机振动、灯效联动、场景调校和离线回放（Windows x64）	https://github.com/huhuhuzx/ACEVO-Studio
-INFO	gh-search/AC	total=23	reported=9
-NEW_REPO	github	rF2	age=8.5h	rel=-	Nick96988/dragfactor-archive	DragFactor Archive — preserving 16 years of the DragFactor rFactor drag mod community	https://github.com/Nick96988/dragfactor-archive
-INFO	gh-search/rF2	total=1	reported=1
+NEW_REPO	github	AC	age=22.6h	rel=-	FaizFaisalHafidz/maps-assetto		https://github.com/FaizFaisalHafidz/maps-assetto
+NEW_REPO	github	AC	age=6.8h	rel=-	vkrause09/ACR-dash	Assetto Corsa Rally Dash	https://github.com/vkrause09/ACR-dash
+NEW_REPO	github	AC	age=19.2h	rel=-	cskogstrand/kn5-inspector	a viewer for Assetto Corsa track files	https://github.com/cskogstrand/kn5-inspector
+NEW_REPO	github	AC	age=19.5h	rel=-	sbo24/apexmods-ac	Buscador e instalador 1-clic de mods para Assetto Corsa Content Manager	https://github.com/sbo24/apexmods-ac
+NEW_REPO	github	AC	age=13.3h	rel=v1.0	mantis-sims/MantisACVisor	Helmet interior and visor effects for Assetto Corsa (VR and monitor). For CSP with Pure LCS.	https://github.com/mantis-sims/MantisACVisor
+NEW_REPO	github	AC	age=7.4h	rel=v0.2.1	scoroo/SCOROO-Drone-Show	CSP Lua drone light shows for Assetto Corsa — 68 shows, offline playback and experimental synchronized multiplayer.	https://github.com/scoroo/SCOROO-Drone-Show
+NEW_REPO	github	AC	age=17.0h	rel=-	scoroo/Discord-PitLink	In-game Discord companion for Assetto Corsa (CSP) — voice chat, attachments, folding window and adjustable transparency.	https://github.com/scoroo/Discord-PitLink
+NEW_REPO	github	AC	age=15.8h	rel=-	scoroo/WhatsApp-PitLink	Standalone WhatsApp Web companion for Assetto Corsa (CSP) — resizable in-game window, fold tab, configurable opacity and	https://github.com/scoroo/WhatsApp-PitLink
+NEW_REPO	github	AC	age=21.2h	rel=v1.0.0	johnevansau320/AC-EVO-GPS-ANDROID	Android app for AC EVO GPS: the satnav for Assetto Corsa EVO's free-roam Eifel map on your phone or tablet	https://github.com/johnevansau320/AC-EVO-GPS-ANDROID
+NEW_REPO	github	AC	age=21.2h	rel=v1.0.0	johnevansau320/AC-EVO-GPS-WIN	Turn-by-turn satnav for the free-roam Eifel map of Assetto Corsa EVO, for Windows, with a web app for phones and tablets	https://github.com/johnevansau320/AC-EVO-GPS-WIN
+NEW_REPO	github	AC	age=2.0h	rel=-	wugu380-ctrl/EVO-Atlas	Driver assistance research for Assetto Corsa EVO. Reproduce a 1-pixel false brake, run a synthetic lap and help improve 	https://github.com/wugu380-ctrl/EVO-Atlas
+INFO	gh-search/AC	total=22	reported=11
+NEW_REPO	github	rF2	age=8.8h	rel=-	wferdinando/autolab-overlays	Overlays em tempo real para Automobilista 2 e rFactor 2	https://github.com/wferdinando/autolab-overlays
+INFO	gh-search/rF2	total=2	reported=1
 INFO	gh-search/rF2	total=0	reported=0
-INFO	gh-search/rF2	total=2	reported=0
-INFO	gh-search/LMU	total=1	reported=0
-NEW_REPO	github	LMU	age=7.0h	rel=-	luisclement/LC-Racing-LMU-Result-Tracker		https://github.com/luisclement/LC-Racing-LMU-Result-Tracker
-INFO	gh-search/LMU	total=9	reported=1
+INFO	gh-search/rF2	total=0	reported=0
+NEW_REPO	github	LMU	age=3.0h	rel=-	hanktwichell/le-mans-ultimate-paint-booth	A livery editing tool for Le Mans Ultimate	https://github.com/hanktwichell/le-mans-ultimate-paint-booth
+NEW_REPO	github	LMU	age=10.5h	rel=-	kranczipss/lmu-telemetry-analyzer	Local post-session telemetry analysis laboratory for Le Mans Ultimate (LMU)	https://github.com/kranczipss/lmu-telemetry-analyzer
+NEW_REPO	github	LMU	age=10.8h	rel=-	kranczipss/deltamaxx-live-coach	Real-time telemetry coach and delta overlay for Le Mans Ultimate (LMU)	https://github.com/kranczipss/deltamaxx-live-coach
+NEW_REPO	github	LMU	age=13.9h	rel=-	Spidey-y/Arnage	Arnage: Le Mans Ultimate overlay with voice-to-chat, wheel buttons and yellow-flag sectors. Showcase and downloads (fork	https://github.com/Spidey-y/Arnage
+INFO	gh-search/LMU	total=5	reported=4
+NEW_REPO	github	LMU	age=4.9h	rel=-	octaviompcareer-lab/LMU-Simulator	LMU Campus Simulator	https://github.com/octaviompcareer-lab/LMU-Simulator
+NEW_REPO	github	LMU	age=18.9h	rel=-	M3dinar/lmu-highlights	Create highlight from LMU race	https://github.com/M3dinar/lmu-highlights
+INFO	gh-search/LMU	total=13	reported=2
 INFO	gitlab/AC	total=20	reported=0
 INFO	gitlab/rF2	total=20	reported=0
 INFO	gitlab/LMU	total=20	reported=0
@@ -27,7 +36,7 @@ FAILED	codeberg/AC	throttled or unavailable
 FAILED	codeberg/rF2	throttled or unavailable
 FAILED	codeberg/LMU	throttled or unavailable
 INFO	rfactor2	total_entries=0	fresh=0	matching=0
-FAILED	assettocorsa	last_http=302
-INFO	simracing	total_entries=0	fresh=0	matching=0
-FAILED	lemansultimate	last_http=302
+INFO	assettocorsa	total_entries=0	fresh=0	matching=0
+FAILED	simracing	last_http=302
+INFO	lemansultimate	total_entries=0	fresh=0	matching=0
 state updated

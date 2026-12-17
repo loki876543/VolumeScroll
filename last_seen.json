@@ -11,6 +11,8 @@
   "youtube": {
     "NatterNet": {
       "seen_ids": [
+        "Psvu2LqmJ3c",
+        "IG3SDMXH8UM",
         "UeJLFdWO0js",
         "y_JmqiW9_Xo",
         "EkHfgRUzaVU",
@@ -23,11 +25,9 @@
         "vy_Iw8q4tTQ",
         "hrkJYoD2Ngg",
         "56IQbMAHdZQ",
-        "SHNzcAi36rU",
-        "OkVSNQe_fYo",
-        "1pwZsWz14JI"
+        "SHNzcAi36rU"
       ],
-      "newest_published": "2026-12-15T01:16:07+00:00"
+      "newest_published": "2026-12-17T01:32:36+00:00"
     }
   },
   "atom": {
@@ -59,6 +59,28 @@
   },
   "new_repos": {
     "seen": [
+      "github:faizfaisalhafidz/maps-assetto",
+      "github:vkrause09/acr-dash",
+      "github:cskogstrand/kn5-inspector",
+      "github:kt-tnbns/khaokho-ac-track",
+      "github:sbo24/apexmods-ac",
+      "github:mantis-sims/mantisacvisor",
+      "github:scoroo/scoroo-drone-show",
+      "github:scoroo/discord-pitlink",
+      "github:scoroo/whatsapp-pitlink",
+      "github:johnevansau320/ac-evo-gps-android",
+      "github:johnevansau320/ac-evo-gps-win",
+      "github:wugu380-ctrl/evo-atlas",
+      "github:wferdinando/autolab-overlays",
+      "github:thilo1025/lmu-trainer",
+      "github:hanktwichell/le-mans-ultimate-paint-booth",
+      "github:kranczipss/lmu-telemetry-analyzer",
+      "github:kranczipss/deltamaxx-live-coach",
+      "github:spidey-y/arnage",
+      "github:octaviompcareer-lab/lmu-simulator",
+      "github:libane25/lmusic",
+      "github:m3dinar/lmu-highlights",
+      "github:loxomak/ubic-m-l-x-afubdlh-rw_-lmu-49xx-s_7o-x0sq-0a-h-pfnwzt-cex-n-",
       "github:lucasbarria/pistas-assetto-corsa",
       "github:dmax23-it/banco-prova-assetto",
       "github:russ1chhoff-cmd/new-penalty-system-like-real-penalty-for-assetto-corsa",
@@ -410,8 +432,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-16 04:43",
-  "last_check_epoch": 1797395703.3361535,
+  "checked_at": "2026-12-17 04:41",
+  "last_check_epoch": 1797482013.280204,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
@@ -432,6 +454,7 @@
   },
   "pubg": {
     "seen_ids": [
+      "2026.12.16|PUBG: BATTLEGROUNDS Weekly Bans Notice (12/07~12/13)",
       "2026.12.13|2027 PUBG Esports",
       "2026.12.09|Watch PGC 2026 Grand Finals and Get Drops!",
       "2026.12.09|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/30~12/06)",
@@ -440,8 +463,7 @@
       "2026.12.01|Map Service Report - Update 44.2",
       "2026.12.01|December Store Update 2026",
       "2026.12.01|Patch Notes - Update 44.2",
-      "2026.12.01|THE SQUAD feat. IVE",
-      "2026.11.25|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/16~11/22)"
+      "2026.12.01|THE SQUAD feat. IVE"
     ]
   }
 }
