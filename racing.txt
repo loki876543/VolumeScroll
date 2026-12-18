@@ -1,34 +1,21 @@
-=== 2026-12-17T07:33:33+03:00 ===
+=== 2026-12-18T07:36:36+03:00 ===
 INFO	github/ac-to-rf2	total=2	new=0
-YT_VIDEO	NatterNet	age=3.0h	Buckethead BREAKS HIS GUITAR😢#buckethead #guitar #music #fail  #accident #bloopers #sad #brokenheart	https://www.youtube.com/shorts/Psvu2LqmJ3c
-YT_VIDEO	NatterNet	age=46.6h	Buckethead & P Sticks - Mirage & Rocking Chair Meditations (2026)	https://www.youtube.com/watch
-INFO	youtube/NatterNet	total=15	new=2
+YT_VIDEO	NatterNet	age=3.5h	Buckethead's RANDY RHOADS Riff 🤯 😲 #buckethead #guitar #music #facts #rock #ozzyosbourne #crazytrain	https://www.youtube.com/shorts/nXmvL3UTK54
+INFO	youtube/NatterNet	total=15	new=1
 FAILED	atom/snake-d-ha
 INFO	pubg/news	total=10	matching=3	new=0
-NEW_REPO	github	AC	age=22.6h	rel=-	FaizFaisalHafidz/maps-assetto		https://github.com/FaizFaisalHafidz/maps-assetto
-NEW_REPO	github	AC	age=6.8h	rel=-	vkrause09/ACR-dash	Assetto Corsa Rally Dash	https://github.com/vkrause09/ACR-dash
-NEW_REPO	github	AC	age=19.2h	rel=-	cskogstrand/kn5-inspector	a viewer for Assetto Corsa track files	https://github.com/cskogstrand/kn5-inspector
-NEW_REPO	github	AC	age=19.5h	rel=-	sbo24/apexmods-ac	Buscador e instalador 1-clic de mods para Assetto Corsa Content Manager	https://github.com/sbo24/apexmods-ac
-NEW_REPO	github	AC	age=13.3h	rel=v1.0	mantis-sims/MantisACVisor	Helmet interior and visor effects for Assetto Corsa (VR and monitor). For CSP with Pure LCS.	https://github.com/mantis-sims/MantisACVisor
-NEW_REPO	github	AC	age=7.4h	rel=v0.2.1	scoroo/SCOROO-Drone-Show	CSP Lua drone light shows for Assetto Corsa — 68 shows, offline playback and experimental synchronized multiplayer.	https://github.com/scoroo/SCOROO-Drone-Show
-NEW_REPO	github	AC	age=17.0h	rel=-	scoroo/Discord-PitLink	In-game Discord companion for Assetto Corsa (CSP) — voice chat, attachments, folding window and adjustable transparency.	https://github.com/scoroo/Discord-PitLink
-NEW_REPO	github	AC	age=15.8h	rel=-	scoroo/WhatsApp-PitLink	Standalone WhatsApp Web companion for Assetto Corsa (CSP) — resizable in-game window, fold tab, configurable opacity and	https://github.com/scoroo/WhatsApp-PitLink
-NEW_REPO	github	AC	age=21.2h	rel=v1.0.0	johnevansau320/AC-EVO-GPS-ANDROID	Android app for AC EVO GPS: the satnav for Assetto Corsa EVO's free-roam Eifel map on your phone or tablet	https://github.com/johnevansau320/AC-EVO-GPS-ANDROID
-NEW_REPO	github	AC	age=21.2h	rel=v1.0.0	johnevansau320/AC-EVO-GPS-WIN	Turn-by-turn satnav for the free-roam Eifel map of Assetto Corsa EVO, for Windows, with a web app for phones and tablets	https://github.com/johnevansau320/AC-EVO-GPS-WIN
-NEW_REPO	github	AC	age=2.0h	rel=-	wugu380-ctrl/EVO-Atlas	Driver assistance research for Assetto Corsa EVO. Reproduce a 1-pixel false brake, run a synthetic lap and help improve 	https://github.com/wugu380-ctrl/EVO-Atlas
-INFO	gh-search/AC	total=22	reported=11
-NEW_REPO	github	rF2	age=8.8h	rel=-	wferdinando/autolab-overlays	Overlays em tempo real para Automobilista 2 e rFactor 2	https://github.com/wferdinando/autolab-overlays
-INFO	gh-search/rF2	total=2	reported=1
+NEW_REPO	github	AC	age=8.0h	rel=v0.1.0	liuwo4617-byte/Assetto-Corsa-Developer-Skills	Codex skills for Assetto Corsa mod development, featuring CSP Lua dashboard examples, technical references and tested wo	https://github.com/liuwo4617-byte/Assetto-Corsa-Developer-Skills
+NEW_REPO	github	AC	age=6.2h	rel=-	IngShelter/apex-control	Apex Control — Assetto Corsa server manager & live pitwall	https://github.com/IngShelter/apex-control
+NEW_REPO	github	AC	age=9.4h	rel=-	philippkosarev/acd-rs	Rust library for reading and writing Assetto Corsa Data (.acd) files.	https://github.com/philippkosarev/acd-rs
+NEW_REPO	github	AC	age=15.4h	rel=-	scoroo/SCOROO-Camera-Studio	Create and preview trackside replay cameras for Assetto Corsa. Windows x64 • Arabic & English • Offline	https://github.com/scoroo/SCOROO-Camera-Studio
+INFO	gh-search/AC	total=15	reported=4
+INFO	gh-search/rF2	total=1	reported=0
 INFO	gh-search/rF2	total=0	reported=0
-INFO	gh-search/rF2	total=0	reported=0
-NEW_REPO	github	LMU	age=3.0h	rel=-	hanktwichell/le-mans-ultimate-paint-booth	A livery editing tool for Le Mans Ultimate	https://github.com/hanktwichell/le-mans-ultimate-paint-booth
-NEW_REPO	github	LMU	age=10.5h	rel=-	kranczipss/lmu-telemetry-analyzer	Local post-session telemetry analysis laboratory for Le Mans Ultimate (LMU)	https://github.com/kranczipss/lmu-telemetry-analyzer
-NEW_REPO	github	LMU	age=10.8h	rel=-	kranczipss/deltamaxx-live-coach	Real-time telemetry coach and delta overlay for Le Mans Ultimate (LMU)	https://github.com/kranczipss/deltamaxx-live-coach
-NEW_REPO	github	LMU	age=13.9h	rel=-	Spidey-y/Arnage	Arnage: Le Mans Ultimate overlay with voice-to-chat, wheel buttons and yellow-flag sectors. Showcase and downloads (fork	https://github.com/Spidey-y/Arnage
-INFO	gh-search/LMU	total=5	reported=4
-NEW_REPO	github	LMU	age=4.9h	rel=-	octaviompcareer-lab/LMU-Simulator	LMU Campus Simulator	https://github.com/octaviompcareer-lab/LMU-Simulator
-NEW_REPO	github	LMU	age=18.9h	rel=-	M3dinar/lmu-highlights	Create highlight from LMU race	https://github.com/M3dinar/lmu-highlights
-INFO	gh-search/LMU	total=13	reported=2
+INFO	gh-search/rF2	total=2	reported=0
+NEW_REPO	github	LMU	age=4.6h	rel=v2.4.2	CandyManHype/CandyRacing	CandyRacing for Windows | Nine live overlays and race strategy for iRacing and Le Mans Ultimate. Feedback via CandyManHy	https://github.com/CandyManHype/CandyRacing
+INFO	gh-search/LMU	total=6	reported=1
+NEW_REPO	github	LMU	age=2.3h	rel=-	hanktwichell/lmu-livery-templates		https://github.com/hanktwichell/lmu-livery-templates
+INFO	gh-search/LMU	total=10	reported=1
 INFO	gitlab/AC	total=20	reported=0
 INFO	gitlab/rF2	total=20	reported=0
 INFO	gitlab/LMU	total=20	reported=0
@@ -36,7 +23,7 @@ FAILED	codeberg/AC	throttled or unavailable
 FAILED	codeberg/rF2	throttled or unavailable
 FAILED	codeberg/LMU	throttled or unavailable
 INFO	rfactor2	total_entries=0	fresh=0	matching=0
-INFO	assettocorsa	total_entries=0	fresh=0	matching=0
-FAILED	simracing	last_http=302
-INFO	lemansultimate	total_entries=0	fresh=0	matching=0
+FAILED	assettocorsa	last_http=302
+INFO	simracing	total_entries=0	fresh=0	matching=0
+FAILED	lemansultimate	last_http=302
 state updated

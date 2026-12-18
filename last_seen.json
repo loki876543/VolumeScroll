@@ -11,6 +11,7 @@
   "youtube": {
     "NatterNet": {
       "seen_ids": [
+        "nXmvL3UTK54",
         "Psvu2LqmJ3c",
         "IG3SDMXH8UM",
         "UeJLFdWO0js",
@@ -24,10 +25,9 @@
         "8KIV-a94sK4",
         "vy_Iw8q4tTQ",
         "hrkJYoD2Ngg",
-        "56IQbMAHdZQ",
-        "SHNzcAi36rU"
+        "56IQbMAHdZQ"
       ],
-      "newest_published": "2026-12-17T01:32:36+00:00"
+      "newest_published": "2026-12-18T01:04:15+00:00"
     }
   },
   "atom": {
@@ -59,6 +59,16 @@
   },
   "new_repos": {
     "seen": [
+      "github:liuwo4617-byte/assetto-corsa-developer-skills",
+      "github:ingshelter/apex-control",
+      "github:philippkosarev/acd-rs",
+      "github:scoroo/scoroo-camera-studio",
+      "github:bob11247/49-thermometer-based-on-rf24-translator-",
+      "github:bob11247/49-thermometer-based-on-rf24-receiver-",
+      "github:candymanhype/candyracing",
+      "github:nicob-lgtm/lmu",
+      "github:junayedrafid87/lmulbench",
+      "github:hanktwichell/lmu-livery-templates",
       "github:faizfaisalhafidz/maps-assetto",
       "github:vkrause09/acr-dash",
       "github:cskogstrand/kn5-inspector",
@@ -432,8 +442,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-17 04:41",
-  "last_check_epoch": 1797482013.280204,
+  "checked_at": "2026-12-18 04:43",
+  "last_check_epoch": 1797568596.5275354,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
