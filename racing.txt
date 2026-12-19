@@ -1,21 +1,25 @@
-=== 2026-12-18T07:36:36+03:00 ===
+=== 2026-12-19T07:28:45+03:00 ===
 INFO	github/ac-to-rf2	total=2	new=0
-YT_VIDEO	NatterNet	age=3.5h	Buckethead's RANDY RHOADS Riff 🤯 😲 #buckethead #guitar #music #facts #rock #ozzyosbourne #crazytrain	https://www.youtube.com/shorts/nXmvL3UTK54
+YT_VIDEO	NatterNet	age=4.5h	Buckethead - Pikes 920 to 923 (2026)	https://www.youtube.com/watch
 INFO	youtube/NatterNet	total=15	new=1
 FAILED	atom/snake-d-ha
 INFO	pubg/news	total=10	matching=3	new=0
-NEW_REPO	github	AC	age=8.0h	rel=v0.1.0	liuwo4617-byte/Assetto-Corsa-Developer-Skills	Codex skills for Assetto Corsa mod development, featuring CSP Lua dashboard examples, technical references and tested wo	https://github.com/liuwo4617-byte/Assetto-Corsa-Developer-Skills
-NEW_REPO	github	AC	age=6.2h	rel=-	IngShelter/apex-control	Apex Control — Assetto Corsa server manager & live pitwall	https://github.com/IngShelter/apex-control
-NEW_REPO	github	AC	age=9.4h	rel=-	philippkosarev/acd-rs	Rust library for reading and writing Assetto Corsa Data (.acd) files.	https://github.com/philippkosarev/acd-rs
-NEW_REPO	github	AC	age=15.4h	rel=-	scoroo/SCOROO-Camera-Studio	Create and preview trackside replay cameras for Assetto Corsa. Windows x64 • Arabic & English • Offline	https://github.com/scoroo/SCOROO-Camera-Studio
-INFO	gh-search/AC	total=15	reported=4
-INFO	gh-search/rF2	total=1	reported=0
+NEW_REPO	github	AC	age=8.8h	rel=v1.0	insatiant/AI_tandem_drift	Assetto Corsa AI Tandem Drift	https://github.com/insatiant/AI_tandem_drift
+NEW_REPO	github	AC	age=13.1h	rel=-	merdanci12/ModDunyasiTR	ETS2 ve Assetto Corsa mod arşivi	https://github.com/merdanci12/ModDunyasiTR
+NEW_REPO	github	AC	age=17.8h	rel=v1.0.1	bizio11/ac-open-world-creator	Piste per Assetto Corsa dalle strade reali italiane, solo dati aperti / Assetto Corsa tracks from real Italian roads, op	https://github.com/bizio11/ac-open-world-creator
+NEW_REPO	github	AC	age=18.8h	rel=v1.5.1-nine-tools-preview	idkwhatimdoinghelp25/TownBuilder	a townbuilder for Assetto Corsa, bit rough plz help	https://github.com/idkwhatimdoinghelp25/TownBuilder
+NEW_REPO	github	AC	age=11.3h	rel=v0.2.5	matthewaasi/matts-acc-manager	Matt's ACC Manager - web dashboard for managing an Assetto Corsa Competizione dedicated server on Unraid	https://github.com/matthewaasi/matts-acc-manager
+NEW_REPO	github	AC	age=9.0h	rel=-	ayozetr/groundtruth	Build drivable tracks of real roads for Assetto Corsa and AC EVO, from open data. Linux and Windows.	https://github.com/ayozetr/groundtruth
+NEW_REPO	github	AC	age=10.8h	rel=-	q0Ghost616/true-wake	Assetto Corsa (CSP) wake, slipstream, and ride-height-aware aero physics mod with offline baking, telemetry, and benchma	https://github.com/q0Ghost616/true-wake
+NEW_REPO	github	AC	age=3.5h	rel=-	kotaooka/ac-wada-touge	東京都の点群データから作る、和田峠（東京側）の Assetto Corsa トラック	https://github.com/kotaooka/ac-wada-touge
+NEW_REPO	github	AC	age=2.1h	rel=zh-cn-2026-12-19	Janlhin/actools-zh-CN	Content Manager (Assetto Corsa) Simplified Chinese unofficial build: zh-CN resources, Win11 rounded corners, safe update	https://github.com/Janlhin/actools-zh-CN
+INFO	gh-search/AC	total=15	reported=9
 INFO	gh-search/rF2	total=0	reported=0
+NEW_REPO	github	rF2	age=2.4h	rel=-	ChangHyunKim73/EMaxx3-3DOF-Motion-Simulator	Open-source 3-DOF motion simulator for racing and flight games: mechanical drawings (Inventor/STEP), KiCad schematics, A	https://github.com/ChangHyunKim73/EMaxx3-3DOF-Motion-Simulator
+INFO	gh-search/rF2	total=1	reported=1
 INFO	gh-search/rF2	total=2	reported=0
-NEW_REPO	github	LMU	age=4.6h	rel=v2.4.2	CandyManHype/CandyRacing	CandyRacing for Windows | Nine live overlays and race strategy for iRacing and Le Mans Ultimate. Feedback via CandyManHy	https://github.com/CandyManHype/CandyRacing
-INFO	gh-search/LMU	total=6	reported=1
-NEW_REPO	github	LMU	age=2.3h	rel=-	hanktwichell/lmu-livery-templates		https://github.com/hanktwichell/lmu-livery-templates
-INFO	gh-search/LMU	total=10	reported=1
+INFO	gh-search/LMU	total=2	reported=0
+INFO	gh-search/LMU	total=8	reported=0
 INFO	gitlab/AC	total=20	reported=0
 INFO	gitlab/rF2	total=20	reported=0
 INFO	gitlab/LMU	total=20	reported=0
