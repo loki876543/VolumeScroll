@@ -11,6 +11,8 @@
   "youtube": {
     "NatterNet": {
       "seen_ids": [
+        "vJ1o2nAzqJU",
+        "0IPIla3A9_Q",
         "v98_hnI2Ja0",
         "nXmvL3UTK54",
         "Psvu2LqmJ3c",
@@ -23,11 +25,9 @@
         "_m-TcoJ-0DU",
         "UfH0w4NHr6E",
         "4ut7RkATa-M",
-        "8KIV-a94sK4",
-        "vy_Iw8q4tTQ",
-        "hrkJYoD2Ngg"
+        "8KIV-a94sK4"
       ],
-      "newest_published": "2026-12-18T23:57:43+00:00"
+      "newest_published": "2026-12-20T02:45:12+00:00"
     }
   },
   "atom": {
@@ -59,6 +59,27 @@
   },
   "new_repos": {
     "seen": [
+      "github:jellybracelets101-wq/povstudio",
+      "github:vilagcraft/assetto-corsa-moza",
+      "github:thegabo1999/assetto-corsa-dtm",
+      "github:agsuarezz/portableassettomap",
+      "github:knajz11/simdash",
+      "github:bolado-dev/resim-releases",
+      "github:matheuseidel1/trailbrake",
+      "github:longmdl/ac-ai-director",
+      "github:tesbrunobrm/ac-pure-setup",
+      "github:andreadebortoli01/ac-stage-builder",
+      "github:gh-saltyh/realvisor-ac-release",
+      "github:keyes11/race-companion",
+      "github:mathieuvn/acr-mods-manager",
+      "github:yogesshrl/egt3-broadcast",
+      "github:sviatoslavdde/svhvost-ac-launcher",
+      "github:cadugimenes/rpmbridge",
+      "github:arthursathish/gyro-remote-gamepad",
+      "github:mkmelu8/mds-regia-live",
+      "github:delphinho/rf2-blender-plugin",
+      "github:wurstkuchl-dev/lmu-overlay",
+      "github:melitofederico-design/coach-lmu",
       "github:insatiant/ai_tandem_drift",
       "github:merdanci12/moddunyasitr",
       "github:bizio11/ac-open-world-creator",
@@ -459,8 +480,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-19 04:36",
-  "last_check_epoch": 1797654525.996258,
+  "checked_at": "2026-12-20 04:36",
+  "last_check_epoch": 1797740942.9837317,
   "subs": {
     "rfactor2": {
       "seen_ids": [],

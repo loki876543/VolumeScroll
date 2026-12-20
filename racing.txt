@@ -1,24 +1,35 @@
-=== 2026-12-19T07:28:45+03:00 ===
+=== 2026-12-20T07:29:02+03:00 ===
 INFO	github/ac-to-rf2	total=2	new=0
-YT_VIDEO	NatterNet	age=4.5h	Buckethead - Pikes 920 to 923 (2026)	https://www.youtube.com/watch
-INFO	youtube/NatterNet	total=15	new=1
+YT_VIDEO	NatterNet	age=1.7h	Did GUITAR practice make BUCKETHEAD socially awkward?  💭#buckethead #guitar #music #facts #question	https://www.youtube.com/shorts/vJ1o2nAzqJU
+YT_VIDEO	NatterNet	age=2.1h	Richard Fortus talks about Buckethead (Guns N Roses)	https://www.youtube.com/watch
+INFO	youtube/NatterNet	total=15	new=2
 FAILED	atom/snake-d-ha
 INFO	pubg/news	total=10	matching=3	new=0
-NEW_REPO	github	AC	age=8.8h	rel=v1.0	insatiant/AI_tandem_drift	Assetto Corsa AI Tandem Drift	https://github.com/insatiant/AI_tandem_drift
-NEW_REPO	github	AC	age=13.1h	rel=-	merdanci12/ModDunyasiTR	ETS2 ve Assetto Corsa mod arşivi	https://github.com/merdanci12/ModDunyasiTR
-NEW_REPO	github	AC	age=17.8h	rel=v1.0.1	bizio11/ac-open-world-creator	Piste per Assetto Corsa dalle strade reali italiane, solo dati aperti / Assetto Corsa tracks from real Italian roads, op	https://github.com/bizio11/ac-open-world-creator
-NEW_REPO	github	AC	age=18.8h	rel=v1.5.1-nine-tools-preview	idkwhatimdoinghelp25/TownBuilder	a townbuilder for Assetto Corsa, bit rough plz help	https://github.com/idkwhatimdoinghelp25/TownBuilder
-NEW_REPO	github	AC	age=11.3h	rel=v0.2.5	matthewaasi/matts-acc-manager	Matt's ACC Manager - web dashboard for managing an Assetto Corsa Competizione dedicated server on Unraid	https://github.com/matthewaasi/matts-acc-manager
-NEW_REPO	github	AC	age=9.0h	rel=-	ayozetr/groundtruth	Build drivable tracks of real roads for Assetto Corsa and AC EVO, from open data. Linux and Windows.	https://github.com/ayozetr/groundtruth
-NEW_REPO	github	AC	age=10.8h	rel=-	q0Ghost616/true-wake	Assetto Corsa (CSP) wake, slipstream, and ride-height-aware aero physics mod with offline baking, telemetry, and benchma	https://github.com/q0Ghost616/true-wake
-NEW_REPO	github	AC	age=3.5h	rel=-	kotaooka/ac-wada-touge	東京都の点群データから作る、和田峠（東京側）の Assetto Corsa トラック	https://github.com/kotaooka/ac-wada-touge
-NEW_REPO	github	AC	age=2.1h	rel=zh-cn-2026-12-19	Janlhin/actools-zh-CN	Content Manager (Assetto Corsa) Simplified Chinese unofficial build: zh-CN resources, Win11 rounded corners, safe update	https://github.com/Janlhin/actools-zh-CN
-INFO	gh-search/AC	total=15	reported=9
-INFO	gh-search/rF2	total=0	reported=0
-NEW_REPO	github	rF2	age=2.4h	rel=-	ChangHyunKim73/EMaxx3-3DOF-Motion-Simulator	Open-source 3-DOF motion simulator for racing and flight games: mechanical drawings (Inventor/STEP), KiCad schematics, A	https://github.com/ChangHyunKim73/EMaxx3-3DOF-Motion-Simulator
+NEW_REPO	github	AC	age=10.5h	rel=-	jellybracelets101-wq/POVStudio	POVStudio for Assetto Corsa	https://github.com/jellybracelets101-wq/POVStudio
+NEW_REPO	github	AC	age=20.3h	rel=-	Vilagcraft/Assetto-Corsa-MOZA		https://github.com/Vilagcraft/Assetto-Corsa-MOZA
+NEW_REPO	github	AC	age=5.7h	rel=-	TheGabo1999/Assetto-Corsa-DTM		https://github.com/TheGabo1999/Assetto-Corsa-DTM
+NEW_REPO	github	AC	age=16.4h	rel=-	agsuarezz/PortableAssettoMap		https://github.com/agsuarezz/PortableAssettoMap
+NEW_REPO	github	AC	age=15.0h	rel=v1.0.0	KnajZ11/simdash	SIMDASH MV 1.0 — приборка и калькулятор топлива для Assetto Corsa Competizione / Assetto Corsa / AC Evo: Android + ПК-се	https://github.com/KnajZ11/simdash
+NEW_REPO	github	AC	age=8.1h	rel=v0.1.1	bolado-dev/resim-releases	Instaladores y actualizaciones de ReSim, launcher para Assetto Corsa	https://github.com/bolado-dev/resim-releases
+NEW_REPO	github	AC	age=13.4h	rel=-	Matheuseidel1/trailbrake	Telemetria e coach para iniciantes no Assetto Corsa EVO (C# / WPF).	https://github.com/Matheuseidel1/trailbrake
+NEW_REPO	github	AC	age=2.1h	rel=v0.2.0	longmdl/ac-ai-director	AI film director for Assetto Corsa: CSP Lua camera app + local Python bridge	https://github.com/longmdl/ac-ai-director
+NEW_REPO	github	AC	age=0.3h	rel=v1.2.1	TESBrunoBRM/AC-Pure-Setup	Asistente Windows para Assetto Corsa, CSP y Pure con el perfil de BRUNO	https://github.com/TESBrunoBRM/AC-Pure-Setup
+NEW_REPO	github	AC	age=11.8h	rel=-	andreadebortoli01/ac-stage-builder	Generatore di prove speciali e cronoscalate per Assetto Corsa da dati reali (OSM + TINITALY)	https://github.com/andreadebortoli01/ac-stage-builder
+NEW_REPO	github	AC	age=16.8h	rel=-	GH-saltyH/RealVisor-AC-Release	RealVisor: real helmet visor optics and rain for Assetto Corsa (CSP Lua app). Releases only.	https://github.com/GH-saltyH/RealVisor-AC-Release
+NEW_REPO	github	AC	age=5.5h	rel=-	Keyes11/race-companion	Race Companion releases: a race engineer, spotter and widgets beside Automobilista 2, Assetto Corsa EVO and Richard Burn	https://github.com/Keyes11/race-companion
+NEW_REPO	github	AC	age=0.4h	rel=-	MathieuVn/ACR-Mods-Manager	Merge Assetto Corsa Rally stage mods into one menu registry so every installed stage shows up in the game	https://github.com/MathieuVn/ACR-Mods-Manager
+NEW_REPO	github	AC	age=17.1h	rel=-	yogesshrl/egt3-broadcast	TV-style broadcast HUD, camera director, race control and telemetry for Assetto Corsa. In game and in OBS. Free and open	https://github.com/yogesshrl/egt3-broadcast
+NEW_REPO	github	AC	age=13.8h	rel=-	Sviatoslavdde/svhvost-ac-launcher	Lightweight Rust launcher for Assetto Corsa & AssettoServer with Shutoko SRP mix, weaving StreetRacersPlugin, Low-AI 300	https://github.com/Sviatoslavdde/svhvost-ac-launcher
+NEW_REPO	github	AC	age=27.7h	rel=-	CaduGimenes/rpmbridge	Shift lights for Logitech wheels on Linux and Windows, driven by Forza Horizon 5, DiRT Rally 2.0, Automobilista 2, Asset	https://github.com/CaduGimenes/rpmbridge
+NEW_REPO	github	AC	age=17.5h	rel=-	arthursathish/gyro-remote-gamepad	Your phone is the steering wheel for PC games. Tilt to steer, slide to brake and accelerate. Works with ETS2, ATS, Forza	https://github.com/arthursathish/gyro-remote-gamepad
+INFO	gh-search/AC	total=26	reported=17
+NEW_REPO	github	rF2	age=18.1h	rel=-	mkmelu8/mds-regia-live	MDS Regia live: regia per le dirette di rFactor 2 (pannelli, mark, replay, grafiche MDS, OBS)	https://github.com/mkmelu8/mds-regia-live
 INFO	gh-search/rF2	total=1	reported=1
-INFO	gh-search/rF2	total=2	reported=0
-INFO	gh-search/LMU	total=2	reported=0
+INFO	gh-search/rF2	total=1	reported=0
+NEW_REPO	github	rF2	age=18.2h	rel=-	delphinho/rf2-blender-plugin		https://github.com/delphinho/rf2-blender-plugin
+INFO	gh-search/rF2	total=1	reported=1
+NEW_REPO	github	LMU	age=11.3h	rel=-	wurstkuchl-dev/lmu-overlay	Strategie-Overlay für Le Mans Ultimate (nur lesend): Tank, Energie, Boxenstopps, Gegner, Wetter	https://github.com/wurstkuchl-dev/lmu-overlay
+INFO	gh-search/LMU	total=2	reported=1
 INFO	gh-search/LMU	total=8	reported=0
 INFO	gitlab/AC	total=20	reported=0
 INFO	gitlab/rF2	total=20	reported=0
@@ -27,7 +38,7 @@ FAILED	codeberg/AC	throttled or unavailable
 FAILED	codeberg/rF2	throttled or unavailable
 FAILED	codeberg/LMU	throttled or unavailable
 INFO	rfactor2	total_entries=0	fresh=0	matching=0
-FAILED	assettocorsa	last_http=302
-INFO	simracing	total_entries=0	fresh=0	matching=0
-FAILED	lemansultimate	last_http=302
+INFO	assettocorsa	total_entries=0	fresh=0	matching=0
+FAILED	simracing	last_http=302
+INFO	lemansultimate	total_entries=0	fresh=0	matching=0
 state updated
