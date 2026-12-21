@@ -1,18 +1,15 @@
-=== 2026-12-21T15:01:00+03:00 ===
+=== 2026-12-21T15:35:44+03:00 ===
 INFO	github/ac-to-rf2	total=2	new=0
 INFO	youtube/NatterNet	total=15	new=0
 FAILED	atom/snake-d-ha
 INFO	pubg/news	total=10	matching=3	new=0
-NEW_REPO	github	AC	age=4.6h	rel=v0.1.1	GrackleCrow/AC2NH5	Converts Assetto Corsa tracks into their own tracks for NASCAR Heat 5	https://github.com/GrackleCrow/AC2NH5
-NEW_REPO	github	AC	age=0.0h	rel=-	kotaooka/ac-futatsuzuka-touge	Futatsuzuka Pass (Tokyo) for Assetto Corsa, built from Tokyo's public point cloud data	https://github.com/kotaooka/ac-futatsuzuka-touge
-NEW_REPO	github	AC	age=6.8h	rel=v0.1.1	EWSimRacing/EVO-XSM	Assetto Corsa EVO telemetry SDK for Windows x64. Free for personal and commercial use with credit to EWSimRacing LLC. AI	https://github.com/EWSimRacing/EVO-XSM
-INFO	gh-search/AC	total=23	reported=3
+NEW_REPO	github	AC	age=0.2h	rel=-	qballhornsby-hub/assetto-garage-releases		https://github.com/qballhornsby-hub/assetto-garage-releases
+INFO	gh-search/AC	total=24	reported=1
 INFO	gh-search/rF2	total=2	reported=0
 INFO	gh-search/rF2	total=0	reported=0
 INFO	gh-search/rF2	total=4	reported=0
 INFO	gh-search/LMU	total=2	reported=0
-NEW_REPO	github	LMU	age=2.9h	rel=v1.0.1	AlessandroPuglisi21/LMU-Stintbook		https://github.com/AlessandroPuglisi21/LMU-Stintbook
-INFO	gh-search/LMU	total=6	reported=1
+INFO	gh-search/LMU	total=6	reported=0
 INFO	gitlab/AC	total=20	reported=0
 INFO	gitlab/rF2	total=20	reported=0
 INFO	gitlab/LMU	total=20	reported=0
@@ -20,7 +17,7 @@ FAILED	codeberg/AC	throttled or unavailable
 FAILED	codeberg/rF2	throttled or unavailable
 FAILED	codeberg/LMU	throttled or unavailable
 INFO	rfactor2	total_entries=0	fresh=0	matching=0
-INFO	assettocorsa	total_entries=0	fresh=0	matching=0
-FAILED	simracing	last_http=302
-INFO	lemansultimate	total_entries=0	fresh=0	matching=0
+FAILED	assettocorsa	last_http=302
+INFO	simracing	total_entries=0	fresh=0	matching=0
+FAILED	lemansultimate	last_http=302
 state updated

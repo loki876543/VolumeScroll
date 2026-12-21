@@ -59,6 +59,7 @@
   },
   "new_repos": {
     "seen": [
+      "github:qballhornsby-hub/assetto-garage-releases",
       "github:gracklecrow/ac2nh5",
       "github:kotaooka/ac-futatsuzuka-touge",
       "github:ewsimracing/evo-xsm",
@@ -513,8 +514,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-21 12:08",
-  "last_check_epoch": 1797854460.8865616,
+  "checked_at": "2026-12-21 12:42",
+  "last_check_epoch": 1797856544.871455,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
