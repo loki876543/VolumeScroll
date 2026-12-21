@@ -1,35 +1,18 @@
-=== 2026-12-21T07:50:14+03:00 ===
+=== 2026-12-21T15:01:00+03:00 ===
 INFO	github/ac-to-rf2	total=2	new=0
-FAILED	youtube/NatterNet
+INFO	youtube/NatterNet	total=15	new=0
 FAILED	atom/snake-d-ha
 INFO	pubg/news	total=10	matching=3	new=0
-NEW_REPO	github	AC	age=12.0h	rel=-	HKOKAliErcan/ER_Domaltazor-AssettoCorsa		https://github.com/HKOKAliErcan/ER_Domaltazor-AssettoCorsa
-NEW_REPO	github	AC	age=16.8h	rel=-	ufo0754/assetto-tools		https://github.com/ufo0754/assetto-tools
-NEW_REPO	github	AC	age=0.9h	rel=-	PauloRFOliveira/Assetto-Corsa-Laps	Nesse repositório vou estar construindo um App em Python onde vou estar obtendo as informações de um carro durante uma s	https://github.com/PauloRFOliveira/Assetto-Corsa-Laps
-NEW_REPO	github	AC	age=7.4h	rel=v1.1.2	matrixdurden/padok-assetto-corsa	Assetto Corsa icin kendi baslatici ve YouTube tarzi trafik modu (Rust + Tauri, CSP Lua)	https://github.com/matrixdurden/padok-assetto-corsa
-NEW_REPO	github	AC	age=1.8h	rel=-	aarushnaik1/ac-race-engineering-toolkit	Telemetry logger, lap analyzer and pit strategy simulator for Assetto Corsa	https://github.com/aarushnaik1/ac-race-engineering-toolkit
-NEW_REPO	github	AC	age=20.1h	rel=v1	StrixEvo/boosteduk-bmw-x3m-sounds	115 WAV sounds extracted from the BoostedUK BMW X3M Assetto Corsa FMOD bank	https://github.com/StrixEvo/boosteduk-bmw-x3m-sounds
-NEW_REPO	github	AC	age=20.2h	rel=v1	StrixEvo/lew1x-bmw-x5m-f85-sounds	62 WAV sounds extracted from the lew1x BMW X5M F85 Assetto Corsa FMOD bank	https://github.com/StrixEvo/lew1x-bmw-x5m-f85-sounds
-NEW_REPO	github	AC	age=1.6h	rel=Release	kaiquegamesff-alt/ac-mod-validator-android	Android app (Kotlin) to validate Assetto Corsa .zip mods offline and detect corrupted/incompatible files.	https://github.com/kaiquegamesff-alt/ac-mod-validator-android
-NEW_REPO	github	AC	age=13.6h	rel=v1.0.0	eternalcombustion/ac-evo-live-gps	Stream Assetto Corsa EVO telemetry to an Android mock-location GPS app and live browser map.	https://github.com/eternalcombustion/ac-evo-live-gps
-NEW_REPO	github	AC	age=24.0h	rel=v0.1.0	nicolasvalvarez/race-control-ar	Open-source Race Control toolkit for Assetto Corsa featuring Safety Car, VSC, FCY, and start-lights management.	https://github.com/nicolasvalvarez/race-control-ar
-NEW_REPO	github	AC	age=12.5h	rel=-	davyvs/ChilledDVS-EVO-Career	Free online career for Assetto Corsa EVO free roam: money, XP, cars, jobs, crews, challenges. Engine, app and pages.	https://github.com/davyvs/ChilledDVS-EVO-Career
-NEW_REPO	github	AC	age=12.0h	rel=-	Whi5ky/FCB-Server-Manager	FCB Server Manager - host and join Assetto Corsa servers with friends (made by FCB). Releases hold the in-app updates.	https://github.com/Whi5ky/FCB-Server-Manager
-NEW_REPO	github	AC	age=9.8h	rel=-	h0tk3y/ac-evo-free-flight	Remove the 50 m limit from the F7 camera in Assetto Corsa EVO Free Roam. Windows x64, single player and multiplayer.	https://github.com/h0tk3y/ac-evo-free-flight
-NEW_REPO	github	AC	age=13.3h	rel=-	p-romeo/evo-android-auto	A Windows launcher and optional dashboard fitter for running Android Auto from your phone over Assetto Corsa EVO using G	https://github.com/p-romeo/evo-android-auto
-NEW_REPO	github	AC	age=11.4h	rel=-	PrimeBen/server-management	Web-Panel für eigene MX-Bikes-, Minecraft- und Assetto-Corsa-Server auf Ubuntu. Ein Klick zum Einrichten, Mods im Browse	https://github.com/PrimeBen/server-management
-NEW_REPO	github	AC	age=8.4h	rel=-	Typeshii31/mobile-controller-pro-max	Turn your Android phone into a low-latency Hall-Effect-style PC racing & sim controller (Assetto Corsa, Forza Horizon, E	https://github.com/Typeshii31/mobile-controller-pro-max
-NEW_REPO	github	AC	age=7.2h	rel=-	beckettech/fasttrax-ft-myers	Unofficial open-source 3D track data, Assetto Corsa builds, and multi-game porting kit for Fast Trax Ft. Myers, FL (Red,	https://github.com/beckettech/fasttrax-ft-myers
-INFO	gh-search/AC	total=35	reported=17
-INFO	gh-search/rF2	total=3	reported=0
-INFO	gh-search/rF2	total=1	reported=0
-INFO	gh-search/rF2	total=3	reported=0
-NEW_REPO	github	LMU	age=20.9h	rel=-	Thxnxt/Teremetry-for-Le-mans-ultimate	Live telemetry HUD for Le Mans Ultimate on Windows	https://github.com/Thxnxt/Teremetry-for-Le-mans-ultimate
-NEW_REPO	github	LMU	age=8.7h	rel=-	emp13666/pit-wall-lmu	Race-engineer SimHub dashboard and fuel strategy planner for Le Mans Ultimate	https://github.com/emp13666/pit-wall-lmu
-INFO	gh-search/LMU	total=3	reported=2
-NEW_REPO	github	LMU	age=12.6h	rel=-	SendItRacing/SendItDashboard	LMU Dashboard & SimHub Plugin	https://github.com/SendItRacing/SendItDashboard
-NEW_REPO	github	LMU	age=16.8h	rel=-	TofuuCheers/tofurace-engineer	Standalone Windows telemetry overlays and race engineer audio for LMU, AC, ACC and AMS2.	https://github.com/TofuuCheers/tofurace-engineer
-INFO	gh-search/LMU	total=7	reported=2
+NEW_REPO	github	AC	age=4.6h	rel=v0.1.1	GrackleCrow/AC2NH5	Converts Assetto Corsa tracks into their own tracks for NASCAR Heat 5	https://github.com/GrackleCrow/AC2NH5
+NEW_REPO	github	AC	age=0.0h	rel=-	kotaooka/ac-futatsuzuka-touge	Futatsuzuka Pass (Tokyo) for Assetto Corsa, built from Tokyo's public point cloud data	https://github.com/kotaooka/ac-futatsuzuka-touge
+NEW_REPO	github	AC	age=6.8h	rel=v0.1.1	EWSimRacing/EVO-XSM	Assetto Corsa EVO telemetry SDK for Windows x64. Free for personal and commercial use with credit to EWSimRacing LLC. AI	https://github.com/EWSimRacing/EVO-XSM
+INFO	gh-search/AC	total=23	reported=3
+INFO	gh-search/rF2	total=2	reported=0
+INFO	gh-search/rF2	total=0	reported=0
+INFO	gh-search/rF2	total=4	reported=0
+INFO	gh-search/LMU	total=2	reported=0
+NEW_REPO	github	LMU	age=2.9h	rel=v1.0.1	AlessandroPuglisi21/LMU-Stintbook		https://github.com/AlessandroPuglisi21/LMU-Stintbook
+INFO	gh-search/LMU	total=6	reported=1
 INFO	gitlab/AC	total=20	reported=0
 INFO	gitlab/rF2	total=20	reported=0
 INFO	gitlab/LMU	total=20	reported=0

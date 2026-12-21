@@ -59,6 +59,12 @@
   },
   "new_repos": {
     "seen": [
+      "github:gracklecrow/ac2nh5",
+      "github:kotaooka/ac-futatsuzuka-touge",
+      "github:ewsimracing/evo-xsm",
+      "github:rf22ff/rf22ff84",
+      "github:rf22ff/rf22ff-apps-pro",
+      "github:alessandropuglisi21/lmu-stintbook",
       "github:hkokaliercan/er_domaltazor-assettocorsa",
       "github:ufo0754/assetto-tools",
       "github:paulorfoliveira/assetto-corsa-laps",
@@ -507,8 +513,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-21 04:58",
-  "last_check_epoch": 1797828614.763107,
+  "checked_at": "2026-12-21 12:08",
+  "last_check_epoch": 1797854460.8865616,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
