@@ -69,10 +69,13 @@ public final class MusicLibrary {
     public static final class Folder {
         public final String name;
         public final List<Track> tracks;
+        /** SAF document URI of this folder when known (picker start location). */
+        public final String documentUri;
 
-        Folder(String name, List<Track> tracks) {
+        Folder(String name, List<Track> tracks, String documentUri) {
             this.name = name;
             this.tracks = tracks;
+            this.documentUri = documentUri;
         }
     }
 
@@ -90,6 +93,11 @@ public final class MusicLibrary {
             @Override
             public String resolve(String directoryPath) {
                 return displayNameFor(directoryPath, roots);
+            }
+
+            @Override
+            public String resolveUri(String directoryPath) {
+                return externalStorageDocumentUri(new File(directoryPath));
             }
         });
     }
@@ -116,6 +124,11 @@ public final class MusicLibrary {
                     return rootName + "/" + relative;
                 }
                 return new File(directoryPath).getName();
+            }
+
+            @Override
+            public String resolveUri(String directoryPath) {
+                return externalStorageDocumentUri(new File(directoryPath));
             }
         });
     }
@@ -216,17 +229,26 @@ public final class MusicLibrary {
         }
         final String rootName = resolved;
         Map<String, List<Track>> tracksByDirectory = new LinkedHashMap<>();
-        collectDocuments(context.getContentResolver(), treeUri, rootDocId, "", tracksByDirectory, 0, 0);
+        Map<String, String> directoryUris = new LinkedHashMap<>();
+        collectDocuments(context.getContentResolver(), treeUri, rootDocId, "",
+                tracksByDirectory, directoryUris, 0, 0);
         return buildFolders(tracksByDirectory, new DisplayNameResolver() {
             @Override
             public String resolve(String relativePath) {
                 return relativePath.isEmpty() ? rootName : rootName + "/" + relativePath;
+            }
+
+            @Override
+            public String resolveUri(String relativePath) {
+                return directoryUris.get(relativePath);
             }
         });
     }
 
     private interface DisplayNameResolver {
         String resolve(String directoryPath);
+
+        String resolveUri(String directoryPath);
     }
 
     private static List<Folder> buildFolders(Map<String, List<Track>> tracksByDirectory,
@@ -243,7 +265,8 @@ public final class MusicLibrary {
                     return a.name.compareToIgnoreCase(b.name);
                 }
             });
-            folders.add(new Folder(resolver.resolve(entry.getKey()), tracks));
+            folders.add(new Folder(resolver.resolve(entry.getKey()), tracks,
+                    resolver.resolveUri(entry.getKey())));
         }
         Collections.sort(folders, new Comparator<Folder>() {
             @Override
@@ -302,9 +325,16 @@ public final class MusicLibrary {
      */
     private static int collectDocuments(android.content.ContentResolver resolver, Uri treeUri,
                                         String parentDocId, String relativePath,
-                                        Map<String, List<Track>> out, int depth, int total) {
+                                        Map<String, List<Track>> out,
+                                        Map<String, String> directoryUris,
+                                        int depth, int total) {
         if (total >= MAX_TRACKS || depth > MAX_DEPTH) {
             return total;
+        }
+        try {
+            directoryUris.put(relativePath, DocumentsContract.buildDocumentUriUsingTree(
+                    treeUri, parentDocId).toString());
+        } catch (RuntimeException ignored) {
         }
         Uri childrenUri;
         Cursor cursor = null;
@@ -360,7 +390,7 @@ public final class MusicLibrary {
 
         for (int i = 0; i < subDocIds.size(); i++) {
             total = collectDocuments(resolver, treeUri, subDocIds.get(i), subPaths.get(i),
-                    out, depth + 1, total);
+                    out, directoryUris, depth + 1, total);
         }
         return total;
     }
@@ -444,6 +474,47 @@ public final class MusicLibrary {
         return new File(directoryPath).getName();
     }
 
+    /**
+     * Document URI of a local directory in the external storage provider
+     * ("primary:..." for internal storage, "XXXX-XXXX:..." for an SD card),
+     * or null when the path is not on a known storage volume.
+     */
+    public static String externalStorageDocumentUri(File dir) {
+        if (dir == null) {
+            return null;
+        }
+        String path = dir.getAbsolutePath();
+        String volume = null;
+        String relative = null;
+        if (path.equals("/storage/emulated/0")) {
+            volume = "primary";
+            relative = "";
+        } else if (path.startsWith("/storage/emulated/0/")) {
+            volume = "primary";
+            relative = path.substring("/storage/emulated/0/".length());
+        } else if (path.startsWith("/sdcard/")) {
+            volume = "primary";
+            relative = path.substring("/sdcard/".length());
+        } else if (path.startsWith("/storage/")) {
+            String rest = path.substring("/storage/".length());
+            int slash = rest.indexOf('/');
+            String candidate = slash < 0 ? rest : rest.substring(0, slash);
+            if (REMOVABLE_VOLUME_PATTERN.matcher(candidate).matches()) {
+                volume = candidate;
+                relative = slash < 0 ? "" : rest.substring(slash + 1);
+            }
+        }
+        if (volume == null || relative == null) {
+            return null;
+        }
+        try {
+            return DocumentsContract.buildDocumentUri(
+                    "com.android.externalstorage.documents", volume + ":" + relative).toString();
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
     private static String rootLabel(File root) {
         String path = root.getAbsolutePath();
         if (path.contains("/storage/emulated")) {
@@ -486,6 +557,7 @@ public final class MusicLibrary {
      */
     public static List<Folder> buildFromFiles(Context context, List<Uri> fileUris) {
         Map<String, List<Track>> tracksByDirectory = new LinkedHashMap<>();
+        Map<String, String> directoryUris = new LinkedHashMap<>();
         if (fileUris != null) {
             for (Uri uri : fileUris) {
                 if (uri == null) {
@@ -505,6 +577,14 @@ public final class MusicLibrary {
                     continue;
                 }
                 String folderKey = parentPath(docId);
+                String authority = uri.getAuthority();
+                if (authority != null && folderKey != null && !folderKey.isEmpty()) {
+                    try {
+                        directoryUris.put(folderKey, DocumentsContract.buildDocumentUri(
+                                authority, folderKey).toString());
+                    } catch (RuntimeException ignored) {
+                    }
+                }
                 List<Track> existing = tracksByDirectory.get(folderKey);
                 if (existing == null) {
                     existing = new ArrayList<>();
@@ -517,6 +597,11 @@ public final class MusicLibrary {
             @Override
             public String resolve(String directoryPath) {
                 return directoryPath;
+            }
+
+            @Override
+            public String resolveUri(String directoryPath) {
+                return directoryUris.get(directoryPath);
             }
         });
     }

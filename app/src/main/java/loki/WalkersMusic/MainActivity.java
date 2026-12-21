@@ -11,6 +11,7 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Build;
+import android.provider.DocumentsContract;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -111,6 +112,7 @@ public class MainActivity extends AppCompatActivity {
     private int calendarMonthOffset = 0;
     private long lastCalendarMonthKey = Long.MIN_VALUE;
     private long lastCalendarTodaySteps = -1;
+    private long lastStatsMinuteKey = Long.MIN_VALUE;
     private boolean seekingByUser = false;
     private boolean playerMediaPermissionRequested = false;
     private String pendingPlayerCommand = null;
@@ -208,7 +210,7 @@ public class MainActivity extends AppCompatActivity {
                     if (tab != settingsRepository.getStepStatsTab()) {
                         settingsRepository.setStepStatsTab(tab);
                     }
-                    updateStepStats();
+                    updateStepStats(true);
                 });
         int initialTab = settingsRepository.getStepStatsTab();
         this.stepTabs.check(initialTab == SettingsRepository.TAB_ROLLING ? R.id.buttonTabRolling
@@ -306,7 +308,7 @@ public class MainActivity extends AppCompatActivity {
             }
             startStepCounting();
         }
-        updateStepStats();
+        updateStepStats(true);
         updatePlayerUi();
         statusRefreshHandler.removeCallbacks(uiTickerRunnable);
         statusRefreshHandler.postDelayed(uiTickerRunnable, 1000L);
@@ -389,6 +391,7 @@ public class MainActivity extends AppCompatActivity {
 
         boolean serviceEnabled = updateServiceStatus();
         updateSettingsEnabledState(serviceEnabled, appFilterEnabled);
+        applyLongButtonStyle(settingsRepository.getPlayerLongMode());
     }
 
     private void updateSettingsEnabledState(boolean serviceEnabled, boolean appFilterEnabled) {
@@ -433,6 +436,10 @@ public class MainActivity extends AppCompatActivity {
     // ------------------------------------------------------------------
 
     public void updateStepStats() {
+        updateStepStats(false);
+    }
+
+    private void updateStepStats(boolean force) {
         boolean sensorAvailable = StepCounterService.hasPedometer(this);
         if (!sensorAvailable) {
             // No pedometer on this device: hide the whole step section.
@@ -450,13 +457,19 @@ public class MainActivity extends AppCompatActivity {
         stepStatsText.setVisibility(rollingTab ? View.VISIBLE : View.GONE);
         graphTabContainer.setVisibility(rollingTab ? View.VISIBLE : View.GONE);
 
-        StepStatsStore store = new StepStatsStore(this);
         if (calendarTab) {
+            StepStatsStore store = new StepStatsStore(this);
             rebuildCalendar(store, store.getStepsToday(), false);
-        }
-        if (rollingTab) {
-            stepStatsText.setText(buildSpeedText(store, buildRollingStats(store)));
-            updateMinuteGraph(store);
+        } else if (rollingTab) {
+            // Rolling averages and the minute graph only change once a minute;
+            // rebuilding them on every one-second tick made tab switches lag.
+            long minuteKey = System.currentTimeMillis() / 60000L;
+            if (force || minuteKey != lastStatsMinuteKey) {
+                lastStatsMinuteKey = minuteKey;
+                StepStatsStore store = new StepStatsStore(this);
+                stepStatsText.setText(buildRollingStats(store));
+                updateMinuteGraph(store);
+            }
         }
     }
 
@@ -499,13 +512,6 @@ public class MainActivity extends AppCompatActivity {
                 + (lastMinuteSteps > 0
                         ? lastMinuteSteps + " " + getString(R.string.stat_speed_unit)
                         : "\u2014"));
-    }
-
-    /**
-     * Stats text (rolling averages).
-     */
-    private CharSequence buildSpeedText(StepStatsStore store, String statsText) {
-        return statsText;
     }
 
     private void rebuildCalendar(StepStatsStore store, long todaySteps, boolean force) {
@@ -933,6 +939,20 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    /**
+     * "10m" long-file mode button: white = off, blue = on (like Random).
+     */
+    private void applyLongButtonStyle(boolean on) {
+        playerLongButton.setText(R.string.player_btn_long);
+        if (on) {
+            playerLongButton.setBackgroundTintList(ColorStateList.valueOf(0xFF1976D2));
+            playerLongButton.setTextColor(Color.WHITE);
+        } else {
+            playerLongButton.setBackgroundTintList(ColorStateList.valueOf(Color.WHITE));
+            playerLongButton.setTextColor(0xFF202020);
+        }
+    }
+
     private static String formatPlaybackTime(int ms) {
         int totalSeconds = Math.max(0, ms) / 1000;
         int minutes = totalSeconds / 60;
@@ -1116,6 +1136,10 @@ public class MainActivity extends AppCompatActivity {
             intent.setType("*/*");
             intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"audio/*", "video/*"});
             intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+            Uri initial = initialPickerUri();
+            if (initial != null) {
+                intent.putExtra(DocumentsContract.EXTRA_INITIAL_URI, initial);
+            }
             startActivityForResult(intent, REQUEST_PICK_MUSIC_FILES);
         } catch (RuntimeException e) {
             Toast.makeText(this, R.string.player_status_no_music, Toast.LENGTH_SHORT).show();
@@ -1132,10 +1156,44 @@ public class MainActivity extends AppCompatActivity {
             Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
                     | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+            Uri initial = initialPickerUri();
+            if (initial != null) {
+                intent.putExtra(DocumentsContract.EXTRA_INITIAL_URI, initial);
+            }
             startActivityForResult(intent, REQUEST_PICK_MUSIC_FOLDER);
         } catch (RuntimeException e) {
             Toast.makeText(this, R.string.player_status_no_music, Toast.LENGTH_SHORT).show();
         }
+    }
+
+    /**
+     * Where the system picker should start: the currently playing folder
+     * (document URI from the service snapshot), falling back to the last
+     * picked tree / folder.
+     */
+    private Uri initialPickerUri() {
+        FolderPlayerService.Snapshot snapshot = FolderPlayerService.CURRENT;
+        if (snapshot != null && snapshot.folderUri != null && !snapshot.folderUri.isEmpty()) {
+            try {
+                return Uri.parse(snapshot.folderUri);
+            } catch (RuntimeException ignored) {
+            }
+        }
+        String tree = settingsRepository.getPlayerTreeUri();
+        if (tree != null && !tree.isEmpty()) {
+            try {
+                return Uri.parse(tree);
+            } catch (RuntimeException ignored) {
+            }
+        }
+        String dir = settingsRepository.getPlayerFolderDir();
+        if (dir != null && !dir.isEmpty()) {
+            String uri = MusicLibrary.externalStorageDocumentUri(new File(dir));
+            if (uri != null && !uri.isEmpty()) {
+                return Uri.parse(uri);
+            }
+        }
+        return null;
     }
 
     /**

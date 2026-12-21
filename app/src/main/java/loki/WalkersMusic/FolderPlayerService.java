@@ -77,6 +77,10 @@ public class FolderPlayerService extends Service {
     public static final String ACTION_SET_LOOP_SECONDS = "loki.WalkersMusic.player.SET_LOOP_SECONDS";
     public static final String EXTRA_LOOP_SECONDS = "loop_seconds";
     public static final String ACTION_TOGGLE_RANDOM = "loki.WalkersMusic.player.TOGGLE_RANDOM";
+    /** Notification Random button: toggles random and starts playback when paused. */
+    public static final String EXTRA_PLAY_IF_PAUSED = "play_if_paused";
+    /** After boot / process restart: restore library and saved track, paused. */
+    public static final String ACTION_RESTORE_PAUSED = "loki.WalkersMusic.player.RESTORE_PAUSED";
     public static final String ACTION_ADD_BOOKMARK = "loki.WalkersMusic.player.ADD_BOOKMARK";
     public static final String ACTION_PLAY_BOOKMARK = "loki.WalkersMusic.player.PLAY_BOOKMARK";
     public static final String EXTRA_TRACK_KEY = "track_key";
@@ -123,7 +127,7 @@ public class FolderPlayerService extends Service {
     /** Immutable snapshot of the playback state, polled by the UI once per second. */
     public static final class Snapshot {
         public static final Snapshot IDLE = new Snapshot(false, false, false, false, false, false, null,
-                null, null, null, 0, 0, 0, 0, 0, 0, DEFAULT_LOOP_SECONDS_FALLBACK);
+                null, null, null, null, 0, 0, 0, 0, 0, 0, DEFAULT_LOOP_SECONDS_FALLBACK);
 
         public final boolean ready;       // library scanned and at least one track found
         public final boolean playing;
@@ -134,6 +138,7 @@ public class FolderPlayerService extends Service {
         public final String error;        // non-null when playback is impossible
         public final String fileName;     // e.g. "track 07.mp3"
         public final String folderName;   // e.g. "Music/2023"
+        public final String folderUri;    // SAF document URI of the folder, if known
         public final String trackKey;     // stable identity: absolute path or document URI
         public final int folderIndex;
         public final int folderCount;
@@ -145,7 +150,7 @@ public class FolderPlayerService extends Service {
 
         Snapshot(boolean ready, boolean playing, boolean random, boolean scanning,
                  boolean loopActive, boolean customFolder, String error,
-                 String fileName, String folderName, String trackKey,
+                 String fileName, String folderName, String folderUri, String trackKey,
                  int folderIndex, int folderCount, int trackIndex, int trackCount,
                  int positionMs, int durationMs, int loopSeconds) {
             this.ready = ready;
@@ -157,6 +162,7 @@ public class FolderPlayerService extends Service {
             this.error = error;
             this.fileName = fileName;
             this.folderName = folderName;
+            this.folderUri = folderUri;
             this.trackKey = trackKey;
             this.folderIndex = folderIndex;
             this.folderCount = folderCount;
@@ -331,10 +337,13 @@ public class FolderPlayerService extends Service {
         startAsForeground();
         if (intent == null) {
             // Sticky restart after the system killed the process (e.g. during
-            // a long pause): come back as a paused/idle player with its
-            // notification. Never auto-play; the next Play resumes from the
-            // saved position.
-            executor.execute(() -> syncState(true));
+            // a long pause): come back as a paused player with its
+            // notification and saved track restored. Never auto-play; the
+            // next Play resumes from the saved position.
+            executor.execute(() -> {
+                ensureLibrary();
+                syncState(true);
+            });
             return START_STICKY;
         }
         final String action = intent.getAction() == null
@@ -431,6 +440,12 @@ public class FolderPlayerService extends Service {
             case ACTION_TOGGLE_RANDOM:
                 random = !random;
                 settingsRepository.setPlayerRandom(random);
+                if (intent != null
+                        && intent.getBooleanExtra(EXTRA_PLAY_IF_PAUSED, false)
+                        && !playing) {
+                    // Notification Random pressed while paused: start playback.
+                    playOrResume();
+                }
                 syncState(true);
                 break;
             case ACTION_ADD_BOOKMARK:
@@ -462,6 +477,12 @@ public class FolderPlayerService extends Service {
                     playing = false;
                 }
                 playOrResume();
+                break;
+            case ACTION_RESTORE_PAUSED:
+                // Restores the library and the saved folder/track after boot
+                // or a process restart, but never starts playback.
+                ensureLibrary();
+                syncState(true);
                 break;
             case ACTION_START:
             default:
@@ -825,32 +846,34 @@ public class FolderPlayerService extends Service {
 
         if (longMode && dataSourceSet && player != null) {
             int duration = player.getDuration();
-            int pos = player.getCurrentPosition();
-            int tenMinutesMs = 10 * 60 * 1000;
+            if (duration >= LONG_TRACK_MS) {
+                int pos = player.getCurrentPosition();
+                int tenMinutesMs = 10 * 60 * 1000;
 
-            if (direction > 0) {
-                // Next: seek forward 10 minutes, or advance to next track at end.
-                long seekTarget = (long) pos + tenMinutesMs;
-                if (seekTarget < duration) {
-                    seekRelative(tenMinutesMs);
+                if (direction > 0) {
+                    // Next: seek forward 10 minutes, or advance to next track at end.
+                    long seekTarget = (long) pos + tenMinutesMs;
+                    if (seekTarget < duration) {
+                        seekRelative(tenMinutesMs);
+                    } else {
+                        // Past the end: play the next track.
+                        int[] next = nextSequential(folderIdx, trackIdx, direction);
+                        doPlay(next[0], next[1], attempts);
+                    }
                 } else {
-                    // Past the end: play the next track.
-                    int[] next = nextSequential(folderIdx, trackIdx, direction);
-                    doPlay(next[0], next[1], attempts);
+                    // Prev: seek backward 10 minutes, but not below 0.
+                    // If we are in the first 10-minute block, go to previous track.
+                    int seekTarget = pos - tenMinutesMs;
+                    if (seekTarget > 0) {
+                        seekRelative(-tenMinutesMs);
+                    } else {
+                        // In the first 10-minute block or at start: go to previous track.
+                        int[] next = nextSequential(folderIdx, trackIdx, direction);
+                        doPlay(next[0], next[1], attempts);
+                    }
                 }
-            } else {
-                // Prev: seek backward 10 minutes, but not below 0.
-                // If we are in the first 10-minute block, go to previous track.
-                int seekTarget = pos - tenMinutesMs;
-                if (seekTarget > 0) {
-                    seekRelative(-tenMinutesMs);
-                } else {
-                    // In the first 10-minute block or at start: go to previous track.
-                    int[] next = nextSequential(folderIdx, trackIdx, direction);
-                    doPlay(next[0], next[1], attempts);
-                }
+                return;
             }
-            return;
         }
 
         int[] next = nextSequential(folderIdx, trackIdx, direction);
@@ -872,15 +895,16 @@ public class FolderPlayerService extends Service {
 
     /**
      * Folder switching works on every level and is never a dead button. From
-     * a folder like "Rock/live" it goes to the next subfolder of "Rock"
-     * (siblings). When the current level has no sibling folders with music,
-     * it climbs the folder tree: each ancestor level is searched for the next
-     * folder after the branch we are coming from, so the user lands on a
-     * higher-level folder instead of an arbitrary one. Only when no ancestor
-     * level has an alternative does it fall back to cycling through ALL
-     * folders of the library. Folders are walked in order (never randomized);
-     * in random mode the target folder starts at a random file instead of
-     * the first.
+     * a folder like "Rock/live" Folder+ goes to the next sibling subfolder of
+     * "Rock"; after the last sibling it does not wrap around but climbs one
+     * level: each ancestor level is searched for the next folder after the
+     * branch we are coming from (e.g. "Rock/live" (last under "Rock") ->
+     * the next folder beside "Rock"). Folder- is symmetric: at the first
+     * folder it climbs to the previous folder at the parent level. Only at
+     * the very end/start of the whole tree does it wrap to the next/previous
+     * folder in the flat sorted library list. Folders are walked in order
+     * (never randomized); in random mode the target folder starts at a random
+     * file instead of the first.
      */
     private void switchFolder(int direction) {
         ensureLibrary();
@@ -893,18 +917,23 @@ public class FolderPlayerService extends Service {
         String currentName = folders.get(folderIdx).name;
         String parent = parentPrefix(currentName);
 
-        // 1) Siblings at the current level: the usual Folder+/Folder- step.
+        // 1) Adjacent sibling at the current level: the usual Folder+/Folder-
+        // step, without wrapping at the edges.
         List<Integer> level = folderIndicesAtLevel(parent);
-        if (level.size() > 1 && level.contains(folderIdx)) {
-            int pos = level.indexOf(folderIdx);
-            playFolder(level.get((pos + direction + level.size()) % level.size()));
-            return;
+        int pos = level.indexOf(folderIdx);
+        if (pos >= 0) {
+            int nextPos = pos + direction;
+            if (nextPos >= 0 && nextPos < level.size()) {
+                playFolder(level.get(nextPos));
+                return;
+            }
         }
 
-        // 2) No siblings: climb the tree. At each ancestor level the position
-        // of the branch we are coming from decides the next folder. Name
-        // comparison also works when an intermediate folder holds no audio
-        // files and therefore has no entry of its own in the library.
+        // 2) At the last/first folder of a level: climb the tree. At each
+        // ancestor level the position of the branch we are coming from decides
+        // the next folder; climbing stops as soon as no ancestor has one in
+        // this direction. Name comparison also works when an intermediate
+        // folder holds no audio files and therefore has no entry of its own.
         String branch = currentName;
         while (!parent.isEmpty()) {
             branch = parent;
@@ -920,21 +949,14 @@ public class FolderPlayerService extends Service {
             }
         }
 
-        // 3) Last resort: cycle the whole library so the button never dies.
-        level = new ArrayList<>();
-        for (int i = 0; i < folders.size(); i++) {
-            level.add(i);
-        }
-        if (level.size() <= 1) {
+        // 3) End/start of the whole tree: wrap to the next/previous folder in
+        // the flat sorted list so the button never dies.
+        if (folders.size() <= 1) {
             // Single-folder library: nowhere to switch.
             syncState(true);
             return;
         }
-        int pos = level.indexOf(folderIdx);
-        if (pos < 0) {
-            pos = 0;
-        }
-        playFolder(level.get((pos + direction + level.size()) % level.size()));
+        playFolder((folderIdx + direction + folders.size()) % folders.size());
     }
 
     /** Plays folder f from its first track (a random one in random mode). */
@@ -945,9 +967,10 @@ public class FolderPlayerService extends Service {
 
     /**
      * The folder of {@code level} that comes next ({@code direction > 0}) or
-     * previous after {@code branch}, wrapping at the ends, or -1 when the
-     * level is empty. The branch itself needs no entry: names are compared,
-     * so "Rock" is found even when only "Rock/live" exists in the library.
+     * previous after {@code branch}, or -1 when the level has no folder in
+     * that direction (no wrapping here; switchFolder handles the final wrap).
+     * The branch itself needs no entry: names are compared, so "Rock" is
+     * found even when only "Rock/live" exists in the library.
      */
     private int nextBranchAtLevel(List<Integer> level, String branch, int direction) {
         if (level.isEmpty()) {
@@ -965,12 +988,7 @@ public class FolderPlayerService extends Service {
                 previous = level.get(i);
             }
         }
-        if (direction > 0) {
-            // Nothing after the branch: wrap to the first folder of the level.
-            return level.get(0);
-        }
-        // Nothing before the branch: wrap to the last folder of the level.
-        return previous >= 0 ? previous : level.get(level.size() - 1);
+        return direction > 0 ? -1 : previous;
     }
 
     /** A random track index of the given folder. */
@@ -1229,6 +1247,7 @@ public class FolderPlayerService extends Service {
         boolean ready = scanned && !folders.isEmpty();
         String fileName = null;
         String folderName = null;
+        String folderUri = null;
         String trackKey = null;
         int folderCount = folders.size();
         int trackCount = 0;
@@ -1241,6 +1260,7 @@ public class FolderPlayerService extends Service {
             MusicLibrary.Track current = folders.get(folderIdx).tracks.get(trackIdx);
             fileName = current.name;
             folderName = folders.get(folderIdx).name;
+            folderUri = folders.get(folderIdx).documentUri;
             trackKey = current.file != null
                     ? current.file.getAbsolutePath() : current.uri.toString();
             trackCount = folders.get(folderIdx).tracks.size();
@@ -1253,7 +1273,7 @@ public class FolderPlayerService extends Service {
             }
         }
         return new Snapshot(ready, playing, random, scanning, loopActive, customFolder, error,
-                fileName, folderName, trackKey,
+                fileName, folderName, folderUri, trackKey,
                 folderIdx, folderCount, trackIdx, trackCount,
                 positionMs, durationMs, loopSeconds);
     }
@@ -1319,8 +1339,13 @@ public class FolderPlayerService extends Service {
         compact.setOnClickPendingIntent(R.id.notif_root, contentIntent);
         compact.setOnClickPendingIntent(R.id.notif_btn_folder_prev,
                 commandIntent(ACTION_PREV_FOLDER, 0));
-        compact.setOnClickPendingIntent(R.id.notif_btn_random,
-                commandIntent(ACTION_TOGGLE_RANDOM, 3));
+        PendingIntent randomIntent = randomCommandIntent();
+        compact.setOnClickPendingIntent(R.id.notif_btn_random, randomIntent);
+        compact.setOnClickPendingIntent(R.id.notif_btn_random_active, randomIntent);
+        compact.setViewVisibility(R.id.notif_btn_random,
+                snapshot.random ? android.view.View.GONE : android.view.View.VISIBLE);
+        compact.setViewVisibility(R.id.notif_btn_random_active,
+                snapshot.random ? android.view.View.VISIBLE : android.view.View.GONE);
         compact.setOnClickPendingIntent(R.id.notif_btn_folder_next,
                 commandIntent(ACTION_NEXT_FOLDER, 5));
 
@@ -1372,6 +1397,15 @@ public class FolderPlayerService extends Service {
     private PendingIntent commandIntent(String action, int requestCode) {
         Intent intent = new Intent(this, FolderPlayerService.class).setAction(action);
         return PendingIntent.getService(this, requestCode, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    /** Notification Random: toggles random and starts playback when paused. */
+    private PendingIntent randomCommandIntent() {
+        Intent intent = new Intent(this, FolderPlayerService.class)
+                .setAction(ACTION_TOGGLE_RANDOM)
+                .putExtra(EXTRA_PLAY_IF_PAUSED, true);
+        return PendingIntent.getService(this, 6, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 

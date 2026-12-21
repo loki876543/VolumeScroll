@@ -5,8 +5,8 @@
     android:paddingBottom="6dp"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingStart="8dp"
-    android:paddingEnd="8dp">
+    android:paddingStart="4dp"
+    android:paddingEnd="4dp">
     <LinearLayout
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -19,14 +19,14 @@
             android:layout_height="wrap_content"
             android:layout_weight="1">
             <TextView
-                android:textSize="26sp"
+                android:textSize="30sp"
                 android:textStyle="bold"
                 android:id="@+id/notifStepsValue"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="0"/>
             <TextView
-                android:textSize="11sp"
+                android:textSize="12sp"
                 android:id="@+id/notifStepsLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -39,14 +39,14 @@
             android:layout_height="wrap_content"
             android:layout_weight="1">
             <TextView
-                android:textSize="26sp"
+                android:textSize="30sp"
                 android:textStyle="bold"
                 android:id="@+id/notifWalkValue"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="0 min"/>
             <TextView
-                android:textSize="11sp"
+                android:textSize="12sp"
                 android:id="@+id/notifWalkLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -59,14 +59,14 @@
             android:layout_height="wrap_content"
             android:layout_weight="1">
             <TextView
-                android:textSize="26sp"
+                android:textSize="30sp"
                 android:textStyle="bold"
                 android:id="@+id/notifSpeedMinuteValue"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="—"/>
             <TextView
-                android:textSize="11sp"
+                android:textSize="12sp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/stat_speed_unit"/>
