@@ -501,6 +501,11 @@ public class StepCounterService extends Service implements SensorEventListener {
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
                 .setContentIntent(contentIntent)
+                // On Android 8+ the channel controls sound/importance; priority
+                // is only the ranking tiebreak. The step notification must stay
+                // above the player notification, which is re-posted every second
+                // while playing.
+                .setPriority(Notification.PRIORITY_MAX)
                 .build();
     }
 

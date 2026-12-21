@@ -1391,6 +1391,9 @@ public class FolderPlayerService extends Service {
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
                 .setCustomContentView(compact)
                 .setCustomBigContentView(views)
+                // Keep the player below the step notification: the ranking
+                // comparator checks notification priority before update time.
+                .setPriority(Notification.PRIORITY_LOW)
                 .build();
     }
 
