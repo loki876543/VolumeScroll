@@ -11,6 +11,7 @@
   "youtube": {
     "NatterNet": {
       "seen_ids": [
+        "Hw6vovxsJa4",
         "vJ1o2nAzqJU",
         "0IPIla3A9_Q",
         "v98_hnI2Ja0",
@@ -24,10 +25,9 @@
         "_OQsw8dz6xc",
         "_m-TcoJ-0DU",
         "UfH0w4NHr6E",
-        "4ut7RkATa-M",
-        "8KIV-a94sK4"
+        "4ut7RkATa-M"
       ],
-      "newest_published": "2026-12-20T02:45:12+00:00"
+      "newest_published": "2026-12-22T01:46:26+00:00"
     }
   },
   "atom": {
@@ -59,6 +59,23 @@
   },
   "new_repos": {
     "seen": [
+      "github:silascoding2011/pitlane",
+      "github:diegoaromero16/willytrackengineer",
+      "github:rawello/mozaprj",
+      "github:ha1kaa/csr-launcher",
+      "github:jasonjin-bn/wenyu-kart",
+      "github:lolsharko62-lang/ace-police-chase-mod",
+      "github:groundmasterwhisper/trjrta",
+      "github:strelizia988/rfactor-1-logs",
+      "github:rf22ff/rf22ffpro",
+      "github:rf2240/rf2240.github.io",
+      "github:ameyuki126-web/tnfr1-vhh-denovo-design",
+      "github:charlykart/charplab-download",
+      "github:jetlagfox/lmu-telemetry",
+      "github:weblauncher-sro/lmu-car-setup",
+      "github:jcs-lmu/blender-foldamer-workshop",
+      "github:erikhey976/tale-of-two-republics",
+      "github:lmu-cmsi-1010-spring-2027/lab-notebooks-original",
       "github:qballhornsby-hub/assetto-garage-releases",
       "github:gracklecrow/ac2nh5",
       "github:kotaooka/ac-futatsuzuka-touge",
@@ -514,8 +531,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-21 12:42",
-  "last_check_epoch": 1797856544.871455,
+  "checked_at": "2026-12-22 04:47",
+  "last_check_epoch": 1797914411.8924606,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
