@@ -1,25 +1,27 @@
-=== 2026-12-22T07:40:11+03:00 ===
+=== 2026-12-23T07:41:33+03:00 ===
 INFO	github/ac-to-rf2	total=2	new=0
-YT_VIDEO	NatterNet	age=2.9h	ROBIN FINCK thought BUCKETHEAD Was a...😲 #buckethead #guitar #music #facts #gunsnroses #gnr	https://www.youtube.com/shorts/Hw6vovxsJa4
-INFO	youtube/NatterNet	total=15	new=1
+FAILED	youtube/NatterNet
 FAILED	atom/snake-d-ha
 INFO	pubg/news	total=10	matching=3	new=0
-NEW_REPO	github	AC	age=12.0h	rel=0.2	SilasCoding2011/Pitlane	A 3D livery editor for Assetto Corsa.	https://github.com/SilasCoding2011/Pitlane
-NEW_REPO	github	AC	age=3.7h	rel=-	diegoaromero16/WillyTrackEngineer	Aplicacion en python para medir tiempos en el assetto corsa	https://github.com/diegoaromero16/WillyTrackEngineer
-NEW_REPO	github	AC	age=14.4h	rel=-	rawello/mozaprj	dashboard for mobile\desktop in assetto corsa series & f1 22 games	https://github.com/rawello/mozaprj
-NEW_REPO	github	AC	age=13.5h	rel=v1.0.0	ha1kaa/CSR-Launcher	CSR Esports Assetto Corsa event launcher — mod integrity, auto-update, server join	https://github.com/ha1kaa/CSR-Launcher
-NEW_REPO	github	AC	age=15.7h	rel=v0.4.3	JasonJin-BN/Wenyu-Kart	北京温榆河国际卡丁车赛道 · Assetto Corsa Track Mod	https://github.com/JasonJin-BN/Wenyu-Kart
-NEW_REPO	github	AC	age=6.8h	rel=V1.0	lolsharko62-lang/ACE-Police-Chase-Mod	FR : Mod multijoueur Police Chase pour Assetto Corsa EVO Free Roam : HUD temps réel, radar de proximité, avis de recherc	https://github.com/lolsharko62-lang/ACE-Police-Chase-Mod
-NEW_REPO	github	AC	age=6.0h	rel=-	groundmasterwhisper/trjrta	SimLauncher is an open-source launcher for sim racing titles like Assetto Corsa, iRacing, and tools like Sim Hub, Crew C	https://github.com/groundmasterwhisper/trjrta
-INFO	gh-search/AC	total=31	reported=7
-NEW_REPO	github	rF2	age=9.5h	rel=1	strelizia988/rFactor-1-Logs	Local de envio de dados importantes Newba 988.	https://github.com/strelizia988/rFactor-1-Logs
-INFO	gh-search/rF2	total=3	reported=1
+NEW_REPO	github	AC	age=8.3h	rel=-	ensarmuhd54-blip/Assetto-Corsa		https://github.com/ensarmuhd54-blip/Assetto-Corsa
+NEW_REPO	github	AC	age=10.5h	rel=-	fernandovmc/ac-touge-art	Images for my Assetto Corsa Discord status	https://github.com/fernandovmc/ac-touge-art
+NEW_REPO	github	AC	age=5.6h	rel=-	ralam23/vatouge	Four Virginia roads rebuilt for Assetto Corsa	https://github.com/ralam23/vatouge
+NEW_REPO	github	AC	age=11.5h	rel=v0.8.4	DDalBae/TURNLINE	Assetto Corsa EVO용 Windows 게임패드 조향 보조 앱	https://github.com/DDalBae/TURNLINE
+NEW_REPO	github	AC	age=8.6h	rel=v1.1.0	PedroVitor77/do-0-ao-pro	Modo carreira para Assetto Corsa. Baixe o instalador em Releases.	https://github.com/PedroVitor77/do-0-ao-pro
+NEW_REPO	github	AC	age=10.6h	rel=packs	HinasMotorClub/HMC-Downloads	Hina’s Motor Club · Windows installer and verified content downloads for Assetto Corsa EVO.	https://github.com/HinasMotorClub/HMC-Downloads
+NEW_REPO	github	AC	age=3.8h	rel=-	MrZarrar/Noctis-Realism	Volumetric clouds, linear light film grade and road reflections for Assetto Corsa (CSP WeatherFX style)	https://github.com/MrZarrar/Noctis-Realism
+NEW_REPO	github	AC	age=12.4h	rel=v1.2	michaelamar1991/SimHub-Game-Switcher	Portable Windows tray utility that switches SimHub to Assetto Corsa, AC EVO, or Automobilista 2 automatically.	https://github.com/michaelamar1991/SimHub-Game-Switcher
+NEW_REPO	github	AC	age=5.6h	rel=-	Mateo260108/AC_BetterAI	Un paquete diseñado para mejorar la IA de Assetto Corsa y prepararla mejor para batallas en pista	https://github.com/Mateo260108/AC_BetterAI
+NEW_REPO	github	AC	age=14.6h	rel=v1.3	RDAS-TECH-GAME/RDAS-SIM-Tool-For-AC	Simulated radar display app for Assetto Corsa — STAGE 1 of the RDAS project (rdas.game). Free forever.	https://github.com/RDAS-TECH-GAME/RDAS-SIM-Tool-For-AC
+NEW_REPO	github	AC	age=22.1h	rel=-	liuwo4617-byte/ac-fmod-sound-developer	Native FMOD audio for Assetto Corsa · Codex Skill for event audits, Studio builds, offline rendering, telemetry and reve	https://github.com/liuwo4617-byte/ac-fmod-sound-developer
+INFO	gh-search/AC	total=25	reported=11
+INFO	gh-search/rF2	total=1	reported=0
 INFO	gh-search/rF2	total=0	reported=0
-INFO	gh-search/rF2	total=7	reported=0
-NEW_REPO	github	LMU	age=13.4h	rel=v1.2.3	charlykart/charplab-download	CharpLab installer (iRacing & Le Mans Ultimate overlays) - download	https://github.com/charlykart/charplab-download
-NEW_REPO	github	LMU	age=6.9h	rel=v0.1.5	JetLagFox/lmu-telemetry	Free Le Mans Ultimate telemetry analyzer — web & Windows app	https://github.com/JetLagFox/lmu-telemetry
+INFO	gh-search/rF2	total=5	reported=0
+NEW_REPO	github	LMU	age=14.6h	rel=-	MegaSzczur/lmu-shift-beep	Lightweight Windows app with optimal LMGT3 shift-point audio cues and HUD bar for Le Mans Ultimate	https://github.com/MegaSzczur/lmu-shift-beep
+NEW_REPO	github	LMU	age=13.5h	rel=-	dicapriomarcos/Le-Mans-Ultimate-Overlay		https://github.com/dicapriomarcos/Le-Mans-Ultimate-Overlay
 INFO	gh-search/LMU	total=4	reported=2
-NEW_REPO	github	LMU	age=11.7h	rel=-	WEBLAUNCHER-SRO/lmu-car-setup	LMU car setup configurator	https://github.com/WEBLAUNCHER-SRO/lmu-car-setup
+NEW_REPO	github	LMU	age=1.4h	rel=-	ZaydCarelse/SimRacingCoach	A Sim Racing coach app for Windows developed with the intention of tracking your telemetry and stats on ACC and then pre	https://github.com/ZaydCarelse/SimRacingCoach
 INFO	gh-search/LMU	total=11	reported=1
 INFO	gitlab/AC	total=20	reported=0
 INFO	gitlab/rF2	total=20	reported=0

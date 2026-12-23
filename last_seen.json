@@ -59,6 +59,23 @@
   },
   "new_repos": {
     "seen": [
+      "github:ensarmuhd54-blip/assetto-corsa",
+      "github:fernandovmc/ac-touge-art",
+      "github:ralam23/vatouge",
+      "github:ddalbae/turnline",
+      "github:pedrovitor77/do-0-ao-pro",
+      "github:hinasmotorclub/hmc-downloads",
+      "github:mrzarrar/noctis-realism",
+      "github:michaelamar1991/simhub-game-switcher",
+      "github:mateo260108/ac_betterai",
+      "github:rdas-tech-game/rdas-sim-tool-for-ac",
+      "github:liuwo4617-byte/ac-fmod-sound-developer",
+      "github:charlykart/charlab-download",
+      "github:megaszczur/lmu-shift-beep",
+      "github:dicapriomarcos/le-mans-ultimate-overlay",
+      "github:transformresume-com/ludwig-maximilians-universitat-munchen-lmu-munich-resume-template",
+      "github:momar-lmu/life-insurance-pricing-germany",
+      "github:zaydcarelse/simracingcoach",
       "github:silascoding2011/pitlane",
       "github:diegoaromero16/willytrackengineer",
       "github:rawello/mozaprj",
@@ -531,8 +548,8 @@
       "github:lmu-osc/slides-core-didactic-principles-new-content"
     ]
   },
-  "checked_at": "2026-12-22 04:47",
-  "last_check_epoch": 1797914411.8924606,
+  "checked_at": "2026-12-23 04:49",
+  "last_check_epoch": 1798000893.995775,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
@@ -553,6 +570,7 @@
   },
   "pubg": {
     "seen_ids": [
+      "2026.12.22|PUBG UNITED 2026 Winner Prediction Event",
       "2026.12.16|PUBG: BATTLEGROUNDS Weekly Bans Notice (12/07~12/13)",
       "2026.12.13|2027 PUBG Esports",
       "2026.12.09|Watch PGC 2026 Grand Finals and Get Drops!",
@@ -561,8 +579,7 @@
       "2026.12.02|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/23~11/29)",
       "2026.12.01|Map Service Report - Update 44.2",
       "2026.12.01|December Store Update 2026",
-      "2026.12.01|Patch Notes - Update 44.2",
-      "2026.12.01|THE SQUAD feat. IVE"
+      "2026.12.01|Patch Notes - Update 44.2"
     ]
   }
 }
