@@ -59,6 +59,24 @@
   },
   "new_repos": {
     "seen": [
+      "gitlab:chriskeeble/crewchiefv4",
+      "github:alphabet1671/assetto-handling-lab",
+      "github:siordache94/assetto-corsa-helicopter",
+      "github:maks2020966/ugta_assettool",
+      "github:truusst/assetto-corsa-advanced-leaderboard",
+      "github:kingkiller22847/assetto-corsa-all-dlc-free",
+      "github:nath-elle/pegasu-studio",
+      "github:signalandsummit/614-indoor-circuit",
+      "github:adrianjost/acc-coach",
+      "github:rrlbtxhhh/actyrerotate",
+      "github:zepansrpl-creator/fr-pit-repair",
+      "github:goldensloth1/heat5-track-studio",
+      "github:ahmadkhrezaty12/ets2-ac-garage-mac",
+      "github:yogesshrl/egt3-driver",
+      "github:rak3tenmann/lmu-ignition-sync",
+      "github:lmuseau/lmuseau",
+      "github:archerstride/lmupkf",
+      "github:lmurphy-3709/lmurphy-3709",
       "github:ensarmuhd54-blip/assetto-corsa",
       "github:fernandovmc/ac-touge-art",
       "github:ralam23/vatouge",
@@ -540,16 +558,11 @@
       "github:progolosyi52/lp-lmuqovgv",
       "github:wheeringa/lmu_telemetry",
       "github:lmu-osc/slides-strategies-leadership",
-      "github:lmu-osc/slides-activation-methods",
-      "github:lmu-osc/slides-concept-planning",
-      "github:lmu-osc/slides-citation-politics",
-      "github:lmu-osc/slides-creating-learning-environment",
-      "github:lmu-osc/slides-leadership-skills-culture",
-      "github:lmu-osc/slides-core-didactic-principles-new-content"
+      "github:lmu-osc/slides-activation-methods"
     ]
   },
-  "checked_at": "2026-12-23 04:49",
-  "last_check_epoch": 1798000893.995775,
+  "checked_at": "2026-12-24 04:49",
+  "last_check_epoch": 1798087318.8635075,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
@@ -570,6 +583,7 @@
   },
   "pubg": {
     "seen_ids": [
+      "2026.12.23|PUBG: BATTLEGROUNDS Weekly Bans Notice (12/14~12/20)",
       "2026.12.22|PUBG UNITED 2026 Winner Prediction Event",
       "2026.12.16|PUBG: BATTLEGROUNDS Weekly Bans Notice (12/07~12/13)",
       "2026.12.13|2027 PUBG Esports",
@@ -578,8 +592,7 @@
       "2026.12.04|Notice on Rewards for the November Collaboration and Additional Drops",
       "2026.12.02|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/23~11/29)",
       "2026.12.01|Map Service Report - Update 44.2",
-      "2026.12.01|December Store Update 2026",
-      "2026.12.01|Patch Notes - Update 44.2"
+      "2026.12.01|December Store Update 2026"
     ]
   }
 }

@@ -1,29 +1,30 @@
-=== 2026-12-23T07:41:33+03:00 ===
+=== 2026-12-24T07:41:58+03:00 ===
 INFO	github/ac-to-rf2	total=2	new=0
 FAILED	youtube/NatterNet
 FAILED	atom/snake-d-ha
-INFO	pubg/news	total=10	matching=3	new=0
-NEW_REPO	github	AC	age=8.3h	rel=-	ensarmuhd54-blip/Assetto-Corsa		https://github.com/ensarmuhd54-blip/Assetto-Corsa
-NEW_REPO	github	AC	age=10.5h	rel=-	fernandovmc/ac-touge-art	Images for my Assetto Corsa Discord status	https://github.com/fernandovmc/ac-touge-art
-NEW_REPO	github	AC	age=5.6h	rel=-	ralam23/vatouge	Four Virginia roads rebuilt for Assetto Corsa	https://github.com/ralam23/vatouge
-NEW_REPO	github	AC	age=11.5h	rel=v0.8.4	DDalBae/TURNLINE	Assetto Corsa EVO용 Windows 게임패드 조향 보조 앱	https://github.com/DDalBae/TURNLINE
-NEW_REPO	github	AC	age=8.6h	rel=v1.1.0	PedroVitor77/do-0-ao-pro	Modo carreira para Assetto Corsa. Baixe o instalador em Releases.	https://github.com/PedroVitor77/do-0-ao-pro
-NEW_REPO	github	AC	age=10.6h	rel=packs	HinasMotorClub/HMC-Downloads	Hina’s Motor Club · Windows installer and verified content downloads for Assetto Corsa EVO.	https://github.com/HinasMotorClub/HMC-Downloads
-NEW_REPO	github	AC	age=3.8h	rel=-	MrZarrar/Noctis-Realism	Volumetric clouds, linear light film grade and road reflections for Assetto Corsa (CSP WeatherFX style)	https://github.com/MrZarrar/Noctis-Realism
-NEW_REPO	github	AC	age=12.4h	rel=v1.2	michaelamar1991/SimHub-Game-Switcher	Portable Windows tray utility that switches SimHub to Assetto Corsa, AC EVO, or Automobilista 2 automatically.	https://github.com/michaelamar1991/SimHub-Game-Switcher
-NEW_REPO	github	AC	age=5.6h	rel=-	Mateo260108/AC_BetterAI	Un paquete diseñado para mejorar la IA de Assetto Corsa y prepararla mejor para batallas en pista	https://github.com/Mateo260108/AC_BetterAI
-NEW_REPO	github	AC	age=14.6h	rel=v1.3	RDAS-TECH-GAME/RDAS-SIM-Tool-For-AC	Simulated radar display app for Assetto Corsa — STAGE 1 of the RDAS project (rdas.game). Free forever.	https://github.com/RDAS-TECH-GAME/RDAS-SIM-Tool-For-AC
-NEW_REPO	github	AC	age=22.1h	rel=-	liuwo4617-byte/ac-fmod-sound-developer	Native FMOD audio for Assetto Corsa · Codex Skill for event audits, Studio builds, offline rendering, telemetry and reve	https://github.com/liuwo4617-byte/ac-fmod-sound-developer
-INFO	gh-search/AC	total=25	reported=11
-INFO	gh-search/rF2	total=1	reported=0
+INFO	pubg/news	total=10	matching=2	new=0
+NEW_REPO	github	AC	age=8.8h	rel=v0.6.1	Alphabet1671/Assetto-Handling-Lab	An ADAMS-like driving robot for Assetto Corsa and Content Manager for objective vehicle handling studies	https://github.com/Alphabet1671/Assetto-Handling-Lab
+NEW_REPO	github	AC	age=14.9h	rel=v1.0.0	siordache94/assetto-corsa-helicopter	TV helicopter chase camera for Assetto Corsa (CSP), flown from the track's AI line	https://github.com/siordache94/assetto-corsa-helicopter
+NEW_REPO	github	AC	age=6.8h	rel=-	maks2020966/UGTA_AssetTool		https://github.com/maks2020966/UGTA_AssetTool
+NEW_REPO	github	AC	age=3.2h	rel=-	Truusst/assetto-corsa-advanced-leaderboard	Customisable leaderboard app for Assetto Corsa (CSP Lua)	https://github.com/Truusst/assetto-corsa-advanced-leaderboard
+NEW_REPO	github	AC	age=23.6h	rel=-	kingkiller22847/assetto-corsa-all-dlc-free	this is all that i have gathered to have assetto corsa in content manager working with free dlc's	https://github.com/kingkiller22847/assetto-corsa-all-dlc-free
+NEW_REPO	github	AC	age=4.3h	rel=-	nath-elle/pegasu-studio	assetto corsa showroom based skin editor	https://github.com/nath-elle/pegasu-studio
+NEW_REPO	github	AC	age=6.0h	rel=-	signalandsummit/614-indoor-circuit	Assetto Corsa model of a popular two-level indoor kart track in Columbus, Ohio	https://github.com/signalandsummit/614-indoor-circuit
+NEW_REPO	github	AC	age=5.7h	rel=v0.1.0	adrianjost/acc-coach	Live audio coaching for Assetto Corsa Competizione: brake and throttle tones plus spoken corner feedback	https://github.com/adrianjost/acc-coach
+NEW_REPO	github	AC	age=12.2h	rel=v1.1	RRLBTXHHH/acTyreRotate	Assetto Corsa CSP Lua tyre HUD by LIUZR — pressure, temperature, slip, wear and estimated laps | 四轮轮胎状态与剩余圈数	https://github.com/RRLBTXHHH/acTyreRotate
+NEW_REPO	github	AC	age=11.1h	rel=-	zepansrpl-creator/fr-pit-repair	Hands-on car repair in the pit box after a crash (Assetto Corsa CSP online script)	https://github.com/zepansrpl-creator/fr-pit-repair
+NEW_REPO	github	AC	age=24.6h	rel=-	goldensloth1/Heat5-Track-Studio	Turn Assetto Corsa and NR2003 tracks into add-on tracks for NASCAR Heat 5, with a 3D editor.	https://github.com/goldensloth1/Heat5-Track-Studio
+NEW_REPO	github	AC	age=6.6h	rel=-	ahmadkhrezaty12/ets2-ac-garage-mac	Mac launcher for ETS2 and Assetto Corsa under Wine (CrossOver or the free Sikarugir), with a live ETS2 phone dashboard	https://github.com/ahmadkhrezaty12/ets2-ac-garage-mac
+NEW_REPO	github	AC	age=22.4h	rel=-	yogesshrl/egt3-driver	A driver's HUD for Assetto Corsa: delta, lap coach, relative, fuel, tyres, radar and a talking spotter. Free and open so	https://github.com/yogesshrl/egt3-driver
+INFO	gh-search/AC	total=25	reported=13
 INFO	gh-search/rF2	total=0	reported=0
-INFO	gh-search/rF2	total=5	reported=0
-NEW_REPO	github	LMU	age=14.6h	rel=-	MegaSzczur/lmu-shift-beep	Lightweight Windows app with optimal LMGT3 shift-point audio cues and HUD bar for Le Mans Ultimate	https://github.com/MegaSzczur/lmu-shift-beep
-NEW_REPO	github	LMU	age=13.5h	rel=-	dicapriomarcos/Le-Mans-Ultimate-Overlay		https://github.com/dicapriomarcos/Le-Mans-Ultimate-Overlay
-INFO	gh-search/LMU	total=4	reported=2
-NEW_REPO	github	LMU	age=1.4h	rel=-	ZaydCarelse/SimRacingCoach	A Sim Racing coach app for Windows developed with the intention of tracking your telemetry and stats on ACC and then pre	https://github.com/ZaydCarelse/SimRacingCoach
-INFO	gh-search/LMU	total=11	reported=1
-INFO	gitlab/AC	total=20	reported=0
+INFO	gh-search/rF2	total=0	reported=0
+INFO	gh-search/rF2	total=2	reported=0
+NEW_REPO	github	LMU	age=10.1h	rel=-	Rak3tenmann/lmu-ignition-sync	SimHub plugin: synchronize a maintained ignition switch with Le Mans Ultimate. Configurable controller and key, one-seco	https://github.com/Rak3tenmann/lmu-ignition-sync
+INFO	gh-search/LMU	total=3	reported=1
+INFO	gh-search/LMU	total=10	reported=0
+NEW_REPO	gitlab	AC	age=5.4h	rel=-	chriskeeble/CrewChiefV4	Race engineer for RaceRoom, iRacing, rFactor/2, Le Mans Ultimate, Assetto Corsa, Assetto Corsa Competizione, Assetto Cor	https://gitlab.com/chriskeeble/CrewChiefV4
+INFO	gitlab/AC	total=20	reported=1
 INFO	gitlab/rF2	total=20	reported=0
 INFO	gitlab/LMU	total=20	reported=0
 FAILED	codeberg/AC	throttled or unavailable
