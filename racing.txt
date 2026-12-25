@@ -1,30 +1,36 @@
-=== 2026-12-24T07:41:58+03:00 ===
+=== 2026-12-25T14:16:42+03:00 ===
 INFO	github/ac-to-rf2	total=2	new=0
-FAILED	youtube/NatterNet
+YT_VIDEO	NatterNet	age=33.6h	Buckethead - Pikes 934 to 937 (2026)	https://www.youtube.com/watch
+YT_VIDEO	NatterNet	age=33.9h	Buckethead - Pikes 929 to 933 (2026)	https://www.youtube.com/watch
+YT_VIDEO	NatterNet	age=34.3h	Buckethead - Pikes 924 to 928 (2026)	https://www.youtube.com/watch
+YT_VIDEO	NatterNet	age=57.9h	Jason Newsted LOVES Buckethead 🤘🏻😎 #buckethead #guitar #music #facts #rock #metallica #jasonnewsted	https://www.youtube.com/shorts/25BxtA83R3k
+INFO	youtube/NatterNet	total=15	new=4
 FAILED	atom/snake-d-ha
 INFO	pubg/news	total=10	matching=2	new=0
-NEW_REPO	github	AC	age=8.8h	rel=v0.6.1	Alphabet1671/Assetto-Handling-Lab	An ADAMS-like driving robot for Assetto Corsa and Content Manager for objective vehicle handling studies	https://github.com/Alphabet1671/Assetto-Handling-Lab
-NEW_REPO	github	AC	age=14.9h	rel=v1.0.0	siordache94/assetto-corsa-helicopter	TV helicopter chase camera for Assetto Corsa (CSP), flown from the track's AI line	https://github.com/siordache94/assetto-corsa-helicopter
-NEW_REPO	github	AC	age=6.8h	rel=-	maks2020966/UGTA_AssetTool		https://github.com/maks2020966/UGTA_AssetTool
-NEW_REPO	github	AC	age=3.2h	rel=-	Truusst/assetto-corsa-advanced-leaderboard	Customisable leaderboard app for Assetto Corsa (CSP Lua)	https://github.com/Truusst/assetto-corsa-advanced-leaderboard
-NEW_REPO	github	AC	age=23.6h	rel=-	kingkiller22847/assetto-corsa-all-dlc-free	this is all that i have gathered to have assetto corsa in content manager working with free dlc's	https://github.com/kingkiller22847/assetto-corsa-all-dlc-free
-NEW_REPO	github	AC	age=4.3h	rel=-	nath-elle/pegasu-studio	assetto corsa showroom based skin editor	https://github.com/nath-elle/pegasu-studio
-NEW_REPO	github	AC	age=6.0h	rel=-	signalandsummit/614-indoor-circuit	Assetto Corsa model of a popular two-level indoor kart track in Columbus, Ohio	https://github.com/signalandsummit/614-indoor-circuit
-NEW_REPO	github	AC	age=5.7h	rel=v0.1.0	adrianjost/acc-coach	Live audio coaching for Assetto Corsa Competizione: brake and throttle tones plus spoken corner feedback	https://github.com/adrianjost/acc-coach
-NEW_REPO	github	AC	age=12.2h	rel=v1.1	RRLBTXHHH/acTyreRotate	Assetto Corsa CSP Lua tyre HUD by LIUZR — pressure, temperature, slip, wear and estimated laps | 四轮轮胎状态与剩余圈数	https://github.com/RRLBTXHHH/acTyreRotate
-NEW_REPO	github	AC	age=11.1h	rel=-	zepansrpl-creator/fr-pit-repair	Hands-on car repair in the pit box after a crash (Assetto Corsa CSP online script)	https://github.com/zepansrpl-creator/fr-pit-repair
-NEW_REPO	github	AC	age=24.6h	rel=-	goldensloth1/Heat5-Track-Studio	Turn Assetto Corsa and NR2003 tracks into add-on tracks for NASCAR Heat 5, with a 3D editor.	https://github.com/goldensloth1/Heat5-Track-Studio
-NEW_REPO	github	AC	age=6.6h	rel=-	ahmadkhrezaty12/ets2-ac-garage-mac	Mac launcher for ETS2 and Assetto Corsa under Wine (CrossOver or the free Sikarugir), with a live ETS2 phone dashboard	https://github.com/ahmadkhrezaty12/ets2-ac-garage-mac
-NEW_REPO	github	AC	age=22.4h	rel=-	yogesshrl/egt3-driver	A driver's HUD for Assetto Corsa: delta, lap coach, relative, fuel, tyres, radar and a talking spotter. Free and open so	https://github.com/yogesshrl/egt3-driver
-INFO	gh-search/AC	total=25	reported=13
+NEW_REPO	github	AC	age=20.4h	rel=-	XenoXzOFF/AssettoCorsaHub		https://github.com/XenoXzOFF/AssettoCorsaHub
+NEW_REPO	github	AC	age=24.4h	rel=-	Turin-dela/amp-assetto-corsa-evo	codemakers test template for assetto corsa evolutione	https://github.com/Turin-dela/amp-assetto-corsa-evo
+NEW_REPO	github	AC	age=1.2h	rel=-	Nasa0815/assetto-corsa-track-builder	Reusable Codex skill for building and validating original Assetto Corsa tracks with Blender.	https://github.com/Nasa0815/assetto-corsa-track-builder
+NEW_REPO	github	AC	age=15.9h	rel=-	RihardsS23/rstracks	RSTracks — Latvian tracks for Assetto Corsa	https://github.com/RihardsS23/rstracks
+NEW_REPO	github	AC	age=16.2h	rel=v1.0.0	achyutsaxena/vroomserv	Run Assetto Corsa race servers from a web page	https://github.com/achyutsaxena/vroomserv
+NEW_REPO	github	AC	age=6.2h	rel=livery-20261225-050334	hamidzact/ace-liveries	Assetto Corsa EVO content published via the Ronin Launcher.	https://github.com/hamidzact/ace-liveries
+NEW_REPO	github	AC	age=15.0h	rel=v0.6.0	nnocvo/ia-asa-clase1	IA competitiva para Assetto Corsa en el Autódromo San Antonio	https://github.com/nnocvo/ia-asa-clase1
+NEW_REPO	github	AC	age=21.0h	rel=v1.2	wintersmods/zc-stereo	Play your own music in Assetto Corsa and hear it from the car's speakers.	https://github.com/wintersmods/zc-stereo
+NEW_REPO	github	AC	age=10.6h	rel=-	mdameenh/gridpilot	Start an Assetto Corsa session from a phone, watch live telemetry and control lap recording.	https://github.com/mdameenh/gridpilot
+NEW_REPO	github	AC	age=21.5h	rel=v1.1.0	variant3a/pitboard-for-ac	Assetto Corsa (CSP) app: records every stint automatically and saves it as a PitBoard package	https://github.com/variant3a/pitboard-for-ac
+NEW_REPO	github	AC	age=28.7h	rel=-	stradix-studio/stradix-demo	Free Assetto Corsa track of Smolyan, Bulgaria. Real roads, terrain and buildings, made with Stradix.	https://github.com/stradix-studio/stradix-demo
+NEW_REPO	github	AC	age=19.2h	rel=-	wintersmods/zc-camcorder	Turns an Assetto Corsa replay into a finished video that looks like a mate filmed it.	https://github.com/wintersmods/zc-camcorder
+NEW_REPO	github	AC	age=8.5h	rel=-	idiXta22/corsa-f-gs-maxtonized-ac	Opel Corsa F GS facelift with Maxton Design kit for Assetto Corsa. Drive modes, working touchscreen, 8-speed automatic. 	https://github.com/idiXta22/corsa-f-gs-maxtonized-ac
+NEW_REPO	github	AC	age=22.0h	rel=-	M365-DenzilFernandes/MyDragyPro-EVO	Free Roam companion for Assetto Corsa EVO: an in-game phone with a live map, navigation, drivers, chat, and a Dragy time	https://github.com/M365-DenzilFernandes/MyDragyPro-EVO
+NEW_REPO	github	AC	age=14.2h	rel=-	0xKev/corner-lab	Corner practice app and track for Assetto Corsa. Pick a corner, drive it, and get a time and one thing to fix, then go a	https://github.com/0xKev/corner-lab
+INFO	gh-search/AC	total=17	reported=15
 INFO	gh-search/rF2	total=0	reported=0
 INFO	gh-search/rF2	total=0	reported=0
-INFO	gh-search/rF2	total=2	reported=0
-NEW_REPO	github	LMU	age=10.1h	rel=-	Rak3tenmann/lmu-ignition-sync	SimHub plugin: synchronize a maintained ignition switch with Le Mans Ultimate. Configurable controller and key, one-seco	https://github.com/Rak3tenmann/lmu-ignition-sync
+INFO	gh-search/rF2	total=0	reported=0
+NEW_REPO	github	LMU	age=14.4h	rel=-	fclesio/simtap	Records Le Mans Ultimate and Automobilista 2 on the PC where you race, and sends the raw data to a receiver on your netw	https://github.com/fclesio/simtap
+INFO	gh-search/LMU	total=1	reported=1
+NEW_REPO	github	LMU	age=24.7h	rel=-	jeffewertz/JE-Spotter	Spotter with HUD for LMU	https://github.com/jeffewertz/JE-Spotter
 INFO	gh-search/LMU	total=3	reported=1
-INFO	gh-search/LMU	total=10	reported=0
-NEW_REPO	gitlab	AC	age=5.4h	rel=-	chriskeeble/CrewChiefV4	Race engineer for RaceRoom, iRacing, rFactor/2, Le Mans Ultimate, Assetto Corsa, Assetto Corsa Competizione, Assetto Cor	https://gitlab.com/chriskeeble/CrewChiefV4
-INFO	gitlab/AC	total=20	reported=1
+INFO	gitlab/AC	total=20	reported=0
 INFO	gitlab/rF2	total=20	reported=0
 INFO	gitlab/LMU	total=20	reported=0
 FAILED	codeberg/AC	throttled or unavailable

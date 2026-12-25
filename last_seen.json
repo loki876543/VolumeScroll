@@ -11,6 +11,10 @@
   "youtube": {
     "NatterNet": {
       "seen_ids": [
+        "JPKy5INrXP8",
+        "43vIj9lKIHw",
+        "MO4Q5vQOEkc",
+        "25BxtA83R3k",
         "Hw6vovxsJa4",
         "vJ1o2nAzqJU",
         "0IPIla3A9_Q",
@@ -21,13 +25,9 @@
         "UeJLFdWO0js",
         "y_JmqiW9_Xo",
         "EkHfgRUzaVU",
-        "DVZx76eblMQ",
-        "_OQsw8dz6xc",
-        "_m-TcoJ-0DU",
-        "UfH0w4NHr6E",
-        "4ut7RkATa-M"
+        "DVZx76eblMQ"
       ],
-      "newest_published": "2026-12-22T01:46:26+00:00"
+      "newest_published": "2026-12-24T01:39:41+00:00"
     }
   },
   "atom": {
@@ -59,6 +59,24 @@
   },
   "new_repos": {
     "seen": [
+      "github:xenoxzoff/assettocorsahub",
+      "github:turin-dela/amp-assetto-corsa-evo",
+      "github:nasa0815/assetto-corsa-track-builder",
+      "github:rihardss23/rstracks",
+      "github:achyutsaxena/vroomserv",
+      "github:hamidzact/ace-liveries",
+      "github:nnocvo/ia-asa-clase1",
+      "github:wintersmods/zc-stereo",
+      "github:mdameenh/gridpilot",
+      "github:variant3a/pitboard-for-ac",
+      "github:stradix-studio/stradix-demo",
+      "github:wintersmods/zc-camcorder",
+      "github:idixta22/corsa-f-gs-maxtonized-ac",
+      "github:m365-denzilfernandes/mydragypro-evo",
+      "github:0xkev/corner-lab",
+      "github:fclesio/simtap",
+      "github:theed337/telemu",
+      "github:jeffewertz/je-spotter",
       "gitlab:chriskeeble/crewchiefv4",
       "github:alphabet1671/assetto-handling-lab",
       "github:siordache94/assetto-corsa-helicopter",
@@ -540,29 +558,11 @@
       "github:brittany13761/assetto-corsa-evo-pc-mod-menu",
       "github:aredarn/assettocorsa_ajka_mapgen",
       "github:sauterdigital/assetto-corsa",
-      "github:thurstag/gitr",
-      "github:mr-lexus/accovelair",
-      "github:krstgp/s8-race-nadarzyn",
-      "github:ofabric-io/ac-mirror",
-      "github:fonsecajr/ace-headcam",
-      "github:jjsimlab/mitsubishi-evo-viii-acr",
-      "github:mateopenelas/stewart-motion-platform-sim-racing",
-      "github:fibot300885/jarvis-engenheiro-de-corrida",
-      "github:jcedwar61/ac-track-upgrader",
-      "github:jcedwar61/clarity-csp",
-      "github:luangrezende/simrig-mcp",
-      "github:rf2/vanity-sniper-vanity-dev",
-      "github:le-mans-ultimate-launcher-pc/.github",
-      "github:rkdehdgml/lmux",
-      "github:nhatxart/lmu-coach",
-      "github:progolosyi52/lp-lmuqovgv",
-      "github:wheeringa/lmu_telemetry",
-      "github:lmu-osc/slides-strategies-leadership",
-      "github:lmu-osc/slides-activation-methods"
+      "github:thurstag/gitr"
     ]
   },
-  "checked_at": "2026-12-24 04:49",
-  "last_check_epoch": 1798087318.8635075,
+  "checked_at": "2026-12-25 11:23",
+  "last_check_epoch": 1798197402.2748544,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
