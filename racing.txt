@@ -1,35 +1,26 @@
-=== 2026-12-25T14:16:42+03:00 ===
+=== 2026-12-26T13:46:44+03:00 ===
 INFO	github/ac-to-rf2	total=2	new=0
-YT_VIDEO	NatterNet	age=33.6h	Buckethead - Pikes 934 to 937 (2026)	https://www.youtube.com/watch
-YT_VIDEO	NatterNet	age=33.9h	Buckethead - Pikes 929 to 933 (2026)	https://www.youtube.com/watch
-YT_VIDEO	NatterNet	age=34.3h	Buckethead - Pikes 924 to 928 (2026)	https://www.youtube.com/watch
-YT_VIDEO	NatterNet	age=57.9h	Jason Newsted LOVES Buckethead 🤘🏻😎 #buckethead #guitar #music #facts #rock #metallica #jasonnewsted	https://www.youtube.com/shorts/25BxtA83R3k
-INFO	youtube/NatterNet	total=15	new=4
+INFO	youtube/NatterNet	total=15	new=0
 FAILED	atom/snake-d-ha
 INFO	pubg/news	total=10	matching=2	new=0
-NEW_REPO	github	AC	age=20.4h	rel=-	XenoXzOFF/AssettoCorsaHub		https://github.com/XenoXzOFF/AssettoCorsaHub
-NEW_REPO	github	AC	age=24.4h	rel=-	Turin-dela/amp-assetto-corsa-evo	codemakers test template for assetto corsa evolutione	https://github.com/Turin-dela/amp-assetto-corsa-evo
-NEW_REPO	github	AC	age=1.2h	rel=-	Nasa0815/assetto-corsa-track-builder	Reusable Codex skill for building and validating original Assetto Corsa tracks with Blender.	https://github.com/Nasa0815/assetto-corsa-track-builder
-NEW_REPO	github	AC	age=15.9h	rel=-	RihardsS23/rstracks	RSTracks — Latvian tracks for Assetto Corsa	https://github.com/RihardsS23/rstracks
-NEW_REPO	github	AC	age=16.2h	rel=v1.0.0	achyutsaxena/vroomserv	Run Assetto Corsa race servers from a web page	https://github.com/achyutsaxena/vroomserv
-NEW_REPO	github	AC	age=6.2h	rel=livery-20261225-050334	hamidzact/ace-liveries	Assetto Corsa EVO content published via the Ronin Launcher.	https://github.com/hamidzact/ace-liveries
-NEW_REPO	github	AC	age=15.0h	rel=v0.6.0	nnocvo/ia-asa-clase1	IA competitiva para Assetto Corsa en el Autódromo San Antonio	https://github.com/nnocvo/ia-asa-clase1
-NEW_REPO	github	AC	age=21.0h	rel=v1.2	wintersmods/zc-stereo	Play your own music in Assetto Corsa and hear it from the car's speakers.	https://github.com/wintersmods/zc-stereo
-NEW_REPO	github	AC	age=10.6h	rel=-	mdameenh/gridpilot	Start an Assetto Corsa session from a phone, watch live telemetry and control lap recording.	https://github.com/mdameenh/gridpilot
-NEW_REPO	github	AC	age=21.5h	rel=v1.1.0	variant3a/pitboard-for-ac	Assetto Corsa (CSP) app: records every stint automatically and saves it as a PitBoard package	https://github.com/variant3a/pitboard-for-ac
-NEW_REPO	github	AC	age=28.7h	rel=-	stradix-studio/stradix-demo	Free Assetto Corsa track of Smolyan, Bulgaria. Real roads, terrain and buildings, made with Stradix.	https://github.com/stradix-studio/stradix-demo
-NEW_REPO	github	AC	age=19.2h	rel=-	wintersmods/zc-camcorder	Turns an Assetto Corsa replay into a finished video that looks like a mate filmed it.	https://github.com/wintersmods/zc-camcorder
-NEW_REPO	github	AC	age=8.5h	rel=-	idiXta22/corsa-f-gs-maxtonized-ac	Opel Corsa F GS facelift with Maxton Design kit for Assetto Corsa. Drive modes, working touchscreen, 8-speed automatic. 	https://github.com/idiXta22/corsa-f-gs-maxtonized-ac
-NEW_REPO	github	AC	age=22.0h	rel=-	M365-DenzilFernandes/MyDragyPro-EVO	Free Roam companion for Assetto Corsa EVO: an in-game phone with a live map, navigation, drivers, chat, and a Dragy time	https://github.com/M365-DenzilFernandes/MyDragyPro-EVO
-NEW_REPO	github	AC	age=14.2h	rel=-	0xKev/corner-lab	Corner practice app and track for Assetto Corsa. Pick a corner, drive it, and get a time and one thing to fix, then go a	https://github.com/0xKev/corner-lab
-INFO	gh-search/AC	total=17	reported=15
+NEW_REPO	github	AC	age=0.4h	rel=v0.1-beta	aby312/nz-tracks-assetto-corsa	Scenic Drive (Auckland) and Hampton Downs for Assetto Corsa and Assetto Corsa EVO. Free, beta.	https://github.com/aby312/nz-tracks-assetto-corsa
+NEW_REPO	github	AC	age=0.6h	rel=v0.1.0	AffanPerwezKhan/assetto-to-gt4-converter		https://github.com/AffanPerwezKhan/assetto-to-gt4-converter
+NEW_REPO	github	AC	age=17.1h	rel=v2.1	Buon-Omba/CiociariaTracks-Tracciolino	Ciociaria Tracks: Tracciolino, pista per Assetto Corsa	https://github.com/Buon-Omba/CiociariaTracks-Tracciolino
+NEW_REPO	github	AC	age=17.3h	rel=v0.17.1	Daniel31507/APEX-Drive	Launcher für Assetto Corsa mit Live-Coach	https://github.com/Daniel31507/APEX-Drive
+NEW_REPO	github	AC	age=17.5h	rel=v3.0	Buon-Omba/CiociariaTracks-AlleSorgenti	Ciociaria Tracks: Alle sorgenti, pista per Assetto Corsa	https://github.com/Buon-Omba/CiociariaTracks-AlleSorgenti
+NEW_REPO	github	AC	age=18.7h	rel=-	nilszumstein/gridmentor	Free, local driving coach for Assetto Corsa Competizione (beta)	https://github.com/nilszumstein/gridmentor
+NEW_REPO	github	AC	age=18.9h	rel=v1.9	JillSelten/race-engineer	AI race engineer for F1 24, F1 25 and Assetto Corsa	https://github.com/JillSelten/race-engineer
+NEW_REPO	github	AC	age=15.8h	rel=v1.0-hd	fjhuerta-67/apex-earth	Real-world road racing simulator (UE 5.5 + Assetto Corsa HD track exporter)	https://github.com/fjhuerta-67/apex-earth
+NEW_REPO	github	AC	age=22.3h	rel=v1.0.1	KnedlOF/ACR_RecceMod	Recce mode for Assetto Corsa Rally: drive a stage, talk to codriver and make your own pacenotes	https://github.com/KnedlOF/ACR_RecceMod
+NEW_REPO	github	AC	age=18.5h	rel=v1.0.0	LeSireDeGrave/CM-ACR	Content Manager for Assetto Corsa Rally — Manage, install and organize custom stages, liveries and car setups. Developed	https://github.com/LeSireDeGrave/CM-ACR
+INFO	gh-search/AC	total=14	reported=10
 INFO	gh-search/rF2	total=0	reported=0
 INFO	gh-search/rF2	total=0	reported=0
-INFO	gh-search/rF2	total=0	reported=0
-NEW_REPO	github	LMU	age=14.4h	rel=-	fclesio/simtap	Records Le Mans Ultimate and Automobilista 2 on the PC where you race, and sends the raw data to a receiver on your netw	https://github.com/fclesio/simtap
+INFO	gh-search/rF2	total=1	reported=0
+NEW_REPO	github	LMU	age=11.7h	rel=-	Wilan1411/raceonline-engineer	A free race engineer for Le Mans Ultimate, by RaceOnline.nl. Talk to it while you drive. Beta, English and Dutch.	https://github.com/Wilan1411/raceonline-engineer
 INFO	gh-search/LMU	total=1	reported=1
-NEW_REPO	github	LMU	age=24.7h	rel=-	jeffewertz/JE-Spotter	Spotter with HUD for LMU	https://github.com/jeffewertz/JE-Spotter
-INFO	gh-search/LMU	total=3	reported=1
+NEW_REPO	github	LMU	age=0.0h	rel=-	TrBo281/LMU_Laptimer_Neu	Neustart des LMU Laptimer: Bridge (Python/FastAPI) mit Web-Dashboard und Android-App (Kotlin/Compose) im gofast.gg-Desig	https://github.com/TrBo281/LMU_Laptimer_Neu
+INFO	gh-search/LMU	total=2	reported=1
 INFO	gitlab/AC	total=20	reported=0
 INFO	gitlab/rF2	total=20	reported=0
 INFO	gitlab/LMU	total=20	reported=0
