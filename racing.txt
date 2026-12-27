@@ -1,26 +1,28 @@
-=== 2026-12-26T13:46:44+03:00 ===
+=== 2026-12-27T13:54:38+03:00 ===
 INFO	github/ac-to-rf2	total=2	new=0
-INFO	youtube/NatterNet	total=15	new=0
+YT_VIDEO	NatterNet	age=8.8h	Michael Angelo Batio thinks BUCKETHEAD is..😲 #buckethead #guitar #music #facts #gunsnroses #gnr	https://www.youtube.com/shorts/a8ZY9WUUZuk
+INFO	youtube/NatterNet	total=15	new=1
 FAILED	atom/snake-d-ha
 INFO	pubg/news	total=10	matching=2	new=0
-NEW_REPO	github	AC	age=0.4h	rel=v0.1-beta	aby312/nz-tracks-assetto-corsa	Scenic Drive (Auckland) and Hampton Downs for Assetto Corsa and Assetto Corsa EVO. Free, beta.	https://github.com/aby312/nz-tracks-assetto-corsa
-NEW_REPO	github	AC	age=0.6h	rel=v0.1.0	AffanPerwezKhan/assetto-to-gt4-converter		https://github.com/AffanPerwezKhan/assetto-to-gt4-converter
-NEW_REPO	github	AC	age=17.1h	rel=v2.1	Buon-Omba/CiociariaTracks-Tracciolino	Ciociaria Tracks: Tracciolino, pista per Assetto Corsa	https://github.com/Buon-Omba/CiociariaTracks-Tracciolino
-NEW_REPO	github	AC	age=17.3h	rel=v0.17.1	Daniel31507/APEX-Drive	Launcher für Assetto Corsa mit Live-Coach	https://github.com/Daniel31507/APEX-Drive
-NEW_REPO	github	AC	age=17.5h	rel=v3.0	Buon-Omba/CiociariaTracks-AlleSorgenti	Ciociaria Tracks: Alle sorgenti, pista per Assetto Corsa	https://github.com/Buon-Omba/CiociariaTracks-AlleSorgenti
-NEW_REPO	github	AC	age=18.7h	rel=-	nilszumstein/gridmentor	Free, local driving coach for Assetto Corsa Competizione (beta)	https://github.com/nilszumstein/gridmentor
-NEW_REPO	github	AC	age=18.9h	rel=v1.9	JillSelten/race-engineer	AI race engineer for F1 24, F1 25 and Assetto Corsa	https://github.com/JillSelten/race-engineer
-NEW_REPO	github	AC	age=15.8h	rel=v1.0-hd	fjhuerta-67/apex-earth	Real-world road racing simulator (UE 5.5 + Assetto Corsa HD track exporter)	https://github.com/fjhuerta-67/apex-earth
-NEW_REPO	github	AC	age=22.3h	rel=v1.0.1	KnedlOF/ACR_RecceMod	Recce mode for Assetto Corsa Rally: drive a stage, talk to codriver and make your own pacenotes	https://github.com/KnedlOF/ACR_RecceMod
-NEW_REPO	github	AC	age=18.5h	rel=v1.0.0	LeSireDeGrave/CM-ACR	Content Manager for Assetto Corsa Rally — Manage, install and organize custom stages, liveries and car setups. Developed	https://github.com/LeSireDeGrave/CM-ACR
-INFO	gh-search/AC	total=14	reported=10
+NEW_REPO	github	AC	age=14.0h	rel=-	vukperpetualceo/assetto-spazio		https://github.com/vukperpetualceo/assetto-spazio
+NEW_REPO	github	AC	age=16.5h	rel=v0.9.1-beta	Uh2pin/Shenkursk-Assetto-Corsa	Шенкурск • Assetto Corsa 2014 | Free roam, M8 and CSP Traffic | Public beta by Kurt	https://github.com/Uh2pin/Shenkursk-Assetto-Corsa
+NEW_REPO	github	AC	age=17.8h	rel=-	nauzete/scripts-ac1	Scripts de Assetto Corsa Lua para servidor	https://github.com/nauzete/scripts-ac1
+NEW_REPO	github	AC	age=5.4h	rel=v1.0.0	bittermelon90/honjo-rebuilt	本庄サーキットの非公式コース（Assetto Corsa） / Unofficial Honjo Circuit track (Saitama, Japan) for Assetto Corsa	https://github.com/bittermelon90/honjo-rebuilt
+NEW_REPO	github	AC	age=23.7h	rel=v1.4.0	dreamourne/AGA-Plus-EVO	Gamepad steering assistance for Assetto Corsa EVO with drift angle hold, per-car calibration and live telemetry. Windows	https://github.com/dreamourne/AGA-Plus-EVO
+NEW_REPO	github	AC	age=21.3h	rel=ridala-v1.0	SanderMoks/SanderMoks.github.io	Free Estonian rally stages for Assetto Corsa Rally / Tasuta Eesti rallikatsed	https://github.com/SanderMoks/SanderMoks.github.io
+NEW_REPO	github	AC	age=12.3h	rel=v1.0.0	apoS1ken/evoshift-tcu	Smart ZF/PDK-style automatic transmission (TCU) companion app for Assetto Corsa EVO	https://github.com/apoS1ken/evoshift-tcu
+NEW_REPO	github	AC	age=13.4h	rel=-	alfonfs/MakeWorldRace-Downloads	Official downloads for MakeWorldRace Studio and MWR Liveries: installers and texture packs for Assetto Corsa.	https://github.com/alfonfs/MakeWorldRace-Downloads
+NEW_REPO	github	AC	age=10.0h	rel=tirol	mathiask369/acmaps	Echte Alpenstraßen für Assetto Corsa: 383 km Freeroam in Vorarlberg und Tirol (4 Maps), gebaut aus Laserscan-Daten mit C	https://github.com/mathiask369/acmaps
+NEW_REPO	github	AC	age=21.1h	rel=v1.1	rasaloba/moza-r3-copilot	Copiloto Android no oficial para Moza R3 en Xbox: ajustes por Bluetooth, perfiles por coche de Assetto Corsa y Competizi	https://github.com/rasaloba/moza-r3-copilot
+NEW_REPO	github	AC	age=19.2h	rel=-	1CUK/ApexForge	Design custom Assetto Corsa race tracks right in your browser—no 3D software needed. Trace layouts from photos, paint sa	https://github.com/1CUK/ApexForge
+NEW_REPO	github	AC	age=17.8h	rel=-	MateusDni/BotSync	BotSync sincroniza corridas offline do Assetto Corsa entre amigos: o host roda a IA com física real e os clientes dirige	https://github.com/MateusDni/BotSync
+INFO	gh-search/AC	total=14	reported=12
 INFO	gh-search/rF2	total=0	reported=0
 INFO	gh-search/rF2	total=0	reported=0
 INFO	gh-search/rF2	total=1	reported=0
-NEW_REPO	github	LMU	age=11.7h	rel=-	Wilan1411/raceonline-engineer	A free race engineer for Le Mans Ultimate, by RaceOnline.nl. Talk to it while you drive. Beta, English and Dutch.	https://github.com/Wilan1411/raceonline-engineer
+NEW_REPO	github	LMU	age=17.3h	rel=-	Hyydro/lmu-hdr-showcase	Le Mans Ultimate offline native HDR proof-of-concept comparison slider (SDR vs HDR)	https://github.com/Hyydro/lmu-hdr-showcase
 INFO	gh-search/LMU	total=1	reported=1
-NEW_REPO	github	LMU	age=0.0h	rel=-	TrBo281/LMU_Laptimer_Neu	Neustart des LMU Laptimer: Bridge (Python/FastAPI) mit Web-Dashboard und Android-App (Kotlin/Compose) im gofast.gg-Desig	https://github.com/TrBo281/LMU_Laptimer_Neu
-INFO	gh-search/LMU	total=2	reported=1
+INFO	gh-search/LMU	total=8	reported=0
 INFO	gitlab/AC	total=20	reported=0
 INFO	gitlab/rF2	total=20	reported=0
 INFO	gitlab/LMU	total=20	reported=0

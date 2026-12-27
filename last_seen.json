@@ -11,6 +11,7 @@
   "youtube": {
     "NatterNet": {
       "seen_ids": [
+        "a8ZY9WUUZuk",
         "JPKy5INrXP8",
         "43vIj9lKIHw",
         "MO4Q5vQOEkc",
@@ -24,10 +25,9 @@
         "IG3SDMXH8UM",
         "UeJLFdWO0js",
         "y_JmqiW9_Xo",
-        "EkHfgRUzaVU",
-        "DVZx76eblMQ"
+        "EkHfgRUzaVU"
       ],
-      "newest_published": "2026-12-24T01:39:41+00:00"
+      "newest_published": "2026-12-27T02:05:28+00:00"
     }
   },
   "atom": {
@@ -59,6 +59,25 @@
   },
   "new_repos": {
     "seen": [
+      "github:vukperpetualceo/assetto-spazio",
+      "github:uh2pin/shenkursk-assetto-corsa",
+      "github:nauzete/scripts-ac1",
+      "github:bittermelon90/honjo-rebuilt",
+      "github:dreamourne/aga-plus-evo",
+      "github:sandermoks/sandermoks.github.io",
+      "github:apos1ken/evoshift-tcu",
+      "github:alfonfs/makeworldrace-downloads",
+      "github:mathiask369/acmaps",
+      "github:rasaloba/moza-r3-copilot",
+      "github:1cuk/apexforge",
+      "github:mateusdni/botsync",
+      "github:hyydro/lmu-hdr-showcase",
+      "github:furiousgb/lmumoche",
+      "github:djpek/lmu-chat",
+      "github:jizon85-ui/lmu-voice-chat",
+      "github:djpek/lmu-heart-rate",
+      "github:xiqun42/aki-statistical-analysis",
+      "github:xiqun42/extreme-value-theory",
       "github:aby312/nz-tracks-assetto-corsa",
       "github:affanperwezkhan/assetto-to-gt4-converter",
       "github:buon-omba/ciociariatracks-tracciolino",
@@ -539,30 +558,11 @@
       "github:mrhasannn/lmu-overlay",
       "github:kasdorp/simpleinputs-data",
       "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89611878",
-      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89605057",
-      "gitlab:jlsanfelix/crew-chief-v-4-llm",
-      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89596607",
-      "github:borrr1s/stintapp",
-      "github:owlworksinnovations/ac-verstappen",
-      "github:kashcotton/mapanywhere",
-      "github:jhon-avila135/f1-telemetry-academy",
-      "github:pertinate/lmux",
-      "github:rebelate/assetto-tuner",
-      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89586684",
-      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89578534",
-      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89573491",
-      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89564254",
-      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89551149",
-      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89537318",
-      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89519445",
-      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89510790",
-      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89497691",
-      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89483200",
-      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89473946"
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89605057"
     ]
   },
-  "checked_at": "2026-12-26 10:53",
-  "last_check_epoch": 1798282004.4150863,
+  "checked_at": "2026-12-27 11:01",
+  "last_check_epoch": 1798368878.484299,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
