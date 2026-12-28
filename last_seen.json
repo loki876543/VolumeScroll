@@ -11,6 +11,7 @@
   "youtube": {
     "NatterNet": {
       "seen_ids": [
+        "mnSrYHwoCbs",
         "a8ZY9WUUZuk",
         "JPKy5INrXP8",
         "43vIj9lKIHw",
@@ -24,10 +25,9 @@
         "Psvu2LqmJ3c",
         "IG3SDMXH8UM",
         "UeJLFdWO0js",
-        "y_JmqiW9_Xo",
-        "EkHfgRUzaVU"
+        "y_JmqiW9_Xo"
       ],
-      "newest_published": "2026-12-27T02:05:28+00:00"
+      "newest_published": "2026-12-28T01:43:55+00:00"
     }
   },
   "atom": {
@@ -59,6 +59,32 @@
   },
   "new_repos": {
     "seen": [
+      "github:henriquekk60-sys/assetto-corsa-evo",
+      "github:pr-shredder/weeze-assetto-corsa",
+      "github:svtuw/sakura-1-assetto-corsa",
+      "github:0x034e47411/monaco-assetto-corsa-evo",
+      "github:marekjancikorbis/assetto-corsa-head-tracking",
+      "github:michuhash/michuservermanager-showcase",
+      "github:noctiluxm5/meridian-apex",
+      "github:otiuigor/radio-malditos-rachadores-ac",
+      "github:kuoxizhang/whu-campus-ac",
+      "github:jonesyj83/race-flag-rgb",
+      "github:villadav/autopista-del-cafe-digital-twin",
+      "github:ttokodff-commits/irashighway",
+      "github:ttokodff-commits/iranhighway",
+      "github:rf22ff/rf22ffit",
+      "github:hfroment/rf24mesh_tu",
+      "github:hfroment/rf24_pompeterrasse",
+      "github:hfroment/rf24mesh_gateway",
+      "github:hfroment/rf24mesh_tu_oled",
+      "github:penasc0/simoverlays",
+      "github:exortus/lapledger",
+      "github:romariosantos-oficial/skill-engenheira-lmu-ia",
+      "github:ltw33/lemanscontrol",
+      "github:chokoreto365/lmu-trigger-esports",
+      "github:iamgtn/carnet-lmu",
+      "github:aluzar1972/lmu-setups",
+      "github:chokoreto365/lmu-gamepad-toolbox",
       "github:vukperpetualceo/assetto-spazio",
       "github:uh2pin/shenkursk-assetto-corsa",
       "github:nauzete/scripts-ac1",
@@ -532,37 +558,11 @@
       "github:djadania/auto-ac-exporter",
       "github:deniz699601/dnzfx-installer",
       "github:lakshya123-cyber/racing-telemetry-overlay",
-      "github:rf2-tuki/openmeteoweatherplugin",
-      "github:lilybankai/lmuffb",
-      "github:packetcarter1759/assetto-corsa-pc-trainer-x64",
-      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89647637",
-      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89639014",
-      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89628564",
-      "github:sawrebase33/assetto-corsa-evo-cheat-trainer",
-      "github:siordache94/assetto-corsa-racing-suite",
-      "github:zerogrip/pigeon-cam",
-      "github:krisztianbandi/ac-go",
-      "github:rssnab0/ac-physics-swap-by-rs_snab",
-      "github:zepansrpl-creator/fr-racing-rules",
-      "github:izzeddinebenaissa/ace_vr_kit",
-      "github:zzzzz2007-lmh/real-time-force-feedback-mechatronic-control-system-for-a-racing-simulator",
-      "github:romariodevs/lmu-gatilhos",
-      "github:lhunt92303294/lmu-active-reset",
-      "github:szurofkamarcii/lmu-coach-releases",
-      "github:lman310/mathematics-lecture-notes",
-      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89619948",
-      "github:brodiewicks/assettool",
-      "github:ilyvbrdn/cops-and-robbers",
-      "github:i85nnn-png/nova-drift-server",
-      "github:mkozjak/acr-playstation-prompts",
-      "github:mrhasannn/lmu-overlay",
-      "github:kasdorp/simpleinputs-data",
-      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89611878",
-      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89605057"
+      "github:rf2-tuki/openmeteoweatherplugin"
     ]
   },
-  "checked_at": "2026-12-27 11:01",
-  "last_check_epoch": 1798368878.484299,
+  "checked_at": "2026-12-28 12:51",
+  "last_check_epoch": 1798461879.400476,
   "subs": {
     "rfactor2": {
       "seen_ids": [],

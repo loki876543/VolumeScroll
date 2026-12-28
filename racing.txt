@@ -1,28 +1,34 @@
-=== 2026-12-27T13:54:38+03:00 ===
+=== 2026-12-28T15:44:39+03:00 ===
 INFO	github/ac-to-rf2	total=2	new=0
-YT_VIDEO	NatterNet	age=8.8h	Michael Angelo Batio thinks BUCKETHEAD is..😲 #buckethead #guitar #music #facts #gunsnroses #gnr	https://www.youtube.com/shorts/a8ZY9WUUZuk
+YT_VIDEO	NatterNet	age=11.0h	Buckethead - There Was A Time (GUITAR SOLO Isolated)	https://www.youtube.com/watch
 INFO	youtube/NatterNet	total=15	new=1
 FAILED	atom/snake-d-ha
 INFO	pubg/news	total=10	matching=2	new=0
-NEW_REPO	github	AC	age=14.0h	rel=-	vukperpetualceo/assetto-spazio		https://github.com/vukperpetualceo/assetto-spazio
-NEW_REPO	github	AC	age=16.5h	rel=v0.9.1-beta	Uh2pin/Shenkursk-Assetto-Corsa	Шенкурск • Assetto Corsa 2014 | Free roam, M8 and CSP Traffic | Public beta by Kurt	https://github.com/Uh2pin/Shenkursk-Assetto-Corsa
-NEW_REPO	github	AC	age=17.8h	rel=-	nauzete/scripts-ac1	Scripts de Assetto Corsa Lua para servidor	https://github.com/nauzete/scripts-ac1
-NEW_REPO	github	AC	age=5.4h	rel=v1.0.0	bittermelon90/honjo-rebuilt	本庄サーキットの非公式コース（Assetto Corsa） / Unofficial Honjo Circuit track (Saitama, Japan) for Assetto Corsa	https://github.com/bittermelon90/honjo-rebuilt
-NEW_REPO	github	AC	age=23.7h	rel=v1.4.0	dreamourne/AGA-Plus-EVO	Gamepad steering assistance for Assetto Corsa EVO with drift angle hold, per-car calibration and live telemetry. Windows	https://github.com/dreamourne/AGA-Plus-EVO
-NEW_REPO	github	AC	age=21.3h	rel=ridala-v1.0	SanderMoks/SanderMoks.github.io	Free Estonian rally stages for Assetto Corsa Rally / Tasuta Eesti rallikatsed	https://github.com/SanderMoks/SanderMoks.github.io
-NEW_REPO	github	AC	age=12.3h	rel=v1.0.0	apoS1ken/evoshift-tcu	Smart ZF/PDK-style automatic transmission (TCU) companion app for Assetto Corsa EVO	https://github.com/apoS1ken/evoshift-tcu
-NEW_REPO	github	AC	age=13.4h	rel=-	alfonfs/MakeWorldRace-Downloads	Official downloads for MakeWorldRace Studio and MWR Liveries: installers and texture packs for Assetto Corsa.	https://github.com/alfonfs/MakeWorldRace-Downloads
-NEW_REPO	github	AC	age=10.0h	rel=tirol	mathiask369/acmaps	Echte Alpenstraßen für Assetto Corsa: 383 km Freeroam in Vorarlberg und Tirol (4 Maps), gebaut aus Laserscan-Daten mit C	https://github.com/mathiask369/acmaps
-NEW_REPO	github	AC	age=21.1h	rel=v1.1	rasaloba/moza-r3-copilot	Copiloto Android no oficial para Moza R3 en Xbox: ajustes por Bluetooth, perfiles por coche de Assetto Corsa y Competizi	https://github.com/rasaloba/moza-r3-copilot
-NEW_REPO	github	AC	age=19.2h	rel=-	1CUK/ApexForge	Design custom Assetto Corsa race tracks right in your browser—no 3D software needed. Trace layouts from photos, paint sa	https://github.com/1CUK/ApexForge
-NEW_REPO	github	AC	age=17.8h	rel=-	MateusDni/BotSync	BotSync sincroniza corridas offline do Assetto Corsa entre amigos: o host roda a IA com física real e os clientes dirige	https://github.com/MateusDni/BotSync
-INFO	gh-search/AC	total=14	reported=12
-INFO	gh-search/rF2	total=0	reported=0
-INFO	gh-search/rF2	total=0	reported=0
+NEW_REPO	github	AC	age=17.4h	rel=-	PR-Shredder/weeze-assetto-corsa		https://github.com/PR-Shredder/weeze-assetto-corsa
+NEW_REPO	github	AC	age=10.4h	rel=V1.0	svtuw/Sakura-1-Assetto-Corsa	A drivable model of Sakura 1 for the racing simulator Assetto Corsa.	https://github.com/svtuw/Sakura-1-Assetto-Corsa
+NEW_REPO	github	AC	age=17.8h	rel=v7.4	0x034e47411/Monaco-Assetto-Corsa-EVO	Monaco track for Assetto Corsa EVO.	https://github.com/0x034e47411/Monaco-Assetto-Corsa-EVO
+NEW_REPO	github	AC	age=14.9h	rel=v1.0.0	marekjancikorbis/assetto-corsa-head-tracking		https://github.com/marekjancikorbis/assetto-corsa-head-tracking
+NEW_REPO	github	AC	age=15.5h	rel=-	Michuhash/MichuServerManager-Showcase	Desktop application for managing Assetto Corsa servers — project showcase.	https://github.com/Michuhash/MichuServerManager-Showcase
+NEW_REPO	github	AC	age=12.6h	rel=-	NoctiluxM5/MERIDIAN-APEX	A racing dashboard for Assetto Corsa. Live telemetry, animated pit stops and post-race analysis across desktop, mobile a	https://github.com/NoctiluxM5/MERIDIAN-APEX
+NEW_REPO	github	AC	age=3.8h	rel=v1.0.0	otiuigor/radio-malditos-rachadores-ac	Radio Malditos Rachadores AC - Top 10 FMs das 27 capitais + Radio MR ao vivo com motor binaural MIT KEMAR FMOD e EQ 5 ba	https://github.com/otiuigor/radio-malditos-rachadores-ac
+NEW_REPO	github	AC	age=5.4h	rel=v0.6.1	kuoxizhang/WHU-Campus-AC	武汉大学开放校园｜初代 Assetto Corsa 非官方地图模组。请在 Releases 下载 WHU_Campus 安装包并查看安装说明。	https://github.com/kuoxizhang/WHU-Campus-AC
+NEW_REPO	github	AC	age=6.9h	rel=v0.1.0	Jonesyj83/race-flag-rgb	SimHub plugin that turns your PC case RGB into a flag marshal. Live green, yellow, blue, black, red and chequered flags 	https://github.com/Jonesyj83/race-flag-rgb
+NEW_REPO	github	AC	age=12.6h	rel=v0.5.0	VilladaV/autopista-del-cafe-digital-twin	Digital twin (1:1) of Colombia's Autopista del Café (Peaje Las Pavas ↔ Estación Uribe, ~15.6 km mountain highway) built 	https://github.com/VilladaV/autopista-del-cafe-digital-twin
+NEW_REPO	github	AC	age=22.7h	rel=-	ttokodff-commits/IrasHighway	Create a realistic 3D Android car simulator inspired by Assetto Corsa. Start on an Iranian highway inside a Peugeot Pars	https://github.com/ttokodff-commits/IrasHighway
+NEW_REPO	github	AC	age=24.2h	rel=-	ttokodff-commits/IranHighway	Create a realistic 3D Android car simulator inspired by Assetto Corsa. Start on an Iranian highway inside a Peugeot Pars	https://github.com/ttokodff-commits/IranHighway
+INFO	gh-search/AC	total=15	reported=12
 INFO	gh-search/rF2	total=1	reported=0
-NEW_REPO	github	LMU	age=17.3h	rel=-	Hyydro/lmu-hdr-showcase	Le Mans Ultimate offline native HDR proof-of-concept comparison slider (SDR vs HDR)	https://github.com/Hyydro/lmu-hdr-showcase
-INFO	gh-search/LMU	total=1	reported=1
-INFO	gh-search/LMU	total=8	reported=0
+INFO	gh-search/rF2	total=1	reported=0
+INFO	gh-search/rF2	total=5	reported=0
+NEW_REPO	github	LMU	age=11.8h	rel=-	Penasc0/SimOverlays	Telemetry and overlays for Le Mans Ultimate and iRacing	https://github.com/Penasc0/SimOverlays
+NEW_REPO	github	LMU	age=9.9h	rel=-	exortus/Lapledger	Lap time tracker for Le Mans Ultimate (LMU), with an Excel spreadsheet	https://github.com/exortus/Lapledger
+NEW_REPO	github	LMU	age=0.8h	rel=-	RomarioSantos-Oficial/skill-engenheira-lmu-ia	Skill de engenheira de corrida e telemetria do Le Mans Ultimate para IAs.	https://github.com/RomarioSantos-Oficial/skill-engenheira-lmu-ia
+NEW_REPO	github	LMU	age=18.8h	rel=-	LTW33/LeMansControl	Le Mans Control — настройка руля ARDOR GAMING Le Mans, FFB и педалей для AC, ACC и Le Mans Ultimate. Windows x64.	https://github.com/LTW33/LeMansControl
+NEW_REPO	github	LMU	age=21.0h	rel=-	chokoreto365/LMU-Trigger-Esports	LMU 扳机震动电竞版 | Brake and throttle trigger feedback for Le Mans Ultimate · Windows x64 · 中文 / English	https://github.com/chokoreto365/LMU-Trigger-Esports
+INFO	gh-search/LMU	total=5	reported=5
+NEW_REPO	github	LMU	age=15.0h	rel=-	Aluzar1972/LMU-Setups		https://github.com/Aluzar1972/LMU-Setups
+NEW_REPO	github	LMU	age=10.1h	rel=-	chokoreto365/LMU-Gamepad-Toolbox	LMU 手柄工具箱：转向修正、扳机震动、车顶视角、扳机无死区四合一（非官方社区工具，仅发布成品不提供源码）	https://github.com/chokoreto365/LMU-Gamepad-Toolbox
+INFO	gh-search/LMU	total=8	reported=2
 INFO	gitlab/AC	total=20	reported=0
 INFO	gitlab/rF2	total=20	reported=0
 INFO	gitlab/LMU	total=20	reported=0
