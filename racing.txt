@@ -1,40 +1,29 @@
-=== 2026-12-29T14:56:09+03:00 ===
+=== 2026-12-30T14:29:14+03:00 ===
 INFO	github/ac-to-rf2	total=2	new=0
-YT_VIDEO	NatterNet	age=11.5h	Buckethead - Pikes 938 to 940 (2026)	https://www.youtube.com/watch
+YT_VIDEO	NatterNet	age=8.8h	Buckethead - Pikes 941 to 960 (2026)	https://www.youtube.com/watch
 INFO	youtube/NatterNet	total=15	new=1
 FAILED	atom/snake-d-ha
-INFO	pubg/news	total=10	matching=2	new=0
-NEW_REPO	github	AC	age=12.9h	rel=-	lerngaertenforchheim/LinkeSpur	Assetto Corsa Launcher	https://github.com/lerngaertenforchheim/LinkeSpur
-NEW_REPO	github	AC	age=5.8h	rel=-	sketchsavvvy/mvs-assettoserver		https://github.com/sketchsavvvy/mvs-assettoserver
-NEW_REPO	github	AC	age=16.3h	rel=-	GTmax000/AventadorGADMotorsMod	Assetto Corsa Sound Mod	https://github.com/GTmax000/AventadorGADMotorsMod
-NEW_REPO	github	AC	age=10.8h	rel=-	d2er29/Assetto-Corsa-Files		https://github.com/d2er29/Assetto-Corsa-Files
-NEW_REPO	github	AC	age=19.6h	rel=-	Inigoosh/Assetto-Corsa-Content-Manager-for-Emulators-		https://github.com/Inigoosh/Assetto-Corsa-Content-Manager-for-Emulators-
-NEW_REPO	github	AC	age=18.2h	rel=-	ABONASIR9/assetto-corsa-ksa-streets-king-fahad-road	A realistic free-roam map mod of King Fahd Road in Riyadh, Saudi Arabia for Assetto Corsa, built with AI traffic support	https://github.com/ABONASIR9/assetto-corsa-ksa-streets-king-fahad-road
-NEW_REPO	github	AC	age=0.8h	rel=-	WalkerMH/Assetto-Corsa-Rally---Pacenotes-by-Maciej-Handwerker	Custom pacenotes for Assetto Corsa Rally by real co-driver Maciej Handwerker	https://github.com/WalkerMH/Assetto-Corsa-Rally---Pacenotes-by-Maciej-Handwerker
-NEW_REPO	github	AC	age=22.6h	rel=-	AlphaGhostUSMC/Simhub-Dashboards	Free SimHub dashboards for ETS2, ATS, Assetto Corsa, and Assetto Corsa EVO. Open-source community creations, shared for 	https://github.com/AlphaGhostUSMC/Simhub-Dashboards
-NEW_REPO	github	AC	age=22.4h	rel=-	coachvoltas/CoachVoltas	Chefe de equipe no rádio e segunda tela para o Assetto Corsa. / Race engineer on the radio and second screen for Assetto	https://github.com/coachvoltas/CoachVoltas
-NEW_REPO	github	AC	age=21.4h	rel=-	bizen99/acr_mods	Tramos (rutas) para Assetto Corsa Rally creados con ACR Map Generator	https://github.com/bizen99/acr_mods
-NEW_REPO	github	AC	age=11.2h	rel=-	CodingIsHard5/trackbuilder-updates	Finished versions of TrackBuilder, a track builder for Assetto Corsa on Windows	https://github.com/CodingIsHard5/trackbuilder-updates
-NEW_REPO	github	AC	age=17.6h	rel=-	dmitrylaas/ac-installer-v3	A set of Python scripts for quickly installing and configuring Assetto Corsa on Windows	https://github.com/dmitrylaas/ac-installer-v3
-NEW_REPO	github	AC	age=14.6h	rel=-	mikeminneman/touge	Reconstructing Japanese mountain roads from open LiDAR and aerial surveys for Assetto Corsa Rally.	https://github.com/mikeminneman/touge
-NEW_REPO	github	AC	age=21.1h	rel=-	Weeki513/CorsaSense	DualSense adaptive triggers and independent left/right haptics for Assetto Corsa on Apple Silicon Macs running CrossOver	https://github.com/Weeki513/CorsaSense
-NEW_REPO	github	AC	age=5.9h	rel=-	shen-chenyu/ac-rookie-coach	Read-only Assetto Corsa physics guidance, bilingual EN/ZH HUD, local replay and optional AI mentor for Windows.	https://github.com/shen-chenyu/ac-rookie-coach
-NEW_REPO	github	AC	age=14.1h	rel=-	drose030/ntb-blender-addon	Blender add-on for Neighborhood Track Builder: open a track project in Blender, edit it, export it as an Assetto Corsa t	https://github.com/drose030/ntb-blender-addon
-NEW_REPO	github	AC	age=19.1h	rel=-	Dev-vant0/m3rab-corsa-catalog	Curated production catalog feed for M3rab Corsa: creator-published open-licensed Assetto Corsa mods linked from official	https://github.com/Dev-vant0/m3rab-corsa-catalog
-NEW_REPO	github	AC	age=17.9h	rel=-	Morashi/ACR-Boone-Forest-Rally-2026	2026 Boone Forest Rally (McKee, Kentucky, USA) — 6-track / 12-variant Daniel Boone National Forest rally course mod & AC	https://github.com/Morashi/ACR-Boone-Forest-Rally-2026
-NEW_REPO	github	AC	age=27.0h	rel=-	otiuigor/radio-malditos-rachadores-ac1	Rádio Malditos Rachadores AC1 - Top 20 FMs das 27 capitais + Rádio MR ao vivo + Streaming (YouTube/Spotify/Deezer) com m	https://github.com/otiuigor/radio-malditos-rachadores-ac1
-NEW_REPO	github	AC	age=23.0h	rel=-	OleksandrS23/ac-pitwall	Run your private Assetto Corsa server from your phone: live map, races, bots, mods. With a page for your friends to vote	https://github.com/OleksandrS23/ac-pitwall
-NEW_REPO	github	AC	age=2.9h	rel=-	Refilewski/UNI-ReDSF	Turns cars from Assetto Corsa, BeamNG.drive, GTA V mods and Forza Horizon 2 into cars for ReDSF, the fan-made engine for	https://github.com/Refilewski/UNI-ReDSF
-INFO	gh-search/AC	total=26	reported=21
-NEW_REPO	github	rF2	age=16.4h	rel=-	elrondmctom/isi-mods	Mods, SDK and research for ISI engine games: F1 Challenge 99-02, GTR2, rFactor 1 (GPL-3.0)	https://github.com/elrondmctom/isi-mods
-INFO	gh-search/rF2	total=2	reported=1
+INFO	pubg/news	total=10	matching=1	new=0
+NEW_REPO	github	AC	age=21.2h	rel=kit-1	Monomas11/real-roads-assetto-corsa	Give this link to Claude, name a real road, and get a drivable Assetto Corsa track of it.	https://github.com/Monomas11/real-roads-assetto-corsa
+NEW_REPO	github	AC	age=10.8h	rel=v1.0.0	magara08/trackcue-assetto-corsa	Two free HUD apps for the original Assetto Corsa on PC. TrackCue Delta: live delta, predicted lap, sectors and a braking	https://github.com/magara08/trackcue-assetto-corsa
+NEW_REPO	github	AC	age=8.3h	rel=-	aby312/spaghetti-junction	Auckland's Central Motorway Junction as a free roam track for Assetto Corsa and Assetto Corsa EVO	https://github.com/aby312/spaghetti-junction
+NEW_REPO	github	AC	age=3.2h	rel=-	michaelamar1991/SimDeck-Neon	SimHub tablet button box for Assetto Corsa, Assetto Corsa EVO and Automobilista 2 with auto-switching landscape and port	https://github.com/michaelamar1991/SimDeck-Neon
+NEW_REPO	github	AC	age=14.4h	rel=v0.1.3-beta	apex-scout/asus-ac-mod	ASUS, a Mini JCW R56 track car for Assetto Corsa (beta)	https://github.com/apex-scout/asus-ac-mod
+NEW_REPO	github	AC	age=18.7h	rel=v1.4.0	Kwaarckmoon/RingMate	Your Nordschleife Co-Driver for Assetto Corsa EVO. Know every corner. Beat every lap.	https://github.com/Kwaarckmoon/RingMate
+NEW_REPO	github	AC	age=22.6h	rel=-	mob5566/ac-track-studio	AC Track Studio - Local-first 3D Assetto Corsa track creator and dual-mode map editor	https://github.com/mob5566/ac-track-studio
+NEW_REPO	github	AC	age=19.9h	rel=-	ohorehled/trackforge-ac	Real-world map to Assetto Corsa track mod generator (OSM + LiDAR/DEM + Satellite -> KN5 + ZIP)	https://github.com/ohorehled/trackforge-ac
+NEW_REPO	github	AC	age=5.8h	rel=port-orchard-drift-1.0	Tantantheman123/Maps	Free maps we made for games. Assetto Corsa: Port Orchard Drift, day and night. Made with AI.	https://github.com/Tantantheman123/Maps
+NEW_REPO	github	AC	age=19.4h	rel=v0.1.0	ohorehled/TarmacStudio	TarmacStudio — Real-world map to Assetto Corsa desktop track workstation (OSM + LiDAR/DEM + Satellite -> KN5 + 1-Click A	https://github.com/ohorehled/TarmacStudio
+NEW_REPO	github	AC	age=7.8h	rel=-	NicolaForza/SimTelemetry-Toolkit	Record speed, throttle and brake from Assetto Corsa. Export CSV files and draw SVG charts with Python. Includes a synthe	https://github.com/NicolaForza/SimTelemetry-Toolkit
+NEW_REPO	github	AC	age=26.4h	rel=-	VincentChevalier44/WHK_AILineStudio	WHK AI LineStudio: offline AI line studio for Assetto Corsa (CSP) with guided diagnostics, 2D and 3D editing, pit boxes,	https://github.com/VincentChevalier44/WHK_AILineStudio
+NEW_REPO	github	AC	age=16.5h	rel=-	CharlesRagnvindr/DDS-compression-code	This code works using some python plugin to resize the .dds file, i use this for Assetto Corsa but technically you can a	https://github.com/CharlesRagnvindr/DDS-compression-code
+NEW_REPO	github	AC	age=13.2h	rel=-	Tantantheman123/AC-Server-Host	Host an Assetto Corsa server for friends in one click. Free Windows app with proximity voice chat, mod sharing, a mod ma	https://github.com/Tantantheman123/AC-Server-Host
+INFO	gh-search/AC	total=23	reported=14
 INFO	gh-search/rF2	total=1	reported=0
 INFO	gh-search/rF2	total=1	reported=0
-NEW_REPO	github	LMU	age=6.0h	rel=-	crysvega/RacePadWeb	Touchscreen sim-racing button box, live iRacing Black Box & Le Mans Ultimate WEC MFD web app	https://github.com/crysvega/RacePadWeb
-NEW_REPO	github	LMU	age=17.1h	rel=-	fundly147/J3M-StrobeLight	SimHub plugin for Le Mans Ultimate with customizable headlight patterns, a live preview, wheel controls and a built-in u	https://github.com/fundly147/J3M-StrobeLight
-INFO	gh-search/LMU	total=5	reported=2
-NEW_REPO	github	LMU	age=6.7h	rel=-	Everest777/lmu-setups		https://github.com/Everest777/lmu-setups
-INFO	gh-search/LMU	total=10	reported=1
+INFO	gh-search/rF2	total=0	reported=0
+INFO	gh-search/LMU	total=1	reported=0
+INFO	gh-search/LMU	total=5	reported=0
 INFO	gitlab/AC	total=20	reported=0
 INFO	gitlab/rF2	total=20	reported=0
 INFO	gitlab/LMU	total=20	reported=0

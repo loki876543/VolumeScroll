@@ -11,6 +11,7 @@
   "youtube": {
     "NatterNet": {
       "seen_ids": [
+        "4idgkR8xv7c",
         "7Hy_rwPs0Dk",
         "mnSrYHwoCbs",
         "a8ZY9WUUZuk",
@@ -24,10 +25,9 @@
         "v98_hnI2Ja0",
         "nXmvL3UTK54",
         "Psvu2LqmJ3c",
-        "IG3SDMXH8UM",
-        "UeJLFdWO0js"
+        "IG3SDMXH8UM"
       ],
-      "newest_published": "2026-12-29T00:24:59+00:00"
+      "newest_published": "2026-12-30T02:40:42+00:00"
     }
   },
   "atom": {
@@ -59,6 +59,25 @@
   },
   "new_repos": {
     "seen": [
+      "github:monomas11/real-roads-assetto-corsa",
+      "github:magara08/trackcue-assetto-corsa",
+      "github:vector-gaming-2027/vector-assetto-corsa-2027",
+      "github:neon-gaming-2027/neon-assetto-corsa-2027",
+      "github:aby312/spaghetti-junction",
+      "github:michaelamar1991/simdeck-neon",
+      "github:apex-scout/asus-ac-mod",
+      "github:kwaarckmoon/ringmate",
+      "github:mob5566/ac-track-studio",
+      "github:ohorehled/trackforge-ac",
+      "github:tantantheman123/maps",
+      "github:ohorehled/tarmacstudio",
+      "github:nicolaforza/simtelemetry-toolkit",
+      "github:vincentchevalier44/whk_ailinestudio",
+      "github:charlesragnvindr/dds-compression-code",
+      "github:tantantheman123/ac-server-host",
+      "github:connerdouglass/lmux",
+      "github:sobregm/lmujw",
+      "github:ngc13009/lmusic",
       "github:lerngaertenforchheim/linkespur",
       "github:sketchsavvvy/mvs-assettoserver",
       "github:gtmax000/aventadorgadmotorsmod",
@@ -539,30 +558,11 @@
       "github:skracing2727/skrhudplayer",
       "github:euclidespilon-neto/g2-rf27",
       "github:pedrin0405/g2-des-sistemas-rf27",
-      "github:candymanhype/candyracing-releases",
-      "github:overhaulk/apextrace",
-      "github:julianmackrel/ai-race-engineer",
-      "github:atypik972/lmu-wheel-switcher",
-      "github:rishavghosh605/masters-course-notes",
-      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89805628",
-      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89797677",
-      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89785584",
-      "github:faeldukewyn/lua-data-assetto-rpocket-corsa",
-      "github:miccosp/tracklimits-releases",
-      "github:jheansel-gif/monaco-rl",
-      "github:silxyst/lmdh-hud",
-      "github:rhythmerc/open-ac",
-      "github:mishan/lapseer",
-      "github:988strelizia/rfactor",
-      "github:felipepilotoo/pilotapp",
-      "github:neke1031/lmu-garage",
-      "github:s1mpdown/lmu-scheduler",
-      "github:avix3d/avix",
-      "github:kareltlach/bestlaps-collector"
+      "github:candymanhype/candyracing-releases"
     ]
   },
-  "checked_at": "2026-12-29 12:03",
-  "last_check_epoch": 1798545369.5519524,
+  "checked_at": "2026-12-30 11:36",
+  "last_check_epoch": 1798630154.0465384,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
@@ -583,6 +583,7 @@
   },
   "pubg": {
     "seen_ids": [
+      "2026.12.30|PUBG: BATTLEGROUNDS Weekly Bans Notice (12/21~12/27)",
       "2026.12.23|PUBG: BATTLEGROUNDS Weekly Bans Notice (12/14~12/20)",
       "2026.12.22|PUBG UNITED 2026 Winner Prediction Event",
       "2026.12.16|PUBG: BATTLEGROUNDS Weekly Bans Notice (12/07~12/13)",
@@ -591,8 +592,7 @@
       "2026.12.09|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/30~12/06)",
       "2026.12.04|Notice on Rewards for the November Collaboration and Additional Drops",
       "2026.12.02|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/23~11/29)",
-      "2026.12.01|Map Service Report - Update 44.2",
-      "2026.12.01|December Store Update 2026"
+      "2026.12.01|Map Service Report - Update 44.2"
     ]
   }
 }
