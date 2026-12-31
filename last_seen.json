@@ -11,6 +11,7 @@
   "youtube": {
     "NatterNet": {
       "seen_ids": [
+        "Fn9Smi_QT6E",
         "4idgkR8xv7c",
         "7Hy_rwPs0Dk",
         "mnSrYHwoCbs",
@@ -24,10 +25,9 @@
         "0IPIla3A9_Q",
         "v98_hnI2Ja0",
         "nXmvL3UTK54",
-        "Psvu2LqmJ3c",
-        "IG3SDMXH8UM"
+        "Psvu2LqmJ3c"
       ],
-      "newest_published": "2026-12-30T02:40:42+00:00"
+      "newest_published": "2026-12-31T01:45:55+00:00"
     }
   },
   "atom": {
@@ -59,6 +59,28 @@
   },
   "new_repos": {
     "seen": [
+      "github:nettobnetto1-lab/assetto",
+      "github:limapapauniform/assetto-mac",
+      "github:tentemujin/assetto-corsa-chevrolet-equinox-2018",
+      "github:ezkcampos/assetto-corsa-mod-npc-brasil",
+      "github:84rfx/gt4r-assetto-hud",
+      "github:betep0k/s8-warsaw-karting-assetto-corsa",
+      "github:bittermelon90/daihatsu-mira-l275s",
+      "github:sn0wde/hyundai-i20n-rally-2---h.-solberg-focusrs-expert-livery",
+      "github:crew8006/ac2f125-studio",
+      "github:siumsiu/colline-moreniche-rally",
+      "github:footfungus2/slipstream-ac",
+      "github:weeki513/corsahud",
+      "github:hart-steve/catch-window",
+      "github:legendmiss-l/legend-hud",
+      "github:penkaty/rf2fx",
+      "github:m3dinar/lmu-doc-rest-api",
+      "github:softer1/lmu-ru-releases",
+      "github:crysvega/racepadweb-releases",
+      "github:nickinatorz/gp-race-engineer",
+      "github:hidsp/lmu-lowend-optimizer",
+      "github:bblbbl/lmu-voice-engineer",
+      "github:thibault60000/trofeo-simhub",
       "github:monomas11/real-roads-assetto-corsa",
       "github:magara08/trackcue-assetto-corsa",
       "github:vector-gaming-2027/vector-assetto-corsa-2027",
@@ -536,33 +558,11 @@
       "github:carlie-eddyyaw/7pse-mche-j9se-letl-l2mv-lmuy-t2ln-4fmk-upjl-qkb4-gnj",
       "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89904911",
       "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89896514",
-      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89890727",
-      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89880468",
-      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89866883",
-      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89853674",
-      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89846243",
-      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89835192",
-      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89818564",
-      "github:joexiaoshenjing27/assettocorsa-lan-launcher",
-      "github:devmalekx/assetto-corsa-app",
-      "github:linkr12/assetto-telemetry-coach",
-      "github:snow-paws-engineering/assetto-corsa-physics-studio",
-      "github:slickscode/assetto-corsa-mods-still-learning",
-      "github:lngforgotten/roadsmith-releases",
-      "github:kyujian0101-star/racetele",
-      "github:filipeak/lapbench",
-      "github:panshangru-netizen/trackworm",
-      "github:rcamacho11/genxrace",
-      "github:preseznik/rfactor1vr",
-      "github:skracing2727/rf2tinybridge",
-      "github:skracing2727/skrhudplayer",
-      "github:euclidespilon-neto/g2-rf27",
-      "github:pedrin0405/g2-des-sistemas-rf27",
-      "github:candymanhype/candyracing-releases"
+      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89890727"
     ]
   },
-  "checked_at": "2026-12-30 11:36",
-  "last_check_epoch": 1798630154.0465384,
+  "checked_at": "2026-12-31 11:57",
+  "last_check_epoch": 1798717840.959233,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
@@ -583,6 +583,7 @@
   },
   "pubg": {
     "seen_ids": [
+      "2026.12.31|Curtain Call 2026",
       "2026.12.30|PUBG: BATTLEGROUNDS Weekly Bans Notice (12/21~12/27)",
       "2026.12.23|PUBG: BATTLEGROUNDS Weekly Bans Notice (12/14~12/20)",
       "2026.12.22|PUBG UNITED 2026 Winner Prediction Event",
@@ -591,8 +592,7 @@
       "2026.12.09|Watch PGC 2026 Grand Finals and Get Drops!",
       "2026.12.09|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/30~12/06)",
       "2026.12.04|Notice on Rewards for the November Collaboration and Additional Drops",
-      "2026.12.02|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/23~11/29)",
-      "2026.12.01|Map Service Report - Update 44.2"
+      "2026.12.02|PUBG: BATTLEGROUNDS Weekly Bans Notice (11/23~11/29)"
     ]
   }
 }

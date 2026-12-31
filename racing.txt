@@ -1,29 +1,34 @@
-=== 2026-12-30T14:29:14+03:00 ===
+=== 2026-12-31T14:50:40+03:00 ===
 INFO	github/ac-to-rf2	total=2	new=0
-YT_VIDEO	NatterNet	age=8.8h	Buckethead - Pikes 941 to 960 (2026)	https://www.youtube.com/watch
+YT_VIDEO	NatterNet	age=10.1h	Buckethead BANISHED This Album 🛑😲 #buckethead #guitar #music #facts #gunsnroses #gnr #drama #rare	https://www.youtube.com/shorts/Fn9Smi_QT6E
 INFO	youtube/NatterNet	total=15	new=1
 FAILED	atom/snake-d-ha
-INFO	pubg/news	total=10	matching=1	new=0
-NEW_REPO	github	AC	age=21.2h	rel=kit-1	Monomas11/real-roads-assetto-corsa	Give this link to Claude, name a real road, and get a drivable Assetto Corsa track of it.	https://github.com/Monomas11/real-roads-assetto-corsa
-NEW_REPO	github	AC	age=10.8h	rel=v1.0.0	magara08/trackcue-assetto-corsa	Two free HUD apps for the original Assetto Corsa on PC. TrackCue Delta: live delta, predicted lap, sectors and a braking	https://github.com/magara08/trackcue-assetto-corsa
-NEW_REPO	github	AC	age=8.3h	rel=-	aby312/spaghetti-junction	Auckland's Central Motorway Junction as a free roam track for Assetto Corsa and Assetto Corsa EVO	https://github.com/aby312/spaghetti-junction
-NEW_REPO	github	AC	age=3.2h	rel=-	michaelamar1991/SimDeck-Neon	SimHub tablet button box for Assetto Corsa, Assetto Corsa EVO and Automobilista 2 with auto-switching landscape and port	https://github.com/michaelamar1991/SimDeck-Neon
-NEW_REPO	github	AC	age=14.4h	rel=v0.1.3-beta	apex-scout/asus-ac-mod	ASUS, a Mini JCW R56 track car for Assetto Corsa (beta)	https://github.com/apex-scout/asus-ac-mod
-NEW_REPO	github	AC	age=18.7h	rel=v1.4.0	Kwaarckmoon/RingMate	Your Nordschleife Co-Driver for Assetto Corsa EVO. Know every corner. Beat every lap.	https://github.com/Kwaarckmoon/RingMate
-NEW_REPO	github	AC	age=22.6h	rel=-	mob5566/ac-track-studio	AC Track Studio - Local-first 3D Assetto Corsa track creator and dual-mode map editor	https://github.com/mob5566/ac-track-studio
-NEW_REPO	github	AC	age=19.9h	rel=-	ohorehled/trackforge-ac	Real-world map to Assetto Corsa track mod generator (OSM + LiDAR/DEM + Satellite -> KN5 + ZIP)	https://github.com/ohorehled/trackforge-ac
-NEW_REPO	github	AC	age=5.8h	rel=port-orchard-drift-1.0	Tantantheman123/Maps	Free maps we made for games. Assetto Corsa: Port Orchard Drift, day and night. Made with AI.	https://github.com/Tantantheman123/Maps
-NEW_REPO	github	AC	age=19.4h	rel=v0.1.0	ohorehled/TarmacStudio	TarmacStudio — Real-world map to Assetto Corsa desktop track workstation (OSM + LiDAR/DEM + Satellite -> KN5 + 1-Click A	https://github.com/ohorehled/TarmacStudio
-NEW_REPO	github	AC	age=7.8h	rel=-	NicolaForza/SimTelemetry-Toolkit	Record speed, throttle and brake from Assetto Corsa. Export CSV files and draw SVG charts with Python. Includes a synthe	https://github.com/NicolaForza/SimTelemetry-Toolkit
-NEW_REPO	github	AC	age=26.4h	rel=-	VincentChevalier44/WHK_AILineStudio	WHK AI LineStudio: offline AI line studio for Assetto Corsa (CSP) with guided diagnostics, 2D and 3D editing, pit boxes,	https://github.com/VincentChevalier44/WHK_AILineStudio
-NEW_REPO	github	AC	age=16.5h	rel=-	CharlesRagnvindr/DDS-compression-code	This code works using some python plugin to resize the .dds file, i use this for Assetto Corsa but technically you can a	https://github.com/CharlesRagnvindr/DDS-compression-code
-NEW_REPO	github	AC	age=13.2h	rel=-	Tantantheman123/AC-Server-Host	Host an Assetto Corsa server for friends in one click. Free Windows app with proximity voice chat, mod sharing, a mod ma	https://github.com/Tantantheman123/AC-Server-Host
-INFO	gh-search/AC	total=23	reported=14
-INFO	gh-search/rF2	total=1	reported=0
-INFO	gh-search/rF2	total=1	reported=0
+INFO	pubg/news	total=10	matching=0	new=0
+NEW_REPO	github	AC	age=0.7h	rel=craaaaaaaaaaaude!	nettobnetto1-lab/assetto		https://github.com/nettobnetto1-lab/assetto
+NEW_REPO	github	AC	age=15.6h	rel=-	limapapauniform/assetto-mac		https://github.com/limapapauniform/assetto-mac
+NEW_REPO	github	AC	age=2.7h	rel=-	TenTemujin/assetto-corsa-chevrolet-equinox-2018	Chevrolet Equinox Premier 2.0T AWD 2018 para Assetto Corsa	https://github.com/TenTemujin/assetto-corsa-chevrolet-equinox-2018
+NEW_REPO	github	AC	age=12.1h	rel=v0.1.0	ezkcampos/assetto-corsa-mod-npc-brasil	Carros brasileiros para Assetto Corsa - NPC Pack	https://github.com/ezkcampos/assetto-corsa-mod-npc-brasil
+NEW_REPO	github	AC	age=3.8h	rel=v1.2.0-hud.1	84rfx/gt4r-assetto-hud	Assetto Corsa-style HUD (CMRT), radar, and race engineer for GT4 R-Spec 1.2.0 on Android & Windows. Unofficial.	https://github.com/84rfx/gt4r-assetto-hud
+NEW_REPO	github	AC	age=11.9h	rel=-	Betep0k/s8-warsaw-karting-assetto-corsa	Unofficial Assetto Corsa mod: S8 two-level indoor karting track in Nadarzyn near Warsaw, Poland, with an electric rental	https://github.com/Betep0k/s8-warsaw-karting-assetto-corsa
+NEW_REPO	github	AC	age=2.6h	rel=v1.0.0	bittermelon90/daihatsu-mira-l275s	ダイハツ ミラ L275S の非公式の車（Assetto Corsa） / Unofficial Daihatsu Mira L275S for Assetto Corsa	https://github.com/bittermelon90/daihatsu-mira-l275s
+NEW_REPO	github	AC	age=21.7h	rel=v1.2	sn0wde/Hyundai-i20N-Rally-2---H.-Solberg-FocusRS-expert-Livery	A reimagined 2000 era livery comes in two versions for Assetto Corsa Rally.	https://github.com/sn0wde/Hyundai-i20N-Rally-2---H.-Solberg-FocusRS-expert-Livery
+NEW_REPO	github	AC	age=3.4h	rel=-	Crew8006/ac2f125-studio	ac2f125 Track Porting Studio — convert Assetto Corsa tracks to F1 25 packages in the browser.	https://github.com/Crew8006/ac2f125-studio
+NEW_REPO	github	AC	age=22.1h	rel=-	siumsiu/colline-moreniche-rally	Colline Moreniche Rally v1.0 per Assetto Corsa: pista pronta da installare e sorgenti attivi separati.	https://github.com/siumsiu/colline-moreniche-rally
+NEW_REPO	github	AC	age=14.3h	rel=-	footfungus2/Slipstream-AC	Frame generation, upscaling and supersampling for Assetto Corsa with a Custom Shaders Patch in-game app. Windows x64 and	https://github.com/footfungus2/Slipstream-AC
+NEW_REPO	github	AC	age=11.0h	rel=-	Weeki513/CorsaHUD	An offline-first HUD for Assetto Corsa with corner coaching, a practice ghost, proximity radar and pit strategy. Lua for	https://github.com/Weeki513/CorsaHUD
+NEW_REPO	github	AC	age=0.1h	rel=-	Hart-Steve/catch-window	Free Assetto Corsa drift coach overlay — beeps when to let go of the wheel and when to catch it. By Golden Brown Racing.	https://github.com/Hart-Steve/catch-window
+NEW_REPO	github	AC	age=1.2h	rel=-	LegendMiss-L/LEGEND-HUD	Assetto Corsa (CSP) 多組別耐力賽自訂 HUD — 22 獨立模組、33 款透明品牌方向盤圖庫與遊戲內一鍵熱更新	https://github.com/LegendMiss-L/LEGEND-HUD
+INFO	gh-search/AC	total=19	reported=14
 INFO	gh-search/rF2	total=0	reported=0
-INFO	gh-search/LMU	total=1	reported=0
-INFO	gh-search/LMU	total=5	reported=0
+INFO	gh-search/rF2	total=0	reported=0
+INFO	gh-search/rF2	total=1	reported=0
+NEW_REPO	github	LMU	age=22.6h	rel=-	M3dinar/lmu-doc-rest-api	Documentation on the rest API available in Le Mans Ultimate	https://github.com/M3dinar/lmu-doc-rest-api
+NEW_REPO	github	LMU	age=12.3h	rel=-	SoFTeR1/LMU-RU-Releases	Русский интерфейс Le Mans Ultimate • Лаунчер для Windows, обновления и инструкция по восстановлению	https://github.com/SoFTeR1/LMU-RU-Releases
+NEW_REPO	github	LMU	age=13.3h	rel=-	crysvega/RacePadWeb-Releases	RacePad Web - Free Windows standalone releases for iRacing & Le Mans Ultimate (touch button box, live telemetry & rearvi	https://github.com/crysvega/RacePadWeb-Releases
+NEW_REPO	github	LMU	age=22.2h	rel=-	Nickinatorz/gp-race-engineer	You drive. GP does the rest. A free talking race engineer for Le Mans Ultimate that coaches every corner, sets up your c	https://github.com/Nickinatorz/gp-race-engineer
+INFO	gh-search/LMU	total=4	reported=4
+NEW_REPO	github	LMU	age=26.6h	rel=-	thibault60000/trofeo-simhub	Real-time SimRacing dashboard for Thermalright Trofeo Vision USB screens via SimHub (iRacing, ACC, AC EVO, LMU, F1, Rall	https://github.com/thibault60000/trofeo-simhub
+INFO	gh-search/LMU	total=9	reported=1
 INFO	gitlab/AC	total=20	reported=0
 INFO	gitlab/rF2	total=20	reported=0
 INFO	gitlab/LMU	total=20	reported=0
@@ -31,7 +36,7 @@ FAILED	codeberg/AC	throttled or unavailable
 FAILED	codeberg/rF2	throttled or unavailable
 FAILED	codeberg/LMU	throttled or unavailable
 INFO	rfactor2	total_entries=0	fresh=0	matching=0
-INFO	assettocorsa	total_entries=0	fresh=0	matching=0
-FAILED	simracing	last_http=302
-INFO	lemansultimate	total_entries=0	fresh=0	matching=0
+FAILED	assettocorsa	last_http=302
+INFO	simracing	total_entries=0	fresh=0	matching=0
+FAILED	lemansultimate	last_http=302
 state updated
