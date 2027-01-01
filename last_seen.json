@@ -11,6 +11,7 @@
   "youtube": {
     "NatterNet": {
       "seen_ids": [
+        "cA7eQL65740",
         "Fn9Smi_QT6E",
         "4idgkR8xv7c",
         "7Hy_rwPs0Dk",
@@ -24,41 +25,60 @@
         "vJ1o2nAzqJU",
         "0IPIla3A9_Q",
         "v98_hnI2Ja0",
-        "nXmvL3UTK54",
-        "Psvu2LqmJ3c"
+        "nXmvL3UTK54"
       ],
-      "newest_published": "2026-12-31T01:45:55+00:00"
+      "newest_published": "2027-01-01T02:14:45+00:00"
     }
   },
   "atom": {
     "snake-d-ha": {
       "seen_ids": [
-        "https://snake-d-ha.livejournal.com/2049726.html",
-        "https://snake-d-ha.livejournal.com/2049315.html",
-        "https://snake-d-ha.livejournal.com/2049105.html",
-        "https://snake-d-ha.livejournal.com/2048942.html",
-        "https://snake-d-ha.livejournal.com/2048704.html",
-        "https://snake-d-ha.livejournal.com/2048287.html",
-        "https://snake-d-ha.livejournal.com/2048153.html",
-        "https://snake-d-ha.livejournal.com/2047779.html",
-        "https://snake-d-ha.livejournal.com/2047654.html",
-        "https://snake-d-ha.livejournal.com/2047277.html",
-        "https://snake-d-ha.livejournal.com/2047001.html",
-        "https://snake-d-ha.livejournal.com/2046892.html",
-        "https://snake-d-ha.livejournal.com/2046527.html",
-        "https://snake-d-ha.livejournal.com/2046274.html",
-        "https://snake-d-ha.livejournal.com/2045963.html",
-        "https://snake-d-ha.livejournal.com/2045923.html",
-        "https://snake-d-ha.livejournal.com/2045664.html",
-        "https://snake-d-ha.livejournal.com/2045066.html",
-        "https://snake-d-ha.livejournal.com/2044791.html",
-        "https://snake-d-ha.livejournal.com/2044647.html"
+        "https://snake-d-ha.livejournal.com/2058398.html",
+        "https://snake-d-ha.livejournal.com/2058102.html",
+        "https://snake-d-ha.livejournal.com/2057789.html",
+        "https://snake-d-ha.livejournal.com/2057650.html",
+        "https://snake-d-ha.livejournal.com/2057320.html",
+        "https://snake-d-ha.livejournal.com/2056967.html",
+        "https://snake-d-ha.livejournal.com/2056813.html",
+        "https://snake-d-ha.livejournal.com/2056693.html",
+        "https://snake-d-ha.livejournal.com/2056398.html",
+        "https://snake-d-ha.livejournal.com/2056089.html",
+        "https://snake-d-ha.livejournal.com/2055870.html",
+        "https://snake-d-ha.livejournal.com/2055503.html",
+        "https://snake-d-ha.livejournal.com/2055392.html",
+        "https://snake-d-ha.livejournal.com/2055091.html",
+        "https://snake-d-ha.livejournal.com/2054845.html",
+        "https://snake-d-ha.livejournal.com/2054506.html",
+        "https://snake-d-ha.livejournal.com/2054290.html",
+        "https://snake-d-ha.livejournal.com/2053929.html",
+        "https://snake-d-ha.livejournal.com/2053722.html",
+        "https://snake-d-ha.livejournal.com/2053514.html"
       ],
-      "newest_updated": "2026-12-06T02:06:13Z"
+      "newest_updated": "2026-12-31T22:46:36Z"
     }
   },
   "new_repos": {
     "seen": [
+      "github:laymone49/assetto-server",
+      "github:tiagodjf16/bagnols-sabran-assetto-corsa",
+      "github:shaheen1357/assetto-corsa-stream_26",
+      "github:prashastrawat/assetto-corsa-auto-drift",
+      "github:dukeofnovigrad/ace-liveries",
+      "github:balgaro/rundenanalyse",
+      "github:ansumannayak2006/ac-a048-tyre-generator",
+      "github:sas-news/kerbnote",
+      "github:johnconnor94/rally_random_picker",
+      "github:svbuilds/acctelemetry-public",
+      "github:kivenxqw/ac-friends-updates",
+      "github:maxq-42/ac-multiplayer-ai",
+      "github:boschi404/lmu-larptimes-v2",
+      "github:dazer2s/lmutrack-updates",
+      "github:4wheelsarena/4wa-agent-download",
+      "github:scavidus/ultimate-strategy-dash",
+      "github:spherestonemason/lmumamvf",
+      "github:albibenni/lmu-telemetry",
+      "github:gustavotorresdv/lmu-coach",
+      "github:valentin-gelly/time-attack",
       "github:nettobnetto1-lab/assetto",
       "github:limapapauniform/assetto-mac",
       "github:tentemujin/assetto-corsa-chevrolet-equinox-2018",
@@ -538,31 +558,11 @@
       "github:poon-kk/trackworm",
       "github:befizzi/strecken-coach-releases",
       "github:fredmayor88/acr-car-lab-companion",
-      "github:holdi601/3dheat-ext-acc",
-      "github:mdameenh/ac-recorder",
-      "github:holdi601/3dheat-ext-acevo",
-      "github:mikosh95/ac-corner-practice",
-      "github:fufu1856/rfactor1mobile",
-      "github:maple-glacier5/lmuv",
-      "github:thiago-sys/lmu-overlay-releases",
-      "github:joodyelgarhi710/roborally",
-      "github:joodyelgarhi710/football-team-resilience",
-      "github:v1ct0rde/ba-thesis-steam-self-publishing",
-      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89928569",
-      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89922635",
-      "github:pringa96/ace-liveries",
-      "github:poropi/ac_dash_no_1_emperor",
-      "github:retromodding90/open-rfactor",
-      "github:skracing2727/rf2simhubbridge",
-      "github:monervana/lmu-tablet",
-      "github:carlie-eddyyaw/7pse-mche-j9se-letl-l2mv-lmuy-t2ln-4fmk-upjl-qkb4-gnj",
-      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89904911",
-      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89896514",
-      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89890727"
+      "github:holdi601/3dheat-ext-acc"
     ]
   },
-  "checked_at": "2026-12-31 11:57",
-  "last_check_epoch": 1798717840.959233,
+  "checked_at": "2027-01-01 12:07",
+  "last_check_epoch": 1798805028.738887,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
