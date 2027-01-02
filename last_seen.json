@@ -11,6 +11,7 @@
   "youtube": {
     "NatterNet": {
       "seen_ids": [
+        "8h-UaxdYiWE",
         "cA7eQL65740",
         "Fn9Smi_QT6E",
         "4idgkR8xv7c",
@@ -24,10 +25,9 @@
         "Hw6vovxsJa4",
         "vJ1o2nAzqJU",
         "0IPIla3A9_Q",
-        "v98_hnI2Ja0",
-        "nXmvL3UTK54"
+        "v98_hnI2Ja0"
       ],
-      "newest_published": "2027-01-01T02:14:45+00:00"
+      "newest_published": "2027-01-02T01:38:14+00:00"
     }
   },
   "atom": {
@@ -59,6 +59,29 @@
   },
   "new_repos": {
     "seen": [
+      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89961680",
+      "github:xhos/assetto-garage",
+      "github:danilotitato/assetto-corsa-roads",
+      "github:pedrocarvalho-13/kartodromo-aracaju-assetto-corsa",
+      "github:terracorsa-project/terracorsa",
+      "github:k86881290-ui/avancire-mod",
+      "github:pannocchiagiallo/ac1-to-acevo-map-converter",
+      "github:assetto-corsa-scripts-2027/.github",
+      "github:klide6ix/acrcareer",
+      "github:assetto-corsa-hacks-for-pcs/.github",
+      "github:jdzikowski/acr-rajd-wisly",
+      "github:jjsimlab/evo-viii-acr-launcher",
+      "github:sarimc123/raceup",
+      "github:toevi/acr-mods-app",
+      "github:moinsen-dev/petrolhead-format",
+      "github:samaust/rust-race-track-editor",
+      "github:zzunic/thrustmaster-ferrari-force-feedback-gt-win11",
+      "github:kell041/neo-cm-zh-tw",
+      "github:hanser1560/zju-qizhen-e26-ac",
+      "github:skracing2727/skr-rf2-labels",
+      "github:jeweled-lotus/lmu-spider-sense",
+      "github:amu263/lmus-relay",
+      "github:sujalgupta0111/userservicelmu",
       "github:laymone49/assetto-server",
       "github:tiagodjf16/bagnols-sabran-assetto-corsa",
       "github:shaheen1357/assetto-corsa-stream_26",
@@ -535,34 +558,11 @@
       "github:wongws11/assetto-corsa-csp-car-mods",
       "github:rustaceanoat49146/assetto-corsa-evo-trainer",
       "github:manning20/assetto-corsa-rally-trainer-studio",
-      "github:zabooz/map2lap-tracks",
-      "github:script-hero/ecen404-2026fa-rf2",
-      "github:henaffg/wj6y-q9yl-69nu-jpw9-rf2q-s5tp-q58v-565c-9rij-stxk-nwf",
-      "github:lefoenk/nightlap-site",
-      "github:lmundz/lmundz",
-      "github:amoraes/lmu-raceengineer",
-      "github:eslamdev29/lmulk-lillah-market",
-      "github:v1ct0rde/dessinvictor_ba_code",
-      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89961680",
-      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89953894",
-      "gitlab:chandler.bing/ecoscan-9438945-deletion_scheduled-89944540",
-      "gitlab:rachel.green.r/ecoscan-9438945-deletion_scheduled-89935229",
-      "github:saadbijapur20-dot/assettool",
-      "github:holloway-12/laptimes",
-      "github:jeanmgit/pure-gamma-noppf-",
-      "github:rotarymaster/assetto-corsa-installation-linux-bazzite-kde",
-      "github:pmzz1/ac-server-arm64",
-      "github:htearih/pitlane",
-      "github:ft5ftl/acr-ffb-plus",
-      "github:mdameenh/ac-dashboard",
-      "github:poon-kk/trackworm",
-      "github:befizzi/strecken-coach-releases",
-      "github:fredmayor88/acr-car-lab-companion",
-      "github:holdi601/3dheat-ext-acc"
+      "github:zabooz/map2lap-tracks"
     ]
   },
-  "checked_at": "2027-01-01 12:07",
-  "last_check_epoch": 1798805028.738887,
+  "checked_at": "2027-01-02 11:08",
+  "last_check_epoch": 1798887691.877155,
   "subs": {
     "rfactor2": {
       "seen_ids": [],
